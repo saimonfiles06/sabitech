@@ -21,8 +21,8 @@ Route::middleware('auth:sanctum')->group(function () {
     // Rutas usuario
     Route::get('/usuarios', [UsuarioController::class, 'index']);
     Route::get('/usuarios/{usuarioId}', [UsuarioController::class, 'idUsuario'])->whereNumber('usuarioId');
-    Route::put('/usuarios/{usuarioId}', [UsuarioController::class, 'actualizaUsuario'])->whereNumber('usuarioId'); //TODO
-    Route::delete('/usuarios/{usuarioId}', [UsuarioController::class, 'borraUsuario'])->whereNumber('usuarioId'); //TODO
+    Route::put('/usuarios/{usuarioId}', [UsuarioController::class, 'actualizaUsuario'])->whereNumber('usuarioId');
+    Route::delete('/usuarios/{usuarioId}', [UsuarioController::class, 'borraUsuario'])->whereNumber('usuarioId');
     
     //Rutas reservas
     Route::get('/reservas', [ReservaController::class, 'index']);  
