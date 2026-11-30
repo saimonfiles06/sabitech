@@ -6,7 +6,6 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
-use Nette\Schema\Message;
 
 class CharlaController extends Controller
 {
@@ -28,7 +27,7 @@ class CharlaController extends Controller
 
         $charlas = DB::table('charlas')
             ->join('usuarios AS ponente', 'charlas.ponente_id', '=', 'ponente.id')
-            ->leftJoinjoin('usuarios AS supervisor', 'charlas.supervisor_id', '=', 'supervisor.id')
+            ->leftJoin('usuarios AS supervisor', 'charlas.supervisor_id', '=', 'supervisor.id')
             ->join('salas', 'charlas.sala_id', '=', 'salas.id')
             ->select(
                 'charlas.id',
@@ -91,7 +90,7 @@ class CharlaController extends Controller
 
         $charla = DB::table('charlas')
             ->join('usuarios AS ponente', 'charlas.ponente_id', '=', 'ponente.id')
-            ->leftJoinjoin('usuarios AS supervisor', 'charlas.supervisor_id', '=', 'supervisor.id')
+            ->leftJoin('usuarios AS supervisor', 'charlas.supervisor_id', '=', 'supervisor.id')
             ->join('salas', 'charlas.sala_id', '=', 'salas.id')
             ->select(
                 'charlas.id',
@@ -134,19 +133,21 @@ class CharlaController extends Controller
 
     $datos = $peticion->validate([
         'sala_id'            => ['required', 'exists:salas,id'],
-        'ponente_id'         => ['nullable', Rule::exists('usuarios', 'id')->where('rol', 'ponente')],
+        'ponente_id'         => ['required', Rule::exists('usuarios', 'id')->where('rol', 'ponente')],
         'supervisor_id'      => ['nullable', Rule::exists('usuarios', 'id')->where('rol', 'supervisor')],
-        'titulo'             => ['required', 'string', 'max:100'],
-        'rama'               => ['required', 'string', 'max:50'],
+        'titulo'             => ['required', 'string', 'max:80'],
+        'rama'               => ['required', 'string', 'in:Salud,Business,Tech'],
         'resumen_contenido'  => ['required', 'string'],
         'contenido'          => ['required', 'string'],
         'url_imagen'         => ['nullable', 'string'],
         'fecha_hora_charla'  => ['required', 'date'],
         'fecha_hora_entrada' => ['required', 'date', 'before_or_equal:fecha_hora_charla'],
-        'fecha_hora_fin'     => ['required', 'date', 'after:fecha_hora_charla'],
-    ]);
+        'fecha_hora_fin'     => ['required', 'date', 'after:fecha_hora_charla']
+        ]);
+        
+    $datos['created_at'] = now();
+    $datos['updated_at'] = now();
 
-    // insertGetId guarda la fila y devuelve el id nuevo
     $idCharla = DB::table('charlas')->insertGetId($datos);
 
     return response()->json(['id' => $idCharla], 201);

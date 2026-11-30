@@ -8,8 +8,12 @@ use Illuminate\Support\Facades\DB;
 
 class ReservaController extends Controller
 {
-    public function index(): JsonResponse
+    public function index(Request $peticion): JsonResponse
     {
+        if($peticion->user()->rol !== 'administrador'){
+            return response()->json(['message' => 'No tienes permisos para esta accion'], 403);
+        }
+
         $reservas = DB::table('reservas')
             ->join('usuarios', 'reservas.usuario_id', '=', 'usuarios.id')
             ->join('charlas', 'reservas.charla_id', '=', 'charlas.id')
@@ -147,7 +151,7 @@ class ReservaController extends Controller
                 ->join('charlas', 'reservas.charla_id', '=', 'charlas.id')
                 ->join('salas', 'charlas.sala_id', '=', 'salas.id')
                 ->join('usuarios AS ponente', 'charlas.ponente_id', '=', 'ponente.id')
-                ->join('usuarios AS supervisor', 'charlas.supervisor_id', '=', 'supervisor.id')
+                ->leftJoin('usuarios AS supervisor', 'charlas.supervisor_id', '=', 'supervisor.id')
                 ->select(
                 'charlas.id',
                 'charlas.titulo',
@@ -175,43 +179,53 @@ class ReservaController extends Controller
         return response()->json(['message' => 'No tienes permisos para esta acción.'], 403);
     }
 
-     public function reservasCharla(Request $request,Request $peticion, int $idCharla): JsonResponse
+     public function reservasCharla(Request $request, int $idCharla): JsonResponse
     {
         $usuarioActual = $request->user();
         
-        
-        //Muestra si eres admin o supervisor
-        if ($usuarioActual->rol === 'administrador' || $usuarioActual->rol == 'supervisor') {
-            
-            // Filtro opcional por estado: /api/reserva?estado=cancelada
-            $datos = $peticion->validate(
-                ['estado' => ['nullable', 'in:activa, cancelada']],
-                ['estado.in' => 'El estado ha de ser activa o cancelada.']
-            );
-            $estado = $datos['estado'] ?? null;
-
-            $reservas = DB::table('reservas')
-                ->join('usuarios', 'usuario_id', '=', 'usuario.id')
-                ->select(
-                'reservas.id',
-                'usuarios.nombre',
-                'usuarios.apellidos',
-                'created_at',
-                'updated_at'
-                )
-                ->where('charlas.id', $idCharla)
-                ->when($estado, function ($consulta) use ($estado) {
-                $consulta->where('charlas.rama', $estado);
-            })
-                ->orderBy('reservas.id')
-                ->get();
-
-                        return response()->json($reservas, 200);
+        // ¿La charla existe?
+        $charla = DB::table('charlas')->where('id', $idCharla)->first();
+        if (!$charla) {
+            return response()->json(['message' => 'La charla no existe.'], 404);
         }
 
-        //Si no eres el administrador o supervisor, no muestra nada.
-        return response()->json(['message' => 'No tienes permisos para esta acción.'], 403);
+        // Permiso: administrador, o el supervisor de ESTA charla
+        $esAdministrador        = $usuarioActual->rol === 'administrador';
+        $esSupervisorDeLaCharla = $usuarioActual->rol === 'supervisor'
+                                  && $charla->supervisor_id === $usuarioActual->id;
+
+        if (!$esAdministrador && !$esSupervisorDeLaCharla) {
+            return response()->json(['message' => 'No tienes permisos para esta acción.'], 403);
+        }
+
+        // Filtro opcional por estado: /api/reserva?estado=cancelada
+        $datos = $request->validate(
+            ['estado' => ['nullable', 'in:confirmada,cancelada']],
+            ['estado.in' => 'El estado ha de ser confirmada o cancelada.']
+        );
+        $estado = $datos['estado'] ?? null;
+
+        $reservas = DB::table('reservas')
+            ->join('usuarios', 'reservas.usuario_id', '=', 'usuarios.id')
+            ->select(
+            'reservas.id',
+            'usuarios.nombre',
+            'usuarios.apellidos',
+            'reservas.created_at',
+            'reservas.updated_at'
+            )
+            ->where('reservas.charla_id', $idCharla)
+            ->when($estado, function ($consulta) use ($estado) {
+            $consulta->where('reservas.estado', $estado);
+        })
+            ->orderBy('reservas.id')
+            ->get();
+
+        return response()->json($reservas, 200);
     }
+
+      
+    
 
     public function modificaReserva(Request $request, int $idReserva): JsonResponse
     {
