@@ -1,0 +1,82 @@
+
+==🔴CHECKPOINT==
+
+| Semana    | 23 nov - 29 nov                                                                                                                                                                                                                                                                                                                                                                |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| David     | Trabajo en back.<br>- Rutas de endpoints faltantes y creación de las funciones relacionadas a falta de rellenar.<br>- Añadidos campos de aforo y plazas en charla (controller en back y modelo en front).<br>- Añadido filtro por rama en index de charlasController.<br>- creaCharla añadida en charlaController.<br>- ReservasCharla implementado y documentación endpoints. |
+| Joan      |                                                                                                                                                                                                                                                                                                                                                                                |
+| Alejandro |                                                                                                                                                                                                                                                                                                                                                                                |
+
+| Semana    | 30 nov - 6 Dic                                    |
+| --------- | ------------------------------------------------- |
+| David     | - Añadido edición y borrado en usuarioController. |
+| Joan      |                                                   |
+| Alejandro |                                                   |
+
+| Semana    | 7 Dic - 13 Dic |
+| --------- | -------------- |
+| David     |                |
+| Joan      |                |
+| Alejandro |                |
+
+| Semana    | 14 Dic - 20 Dic |
+| --------- | --------------- |
+| David     |                 |
+| Joan      |                 |
+| Alejandro |                 |
+
+| Semana    | 21 Dic - 27 Dic |
+| --------- | --------------- |
+| David     |                 |
+| Joan      |                 |
+| Alejandro |                 |
+
+| Semana    | 28 Dic - 3 Ene |
+| --------- | -------------- |
+| David     |                |
+| Joan      |                |
+| Alejandro |                |
+
+| Semana    | 4 Ene - 10 Ene |
+| --------- | -------------- |
+| David     |                |
+| Joan      |                |
+| Alejandro |                |
+
+| Semana    | 11 Ene - 17 Ene |
+| --------- | --------------- |
+| David     |                 |
+| Joan      |                 |
+| Alejandro |                 |
+
+| Semana    | 18 Ene - 24 Ene |
+| --------- | --------------- |
+| David     |                 |
+| Joan      |                 |
+| Alejandro |                 |
+
+| Semana    | 25 Ene - 31 Ene |
+| --------- | --------------- |
+| David     |                 |
+| Joan      |                 |
+| Alejandro |                 |
+
+| Semana    | 1 Feb -  7 Feb |
+| --------- | -------------- |
+| David     |                |
+| Joan      |                |
+| Alejandro |                |
+
+| Semana    | 8 Feb -  14 Feb |
+| --------- | --------------- |
+| David     |                 |
+| Joan      |                 |
+| Alejandro |                 |
+
+| Semana    | 15 Feb -  21 Feb |
+| --------- | ---------------- |
+| David     |                  |
+| Joan      |                  |
+| Alejandro |                  |
+
+==🔴DEFENSA FINAL==
