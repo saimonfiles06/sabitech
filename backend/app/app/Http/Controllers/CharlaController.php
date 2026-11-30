@@ -126,7 +126,8 @@ class CharlaController extends Controller
     //Crear nueva charla POST /api/charlas
     public function creaCharla(Request $peticion): JsonResponse
     {
-        // Permiso: solo el administrador
+    
+    // Permiso: solo el administrador
     if ($peticion->user()->rol !== 'administrador') {
         return response()->json(['mensaje' => 'No tienes permiso.'], 403);
     }
@@ -154,16 +155,56 @@ class CharlaController extends Controller
     }
 
     //Modifica charla
-    public function modificaCharla(int $idCharla): JsonResponse
+    public function modificaCharla(Request $request,int $idCharla): JsonResponse
     {
-        // TODO
-        return response()->json(['message' => 'Pendiente de implementar.'], 501);
+        $usuarioActual = $request->user();
+        $esAdministrador = $usuarioActual->rol === 'administrador';
+
+        // ¿La charla existe?
+        $charla = DB::table('charlas')->where('id', $idCharla)->first();
+        if (!$charla) {
+            return response()->json(['mensaje' => 'Charla no encontrada'], 404);
+        }
+
+        // Permiso (administrador o ponente de esta charla)
+        $esPonenteCharla = $usuarioActual->rol === 'ponente' && $charla->ponente_id === $usuarioActual->id;
+
+        if (!$esAdministrador && !$esPonenteCharla) {
+            return response()->json(['message' => 'No tienes permisos para esta acción'], 403);
+        }
+
+        // Reglas: el ponente y el administrador editan el contenido de la charla
+        $reglas = [
+            'sala_id'            => ['required', 'exists:salas,id'],
+            'titulo'             => ['required', 'string', 'max:80'],
+            'rama'               => ['required', 'string', 'in:Salud,Business,Tech'],
+            'resumen_contenido'  => ['required', 'string'],
+            'contenido'          => ['required', 'string'],
+            'url_imagen'         => ['nullable', 'string'],
+            'fecha_hora_charla'  => ['required', 'date'],
+            'fecha_hora_entrada' => ['required', 'date', 'before_or_equal:fecha_hora_charla'],
+            'fecha_hora_fin'     => ['required', 'date', 'after:fecha_hora_charla'],
+            ];
+            
+            // Solo el administrador cambia el ponente, el supervisor y el estado
+            if ($esAdministrador) {
+            $reglas['supervisor_id'] = ['nullable', Rule::exists('usuarios', 'id')->where('rol', 'supervisor')];
+            $reglas['ponente_id'] = ['required', Rule::exists('usuarios', 'id')->where('rol', 'ponente')];
+            $reglas['estado']     = ['required', 'in:activa,en_edicion,finalizada,cancelada'];
+        }
+
+        $datos = $request->validate($reglas);
+        $datos ['updated_at'] = now();
+
+        DB::table('charlas')->where('id', $idCharla)->update($datos);
+
+        return response()->json(['mensaje' => 'Charla actualizada correctamente'], 200);
     }
 
     //Elimina charla
     public function borraCharla(int $idCharla): JsonResponse
     {
         // TODO
-        return response()->json(['message' => 'Pendiente de implementar.'], 501);
+        return response()->json(['mensaje' => 'Pendiente de implementar.'], 501);
     }
 }

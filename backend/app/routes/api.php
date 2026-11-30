@@ -33,7 +33,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('/reservas/{reservaId}', [ReservaController::class, 'borraReserva'])->whereNumber('reservaId'); //TODO
     //Rutas charlas
     Route::post('/charlas', [CharlaController::class, 'creaCharla']);
-    Route::put('/charlas/{charlaId}', [CharlaController::class, 'modificaCharla'])->whereNumber('charlaId'); //TODO
+    Route::put('/charlas/{charlaId}', [CharlaController::class, 'modificaCharla'])->whereNumber('charlaId');
     Route::delete('/charlas/{charlaId}', [CharlaController::class, 'borraCharla'])->whereNumber('charlaId'); //TODO
 
 });
