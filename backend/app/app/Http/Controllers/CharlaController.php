@@ -5,15 +5,29 @@ namespace App\Http\Controllers;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class CharlaController extends Controller
 {
-    //Listado charlas para rol administrador (todos los datos)
-    public function index(): JsonResponse
+    //Listado completo de charlas (todos los datos) Para todos los publicos.
+    public function index(Request $peticion): JsonResponse
     {
+        // Filtro opcional por rama: /api/charlas?rama=Tech
+        $datos = $peticion->validate(
+            ['rama' => ['nullable', 'in:Salud,Business,Tech']],
+            ['rama.in' => 'La rama debe ser Salud, Business o Tech.']
+        );
+        $rama = $datos['rama'] ?? null;
+
+        // Subconsulta: reservas confirmadas de cada charla
+        $reservasConfirmadas = DB::table('reservas')
+            ->selectRaw('COUNT(*)')
+            ->whereColumn('reservas.charla_id', 'charlas.id')
+            ->where('reservas.estado', 'confirmada');
+
         $charlas = DB::table('charlas')
             ->join('usuarios AS ponente', 'charlas.ponente_id', '=', 'ponente.id')
-            ->join('usuarios AS supervisor', 'charlas.supervisor_id', '=', 'supervisor.id')
+            ->leftJoin('usuarios AS supervisor', 'charlas.supervisor_id', '=', 'supervisor.id')
             ->join('salas', 'charlas.sala_id', '=', 'salas.id')
             ->select(
                 'charlas.id',
@@ -27,14 +41,23 @@ class CharlaController extends Controller
                 'charlas.contenido',
                 'charlas.url_imagen',
                 'salas.nombre AS nombre_sala',
+                'salas.aforo',
                 'charlas.fecha_hora_charla',
                 'charlas.fecha_hora_entrada',
                 'charlas.fecha_hora_fin',
             )
-
-            ->where('estado', 'activa')             
+            ->selectSub($reservasConfirmadas, 'plazas_ocupadas') //Añadimos el dato de plazas ocupadas de la Subconsulta.
+            ->where('estado', 'activa')
+            ->when($rama, function ($consulta) use ($rama) {
+                $consulta->where('charlas.rama', $rama);
+            })
             ->orderBy('fecha_hora_charla')
             ->get();
+
+        // Plazas libres de cada charla
+        foreach ($charlas as $charla) {
+            $charla->plazas_libres = max(0, $charla->aforo - $charla->plazas_ocupadas);
+        }
 
         return response()->json($charlas, 200);
 
@@ -55,13 +78,92 @@ class CharlaController extends Controller
         // hora_entrada
         // hora_fin
     }
+    
     //Obtener charla por id
     public function idCharla(int $idCharla): JsonResponse
     {
-        $charlas = DB::table('charlas')->select('id')->where('id', $idCharla)->get();
-        if ($charlas) {
-            return response()->json($charlas->id, 200);
-        }
-        return response()->json('Charla no encontrada', 404);
+        // Subconsulta: reservas confirmadas de cada charla
+        $reservasConfirmadas = DB::table('reservas')
+            ->selectRaw('COUNT(*)')
+            ->whereColumn('reservas.charla_id', 'charlas.id')
+            ->where('reservas.estado', 'confirmada');
+
+        $charla = DB::table('charlas')
+            ->join('usuarios AS ponente', 'charlas.ponente_id', '=', 'ponente.id')
+            ->leftJoin('usuarios AS supervisor', 'charlas.supervisor_id', '=', 'supervisor.id')
+            ->join('salas', 'charlas.sala_id', '=', 'salas.id')
+            ->select(
+                'charlas.id',
+                'charlas.titulo',
+                'charlas.rama',
+                'ponente.nombre AS nombre_ponente',
+                'ponente.apellidos AS apellidos_ponente',
+                'supervisor.nombre AS nombre_supervisor',
+                'supervisor.apellidos AS apellidos_supervisor',
+                'charlas.resumen_contenido',
+                'charlas.contenido',
+                'charlas.url_imagen',
+                'salas.nombre AS nombre_sala',
+                'salas.aforo',
+                'charlas.fecha_hora_charla',
+                'charlas.fecha_hora_entrada',
+                'charlas.fecha_hora_fin',
+            )
+            ->selectSub($reservasConfirmadas, 'plazas_ocupadas') //Añadimos el dato de plazas ocupadas de la Subconsulta.
+            ->where('charlas.id', $idCharla)
+            ->first();
+
+            if(!$charla){
+                return response()->json(['mensaje' => 'La charla no existe.'], 404);
+            }
+
+        // Plazas libres de la charla
+            $charla->plazas_libres = max(0, $charla->aforo - $charla->plazas_ocupadas);
+        
+        return response()->json($charla, 200);
+    }
+
+    //Crear nueva charla POST /api/charlas
+    public function creaCharla(Request $peticion): JsonResponse
+    {
+        // Permiso: solo el administrador
+    if ($peticion->user()->rol !== 'administrador') {
+        return response()->json(['mensaje' => 'No tienes permiso.'], 403);
+    }
+
+    $datos = $peticion->validate([
+        'sala_id'            => ['required', 'exists:salas,id'],
+        'ponente_id'         => ['required', Rule::exists('usuarios', 'id')->where('rol', 'ponente')],
+        'supervisor_id'      => ['nullable', Rule::exists('usuarios', 'id')->where('rol', 'supervisor')],
+        'titulo'             => ['required', 'string', 'max:80'],
+        'rama'               => ['required', 'string', 'in:Salud,Business,Tech'],
+        'resumen_contenido'  => ['required', 'string'],
+        'contenido'          => ['required', 'string'],
+        'url_imagen'         => ['nullable', 'string'],
+        'fecha_hora_charla'  => ['required', 'date'],
+        'fecha_hora_entrada' => ['required', 'date', 'before_or_equal:fecha_hora_charla'],
+        'fecha_hora_fin'     => ['required', 'date', 'after:fecha_hora_charla']
+        ]);
+        
+    $datos['created_at'] = now();
+    $datos['updated_at'] = now();
+
+    $idCharla = DB::table('charlas')->insertGetId($datos);
+
+    return response()->json(['id' => $idCharla], 201);
+    }
+
+    //Modifica charla
+    public function modificaCharla(int $idCharla): JsonResponse
+    {
+        // TODO
+        return response()->json(['message' => 'Pendiente de implementar.'], 501);
+    }
+
+    //Elimina charla
+    public function borraCharla(int $idCharla): JsonResponse
+    {
+        // TODO
+        return response()->json(['message' => 'Pendiente de implementar.'], 501);
     }
 }

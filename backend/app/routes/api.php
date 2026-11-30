@@ -8,6 +8,7 @@ use App\Http\Controllers\AuthController;
 
 // Rutas públicas
 Route::get('/charlas', [CharlaController::class, 'index']);
+Route::get('/charlas/{charlaId}', [CharlaController::class, 'idCharla'])->whereNumber('charlaId');
 
 // Autentificación: con límite de 10 intentos por minuto
 Route::post('/registro', [AuthController::class, 'registro'])->middleware('throttle:10,1');
@@ -16,10 +17,23 @@ Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10
 // Rutas que exigen un token válido
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
-    //Route::get('/perfil', [AuthController::class, 'perfil']);
+    
+    // Rutas usuario
     Route::get('/usuarios', [UsuarioController::class, 'index']);
-    Route::get('/usuarios/{id}', [UsuarioController::class, 'idUsuario']);
-    Route::get('/reservas', [ReservaController::class, 'index']);
-    Route::get('/usuarios/{id}/reservas', [ReservaController::class, 'reservasUsuario']);
+    Route::get('/usuarios/{usuarioId}', [UsuarioController::class, 'idUsuario'])->whereNumber('usuarioId');
+    Route::put('/usuarios/{usuarioId}', [UsuarioController::class, 'actualizaUsuario'])->whereNumber('usuarioId'); //TODO
+    Route::delete('/usuarios/{usuarioId}', [UsuarioController::class, 'borraUsuario'])->whereNumber('usuarioId'); //TODO
+    
+    //Rutas reservas
+    Route::get('/reservas', [ReservaController::class, 'index']);  
     Route::post('/reservas', [ReservaController::class, 'reservar']);
+    Route::get('/usuarios/{usuarioId}/reservas', [ReservaController::class, 'reservasUsuario'])->whereNumber('usuarioId');
+    Route::get('/charlas/{charlaId}/reservas', [ReservaController::class, 'reservasCharla'])->whereNumber('charlaId');
+    Route::put('/reservas/{reservaId}', [ReservaController::class, 'modificaReserva'])->whereNumber('reservaId'); //TODO
+    Route::delete('/reservas/{reservaId}', [ReservaController::class, 'borraReserva'])->whereNumber('reservaId'); //TODO
+    //Rutas charlas
+    Route::post('/charlas', [CharlaController::class, 'creaCharla']);
+    Route::put('/charlas/{charlaId}', [CharlaController::class, 'modificaCharla'])->whereNumber('charlaId'); //TODO
+    Route::delete('/charlas/{charlaId}', [CharlaController::class, 'borraCharla'])->whereNumber('charlaId'); //TODO
+
 });
