@@ -1,4 +1,18 @@
 /* -------------------------
+   FONDO DE LA PÁGINA
+------------------------- */
+
+/* Blanco siempre, también si el sistema está en modo oscuro */
+body:has(.inicio-pagina) {
+  background-color: var(--blanco);
+}
+
+.inicio-pagina {
+  min-height: 100svh;
+  background-color: var(--blanco);
+}
+
+/* -------------------------
    CONTENIDO PRINCIPAL
 ------------------------- */
 
