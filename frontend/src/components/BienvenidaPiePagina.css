@@ -1,0 +1,44 @@
+ .sab-footer, .sab-footer * { box-sizing: border-box; }
+.sab-footer {
+  color: #17133f;
+  background: linear-gradient(115deg, #f1e6ff 0%, #f8f1ff 55%, #f0e5ff 100%);
+  font-family: 'DM Sans', Arial, sans-serif;
+  padding: 38px max(32px, calc((100% - 1320px) / 2)) 0;
+}
+.sab-footer__main {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 1fr;
+  gap: 34px;
+  padding: 0 0 30px;
+}
+.sab-footer__brand { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; }
+.sab-footer__mark {
+  font-size: 56px; line-height: .8; font-weight: 800; letter-spacing: -10px; padding-right: 8px;
+  background: linear-gradient(135deg, #6425bd, #ed1591 60%, #8124c6);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.sab-footer__brand span:last-child { display: flex; flex-direction: column; }
+.sab-footer__brand strong { font-size: 23px; letter-spacing: -.8px; }
+.sab-footer__brand small { font-size: 10px; margin-top: 3px; }
+.sab-footer__column { border-left: 1px solid rgba(103, 53, 166, .45); padding-left: 30px; display: flex; flex-direction: column; align-items: flex-start; gap: 9px; font-size: 13px; }
+.sab-footer__column h3 { margin: 3px 0 6px; font-size: 14px; }
+.sab-footer__column a { color: inherit; text-decoration: none; }
+.sab-footer__column a:hover { color: #bd0873; text-decoration: underline; }
+.sab-footer__column p { margin: 0; max-width: 220px; line-height: 1.5; }
+.sab-footer__catalog-link { font-weight: 700; color: #b90070 !important; margin-top: 5px; }
+.sab-footer__bottom {
+  min-height: 58px; border-top: 1px solid rgba(103, 53, 166, .15);
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  font-size: 11px;
+}
+.sab-footer__bottom strong { margin-left: 5px; }
+@media (max-width: 850px) {
+  .sab-footer { padding: 32px 24px 0; }
+  .sab-footer__main { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+  .sab-footer__column:nth-child(2) { border-left: 0; padding-left: 0; }
+}
+@media (max-width: 520px) {
+  .sab-footer__main { grid-template-columns: 1fr; gap: 24px; }
+  .sab-footer__column { border-left: 0; padding-left: 0; border-top: 1px solid rgba(103,53,166,.2); padding-top: 18px; }
+  .sab-footer__bottom { align-items: flex-start; flex-direction: column; justify-content: center; padding: 15px 0; }
+}
