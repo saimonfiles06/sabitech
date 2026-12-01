@@ -3,11 +3,15 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\JsonResponse;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
-
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
+use App\Models\Usuario;
 class UsuarioController extends Controller
 {
+
+
     // Muestra listado de todos
     public function index(Request $request): JsonResponse
     {
@@ -32,7 +36,6 @@ class UsuarioController extends Controller
         //Si no eres administrador, no muestra nada.
         return response()->json(['message' => 'No tienes permisos para esta acción.'], 403);
     }
-
 
     // Manda los datos del usuario {id}
     public function idUsuario(Request $request, int $idUsuario): JsonResponse
@@ -66,21 +69,112 @@ class UsuarioController extends Controller
         return response()->json(['message' => 'No tienes permisos para esta acción.'], 403);
     }
 
+
+
     // Actualiza los datos del usuario {id}
     public function actualizaUsuario(Request $request, int $idUsuario): JsonResponse
     {
-        // TODO
-        return response()->json(['message' => 'Pendiente de implementar.'], 501);
+        $usuarioActual   = $request->user();
+        $esAdministrador = $usuarioActual->rol === 'administrador';
+
+    // El usuario existe?
+    $usuario = DB::table('usuarios')->where('id', $idUsuario)->first();
+    if (!$usuario) {
+        return response()->json(['message' => 'Usuario no encontrado.'], 404);
+    }
+
+    // Permiso: el propio usuario o el administrador
+    if ($usuarioActual->id !== $idUsuario && !$esAdministrador) {
+        return response()->json(['message' => 'No tienes permisos para esta acción.'], 403);
+    }
+
+    // Reglas de validación
+    $reglas = [
+        'nombre'             => ['sometimes', 'required', 'string', 'max:50'],
+        'apellidos'          => ['sometimes', 'required', 'string', 'max:50'],
+        'correo_electronico' => ['sometimes', 'required', 'email', 'max:50',
+                                 Rule::unique('usuarios', 'correo_electronico')->ignore($idUsuario)],
+        'password'           => ['sometimes', 'required', 'string', 'min:8'],
+        'confirmar_password' => ['required_with:password', 'same:password'],
+    ];
+
+    // El rol solo lo puede cambiar el administrador
+    if ($esAdministrador) {
+        $reglas['rol'] = ['sometimes', 'required', 'in:usuario,administrador,ponente,supervisor'];
+    }
+
+    $datos = $request->validate($reglas);
+
+    // confirmar_password solo sirve para validar, no es una columna
+    unset($datos['confirmar_password']);
+
+    // Con Query Builder la contraseña no se cifra sola
+    if (isset($datos['password'])) {
+        $datos['password'] = Hash::make($datos['password']);
+    }
+
+    $datos['updated_at'] = now();
+
+    DB::table('usuarios')->where('id', $idUsuario)->update($datos);
+
+    // Devuelve el usuario ya actualizado (el rol, solo al administrador)
+    $columnas = ['id', 'nombre', 'apellidos', 'correo_electronico', 'correo_confirmado', 'created_at'];
+    if ($esAdministrador) {
+        $columnas[] = 'rol';
+    }
+
+    $usuarioActualizado = DB::table('usuarios')->select($columnas)->where('id', $idUsuario)->first();
+
+    return response()->json($usuarioActualizado, 200);
     } 
+
+
 
     // Borra los datos del usuario {id}
     public function borraUsuario(Request $request, int $idUsuario): JsonResponse
     {
-        // TODO
-        return response()->json(['message' => 'Pendiente de implementar.'], 501);
+    $usuarioActual = $request->user();
+
+    // ¿El usuario existe?
+    $usuario = DB::table('usuarios')->where('id', $idUsuario)->first();
+    if (!$usuario) {
+        return response()->json(['message' => 'Usuario no encontrado.'], 404);
+    }
+
+    // Permiso: solo el administrador
+    if ($usuarioActual->rol !== 'administrador') {
+        return response()->json(['message' => 'No tienes permisos para esta acción.'], 403);
+    }
+
+    // El administrador no puede borrarse a sí mismo
+    if ($usuarioActual->id === $idUsuario) {
+        return response()->json(['message' => 'No puedes borrar tu propia cuenta.'], 409);
+    }
+
+    // No se borra si tiene reservas o charlas (se conserva el historial)
+    $tieneReservas = DB::table('reservas')->where('usuario_id', $idUsuario)->exists();
+    $tieneCharlas  = DB::table('charlas')
+        ->where('ponente_id', $idUsuario)
+        ->orWhere('supervisor_id', $idUsuario)
+        ->exists();
+
+    if ($tieneReservas || $tieneCharlas) {
+        return response()->json(['message' => 'No se puede borrar: el usuario tiene reservas o charlas.'], 409);
+    }
+
+    // Borra sus tokens de sesión
+    DB::transaction(function () use ($idUsuario) {
+        DB::table('personal_access_tokens')
+            ->where('tokenable_type', Usuario::class)
+            ->where('tokenable_id', $idUsuario)
+            ->delete();
+
+        // Borra el usuario
+        DB::table('usuarios')->where('id', $idUsuario)->delete();
+    });
+
+    return response()->json(['message' => 'Usuario borrado correctamente.'], 200);
     } 
-
-
 
 // Respuesta JSON
         // ==============

@@ -21,8 +21,8 @@ Route::middleware('auth:sanctum')->group(function () {
     // Rutas usuario
     Route::get('/usuarios', [UsuarioController::class, 'index']);
     Route::get('/usuarios/{usuarioId}', [UsuarioController::class, 'idUsuario'])->whereNumber('usuarioId');
-    Route::put('/usuarios/{usuarioId}', [UsuarioController::class, 'actualizaUsuario'])->whereNumber('usuarioId'); //TODO
-    Route::delete('/usuarios/{usuarioId}', [UsuarioController::class, 'borraUsuario'])->whereNumber('usuarioId'); //TODO
+    Route::put('/usuarios/{usuarioId}', [UsuarioController::class, 'actualizaUsuario'])->whereNumber('usuarioId');
+    Route::delete('/usuarios/{usuarioId}', [UsuarioController::class, 'borraUsuario'])->whereNumber('usuarioId');
     
     //Rutas reservas
     Route::get('/reservas', [ReservaController::class, 'index']);  
@@ -31,9 +31,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/charlas/{charlaId}/reservas', [ReservaController::class, 'reservasCharla'])->whereNumber('charlaId');
     Route::put('/reservas/{reservaId}', [ReservaController::class, 'modificaReserva'])->whereNumber('reservaId'); //TODO
     Route::delete('/reservas/{reservaId}', [ReservaController::class, 'borraReserva'])->whereNumber('reservaId'); //TODO
+    
     //Rutas charlas
     Route::post('/charlas', [CharlaController::class, 'creaCharla']);
-    Route::put('/charlas/{charlaId}', [CharlaController::class, 'modificaCharla'])->whereNumber('charlaId'); //TODO
+    Route::put('/charlas/{charlaId}', [CharlaController::class, 'modificaCharla'])->whereNumber('charlaId');
     Route::delete('/charlas/{charlaId}', [CharlaController::class, 'borraCharla'])->whereNumber('charlaId'); //TODO
 
 });
