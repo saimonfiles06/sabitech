@@ -4,6 +4,7 @@ import { ApiError } from "../api/ApiError.js";
 import { useAuth } from "../auth/ContextoAuth.jsx";
 import "../styles/login-tarjeta.css";
 import "../styles/login-formulario.css";
+import "bootstrap-icons/font/bootstrap-icons.css";
 
 export function LoginView() {
   const [correo, setCorreo] = useState("");
@@ -50,7 +51,7 @@ export function LoginView() {
 
   return (
     <main className="login">
-      <div className="login-layout login-layout-registro">
+      <div className="login-layout">
         <aside className="login-pasos">
           <h1>Reserva tu plaza en las jornadas SABITECH</h1>
 
@@ -109,7 +110,12 @@ export function LoginView() {
                       : "Mostrar contraseña"
                   }
                 >
-                  {mostrarPassword ? "Ocultar" : "Mostrar"}
+                  <i
+                    className={
+                      mostrarPassword ? "bi bi-eye-slash" : "bi bi-eye"
+                    }
+                    aria-hidden="true"
+                  ></i>
                 </button>
               </div>
             </div>

@@ -182,7 +182,12 @@ export function RegisterView() {
                         : "Mostrar contraseña"
                     }
                   >
-                    {mostrarPassword ? "Ocultar" : "Mostrar"}
+                    <i
+                      className={
+                        mostrarPassword ? "bi bi-eye-slash" : "bi bi-eye"
+                      }
+                      aria-hidden="true"
+                    ></i>
                   </button>
                 </div>
               </div>
@@ -214,7 +219,14 @@ export function RegisterView() {
                         : "Mostrar contraseña"
                     }
                   >
-                    {mostrarConfirmarPassword ? "Ocultar" : "Mostrar"}
+                    <i
+                      className={
+                        mostrarConfirmarPassword
+                          ? "bi bi-eye-slash"
+                          : "bi bi-eye"
+                      }
+                      aria-hidden="true"
+                    ></i>
                   </button>
                 </div>
               </div>

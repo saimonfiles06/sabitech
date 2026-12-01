@@ -17,14 +17,25 @@
 
 .login-contenedor {
   width: 100%;
-  max-width: 420px;
+  flex: 1 1 0;
+  max-width: 440px;
   padding: 22px 28px;
   border: 1px solid #8884;
   border-radius: 12px;
   background-color: transparent;
   box-sizing: border-box;
 }
+/* =====================================
+   REGISTRO: ANCHURA PARA DOS COLUMNAS
+===================================== */
 
+.login-layout.login-layout-registro {
+  max-width: 1000px;
+}
+
+.login-layout.login-layout-registro .login-contenedor {
+  max-width: 620px;
+}
 /* -------------------------
    CABECERA
 ------------------------- */
@@ -64,11 +75,6 @@
   align-items: stretch;
   justify-content: center;
   gap: 24px;
-}
-
-.login-layout .login-contenedor {
-  flex: 1 1 0;
-  max-width: 440px;
 }
 
 .login-pasos {
