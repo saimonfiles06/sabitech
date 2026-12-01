@@ -201,10 +201,32 @@ class CharlaController extends Controller
         return response()->json(['mensaje' => 'Charla actualizada correctamente'], 200);
     }
 
-    //Elimina charla
-    public function borraCharla(int $idCharla): JsonResponse
-    {
-        // TODO
-        return response()->json(['mensaje' => 'Pendiente de implementar.'], 501);
-    }
+    //Elimina charla //! ¿Se borran las charlas o solo se cancelan?, si se cancelan hay que gwstionar el aviso desde la cancelación y ver que se hace con las reservas.
+    // public function borraCharla(Request $request, int $idCharla): JsonResponse
+    // {
+    //     $usuarioActual  = $request->user();
+    //     $esAdministrador = $usuarioActual->rol === 'administrador';
+
+    //     // Existe la charla?
+    //     $charla = DB::table('charla')->where('id', $idCharla)->first();
+    //     if(!$charla){
+    //         return response()->json(['mensaje' => 'No existe esa charla'], 404);
+    //     }
+
+    //     // Permiso: solo administrador
+    //     if (!$esAdministrador) {
+    //         return response()->json(['mensaje' => 'No tienes permiso para esa accion'], 403);
+    //     }
+
+    //     // Borra primero las reservas y luego la charla. //TODO ¿Como se manda aviso a los usuarios con reserva?
+        
+    //     // Primero saco la lista de reservas.
+    //     $reservas = DB::table('reservas')->where('charla_id', $idCharla);
+
+    //     // Segundo aviso de la cancelacion a los usuarios.
+
+    //     // TODO Necesario mailing implantado y ver como se hace.
+
+    //     return response()->json(['mensaje' => 'Pendiente de implementar.'], 501);
+    // }
 }
