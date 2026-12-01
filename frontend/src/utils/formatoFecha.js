@@ -39,3 +39,21 @@ export function formatearFecha(texto) {
     minute: "2-digit",
   });
 }
+
+/**
+ * "2026-11-20 10:00:00" (o "2026-11-20")
+ * Devuelve: { numero: 20, diaSemana: "viernes", mesAnio: "noviembre 2026" }
+ */
+export function formatearPartesDia(texto) {
+  if (!texto) return null;
+
+  // Una fecha sin hora se interpretaría en UTC: se fija a medianoche local
+  const iso = texto.replace(" ", "T");
+  const fecha = new Date(iso.length === 10 ? `${iso}T00:00:00` : iso);
+
+  return {
+    numero: fecha.getDate(),
+    diaSemana: fecha.toLocaleDateString("es-ES", { weekday: "long" }),
+    mesAnio: `${fecha.toLocaleDateString("es-ES", { month: "long" })} ${fecha.getFullYear()}`,
+  };
+}

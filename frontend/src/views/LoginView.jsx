@@ -4,6 +4,7 @@ import { ApiError } from "../api/ApiError.js";
 import { useAuth } from "../auth/ContextoAuth.jsx";
 import "../styles/login-tarjeta.css";
 import "../styles/login-formulario.css";
+import "bootstrap-icons/font/bootstrap-icons.css";
 
 export function LoginView() {
   const [correo, setCorreo] = useState("");
@@ -50,75 +51,94 @@ export function LoginView() {
 
   return (
     <main className="login">
-      <section className="login-contenedor">
-        <header className="login-header">
-          <h1>SABITECH</h1>
-          <h2>Iniciar sesión</h2>
-          <p>Introduce tus credenciales para acceder a tu cuenta.</p>
-        </header>
+      <div className="login-layout">
+        <aside className="login-pasos">
+          <h1>Reserva tu plaza en las jornadas SABITECH</h1>
 
-        <form className="login-formulario" onSubmit={handleSubmit}>
-          <div className="login-campo">
-            <label htmlFor="correo">Correo electrónico</label>
+          <ol className="login-pasos-lista">
+            <li>Consulta el programa.</li>
+            <li>Reserva y cancela tus plazas cuando quieras.</li>
+            <li>Accede con tu código QR el día de la charla.</li>
+          </ol>
+        </aside>
 
-            <input
-              type="email"
-              id="correo"
-              name="correo"
-              placeholder="ejemplo@correo.com"
-              value={correo}
-              onChange={(e) => setCorreo(e.target.value)}
-              autoComplete="username"
-              required
-            />
-          </div>
+        <section className="login-contenedor">
+          <header className="login-header">
+            <h1>SABITECH</h1>
+            <h2>Iniciar sesión</h2>
+            <p>Introduce tus credenciales para acceder a tu cuenta.</p>
+          </header>
 
-          <div className="login-campo">
-            <label htmlFor="password">Contraseña</label>
+          <form className="login-formulario" onSubmit={handleSubmit}>
+            <div className="login-campo">
+              <label htmlFor="correo">Correo electrónico</label>
 
-            <div className="login-password">
               <input
-                type={mostrarPassword ? "text" : "password"}
-                id="password"
-                name="password"
-                placeholder="Introduce tu contraseña"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                autoComplete="current-password"
+                type="email"
+                id="correo"
+                name="correo"
+                placeholder="ejemplo@correo.com"
+                value={correo}
+                onChange={(e) => setCorreo(e.target.value)}
+                autoComplete="username"
                 required
               />
-
-              <button
-                type="button"
-                className="login-password-toggle"
-                onClick={() => setMostrarPassword(!mostrarPassword)}
-                aria-label={
-                  mostrarPassword ? "Ocultar contraseña" : "Mostrar contraseña"
-                }
-              >
-                {mostrarPassword ? "Ocultar" : "Mostrar"}
-              </button>
             </div>
-          </div>
 
-          {error && (
-            <p className="login-error" role="alert">
-              {error}
+            <div className="login-campo">
+              <label htmlFor="password">Contraseña</label>
+
+              <div className="login-password">
+                <input
+                  type={mostrarPassword ? "text" : "password"}
+                  id="password"
+                  name="password"
+                  placeholder="Introduce tu contraseña"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  autoComplete="current-password"
+                  required
+                />
+
+                <button
+                  type="button"
+                  className="login-password-toggle"
+                  onClick={() => setMostrarPassword(!mostrarPassword)}
+                  aria-label={
+                    mostrarPassword
+                      ? "Ocultar contraseña"
+                      : "Mostrar contraseña"
+                  }
+                >
+                  <i
+                    className={
+                      mostrarPassword ? "bi bi-eye-slash" : "bi bi-eye"
+                    }
+                    aria-hidden="true"
+                  ></i>
+                </button>
+              </div>
+            </div>
+
+            {error && (
+              <p className="login-error" role="alert">
+                {error}
+              </p>
+            )}
+
+            <button type="submit" className="login-boton" disabled={enviando}>
+              {enviando ? "Entrando..." : "Iniciar sesión"}
+            </button>
+          </form>
+
+          <footer className="login-footer">
+            <p>
+              ¿Todavía no tienes una cuenta?{" "}
+              <Link to="/registro">Regístrate</Link>
             </p>
-          )}
-
-          <button type="submit" className="login-boton" disabled={enviando}>
-            {enviando ? "Entrando..." : "Iniciar sesión"}
-          </button>
-        </form>
-
-        <footer className="login-footer">
-          <p>
-            ¿Todavía no tienes una cuenta?{" "}
-            <Link to="/registro">Regístrate</Link>
-          </p>
-        </footer>
-      </section>
+          </footer>
+        </section>
+      </div>
     </main>
   );
 }

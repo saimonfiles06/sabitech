@@ -87,143 +87,171 @@ export function RegisterView() {
 
   return (
     <main className="login">
-      <section className="login-contenedor">
-        <header className="login-header">
-          <h1>SABITECH</h1>
-          <h2>Crear cuenta</h2>
-          <p>Introduce tus datos para crear una cuenta.</p>
-        </header>
+      <div className="login-layout login-layout-registro">
+        <aside className="login-pasos">
+          <h1>Crea tu cuenta en un minuto</h1>
 
-        <form className="login-formulario" onSubmit={handleSubmit}>
-          {/* Nombre */}
-          <div className="login-campo">
-            <label htmlFor="nombre">Nombre</label>
+          <ol className="login-pasos-lista">
+            <li>Rellena tus datos.</li>
+            <li>Confirma tu correo.</li>
+            <li>Reserva las charlas que te interesen.</li>
+          </ol>
+        </aside>
 
-            <input
-              type="text"
-              id="nombre"
-              name="nombre"
-              placeholder="Joan"
-              value={nombre}
-              onChange={(e) => setNombre(e.target.value)}
-              autoComplete="given-name"
-              required
-            />
-          </div>
+        <section className="login-contenedor">
+          <header className="login-header">
+            <h1>SABITECH</h1>
+            <h2>Crear cuenta</h2>
+            <p>Introduce tus datos para crear una cuenta.</p>
+          </header>
 
-          {/* Apellidos */}
-          <div className="login-campo">
-            <label htmlFor="apellidos">Apellidos</label>
+          <form className="login-formulario" onSubmit={handleSubmit}>
+            {/* Fila 1: Nombre + Apellidos */}
+            <div className="login-fila">
+              <div className="login-campo">
+                <label htmlFor="nombre">Nombre</label>
 
-            <input
-              type="text"
-              id="apellidos"
-              name="apellidos"
-              placeholder="Rosell Martín"
-              value={apellidos}
-              onChange={(e) => setApellidos(e.target.value)}
-              autoComplete="family-name"
-              required
-            />
-          </div>
+                <input
+                  type="text"
+                  id="nombre"
+                  name="nombre"
+                  placeholder="Joan"
+                  value={nombre}
+                  onChange={(e) => setNombre(e.target.value)}
+                  autoComplete="given-name"
+                  required
+                />
+              </div>
 
-          {/* Correo electrónico */}
-          <div className="login-campo">
-            <label htmlFor="correo">Correo electrónico</label>
+              <div className="login-campo">
+                <label htmlFor="apellidos">Apellidos</label>
 
-            <input
-              type="email"
-              id="correo"
-              name="correo"
-              placeholder="ejemplo@correo.com"
-              value={correo}
-              onChange={(e) => setCorreo(e.target.value)}
-              autoComplete="email"
-              required
-            />
-          </div>
+                <input
+                  type="text"
+                  id="apellidos"
+                  name="apellidos"
+                  placeholder="Rosell Martín"
+                  value={apellidos}
+                  onChange={(e) => setApellidos(e.target.value)}
+                  autoComplete="family-name"
+                  required
+                />
+              </div>
+            </div>
 
-          {/* Contraseña */}
-          <div className="login-campo">
-            <label htmlFor="password">Contraseña</label>
+            {/* Fila 2: Correo electrónico */}
+            <div className="login-campo">
+              <label htmlFor="correo">Correo electrónico</label>
 
-            <div className="login-password">
               <input
-                type={mostrarPassword ? "text" : "password"}
-                id="password"
-                name="password"
-                placeholder="Introduce tu contraseña"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                autoComplete="new-password"
+                type="email"
+                id="correo"
+                name="correo"
+                placeholder="ejemplo@correo.com"
+                value={correo}
+                onChange={(e) => setCorreo(e.target.value)}
+                autoComplete="email"
                 required
               />
-
-              <button
-                type="button"
-                className="login-password-toggle"
-                onClick={() => setMostrarPassword(!mostrarPassword)}
-                aria-label={
-                  mostrarPassword ? "Ocultar contraseña" : "Mostrar contraseña"
-                }
-              >
-                {mostrarPassword ? "Ocultar" : "Mostrar"}
-              </button>
             </div>
-          </div>
 
-          {/* Confirmar contraseña */}
-          <div className="login-campo">
-            <label htmlFor="confirmarPassword">Confirmar contraseña</label>
+            {/* Fila 3: Contraseña + Confirmar contraseña */}
+            <div className="login-fila">
+              <div className="login-campo">
+                <label htmlFor="password">Contraseña</label>
 
-            <div className="login-password">
-              <input
-                type={mostrarConfirmarPassword ? "text" : "password"}
-                id="confirmarPassword"
-                name="confirmarPassword"
-                placeholder="Repite tu contraseña"
-                value={confirmarPassword}
-                onChange={(e) => setConfirmarPassword(e.target.value)}
-                autoComplete="new-password"
-                required
-              />
+                <div className="login-password">
+                  <input
+                    type={mostrarPassword ? "text" : "password"}
+                    id="password"
+                    name="password"
+                    placeholder="Tu contraseña"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    autoComplete="new-password"
+                    required
+                  />
 
-              <button
-                type="button"
-                className="login-password-toggle"
-                onClick={() =>
-                  setMostrarConfirmarPassword(!mostrarConfirmarPassword)
-                }
-                aria-label={
-                  mostrarConfirmarPassword
-                    ? "Ocultar contraseña"
-                    : "Mostrar contraseña"
-                }
-              >
-                {mostrarConfirmarPassword ? "Ocultar" : "Mostrar"}
-              </button>
+                  <button
+                    type="button"
+                    className="login-password-toggle"
+                    onClick={() => setMostrarPassword(!mostrarPassword)}
+                    aria-label={
+                      mostrarPassword
+                        ? "Ocultar contraseña"
+                        : "Mostrar contraseña"
+                    }
+                  >
+                    <i
+                      className={
+                        mostrarPassword ? "bi bi-eye-slash" : "bi bi-eye"
+                      }
+                      aria-hidden="true"
+                    ></i>
+                  </button>
+                </div>
+              </div>
+
+              <div className="login-campo">
+                <label htmlFor="confirmarPassword">Confirmar contraseña</label>
+
+                <div className="login-password">
+                  <input
+                    type={mostrarConfirmarPassword ? "text" : "password"}
+                    id="confirmarPassword"
+                    name="confirmarPassword"
+                    placeholder="Repite tu contraseña"
+                    value={confirmarPassword}
+                    onChange={(e) => setConfirmarPassword(e.target.value)}
+                    autoComplete="new-password"
+                    required
+                  />
+
+                  <button
+                    type="button"
+                    className="login-password-toggle"
+                    onClick={() =>
+                      setMostrarConfirmarPassword(!mostrarConfirmarPassword)
+                    }
+                    aria-label={
+                      mostrarConfirmarPassword
+                        ? "Ocultar contraseña"
+                        : "Mostrar contraseña"
+                    }
+                  >
+                    <i
+                      className={
+                        mostrarConfirmarPassword
+                          ? "bi bi-eye-slash"
+                          : "bi bi-eye"
+                      }
+                      aria-hidden="true"
+                    ></i>
+                  </button>
+                </div>
+              </div>
             </div>
-          </div>
 
-          {/* Mensaje de error */}
-          {error && (
-            <p className="login-error" role="alert">
-              {error}
+            {/* Mensaje de error */}
+            {error && (
+              <p className="login-error" role="alert">
+                {error}
+              </p>
+            )}
+
+            {/* Fila 4: Botón de registro */}
+            <button type="submit" className="login-boton" disabled={enviando}>
+              {enviando ? "Creando cuenta..." : "Crear cuenta"}
+            </button>
+          </form>
+
+          <footer className="login-footer">
+            <p>
+              ¿Ya tienes una cuenta? <Link to="/login">Inicia sesión</Link>
             </p>
-          )}
-
-          {/* Botón de registro */}
-          <button type="submit" className="login-boton" disabled={enviando}>
-            {enviando ? "Creando cuenta..." : "Crear cuenta"}
-          </button>
-        </form>
-
-        <footer className="login-footer">
-          <p>
-            ¿Ya tienes una cuenta? <Link to="/login">Inicia sesión</Link>
-          </p>
-        </footer>
-      </section>
+          </footer>
+        </section>
+      </div>
     </main>
   );
 }

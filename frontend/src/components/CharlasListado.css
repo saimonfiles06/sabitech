@@ -3,40 +3,61 @@
 }
 
 /* -------------------------
-   CABECERA DE CHARLAS
+   GRUPO DE CHARLAS POR DÍA
 ------------------------- */
 
-.inicio-bloque-cabecera {
-  display: flex;
-  justify-content: space-between;
+.grupo-dia {
+  margin-bottom: 36px;
+}
+
+.grupo-dia:last-child {
+  margin-bottom: 0;
+}
+
+/* Título: número del día a la izquierda ocupando 2 líneas;
+   a la derecha, día de la semana y debajo mes y año */
+
+.grupo-dia-titulo {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 12px;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 22px;
-}
+  justify-content: start;
 
-.inicio-bloque-cabecera h2 {
-  margin: 0;
-  color: var(--azul-3);
-  font-size: 25px;
-}
+  margin: 0 0 16px;
 
-.inicio-bloque-cabecera p {
-  margin: 5px 0 0;
-  color: var(--azul-4);
-  font-size: 14px;
-  opacity: 0.75;
-}
-
-.inicio-total-charlas {
-  flex-shrink: 0;
-  padding: 7px 13px;
-  color: var(--azul-1);
-  background-color: #e8f3fb;
-  border: 1px solid #cde3f3;
-  border-radius: 999px;
-  font-size: 13px;
+  color: #000;
   font-weight: 600;
+  letter-spacing: 0;
+  text-align: left;
 }
+
+.grupo-dia-numero {
+  grid-row: 1 / span 2;
+
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.grupo-dia-semana {
+  align-self: end;
+
+  font-size: 18px;
+  line-height: 1.2;
+  text-transform: capitalize;
+}
+
+.grupo-dia-mes {
+  align-self: start;
+
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-transform: capitalize;
+}
+
 /* -------------------------
    LISTADO DE CHARLAS
 ------------------------- */
@@ -71,25 +92,28 @@
     margin-bottom: 30px;
   }
 
-  .inicio-bloque-cabecera {
-    margin-bottom: 17px;
-    gap: 8px;
+  .grupo-dia {
+    margin-bottom: 28px;
   }
 
-  .inicio-bloque-cabecera h2 {
-    font-size: 20px;
+  .grupo-dia-titulo {
+    column-gap: 10px;
+    margin-bottom: 12px;
   }
 
-  .inicio-bloque-cabecera p {
-    font-size: 12px;
+  .grupo-dia-numero {
+    font-size: 40px;
   }
 
-  .inicio-total-charlas {
-    padding: 6px 9px;
-    font-size: 11px;
+  .grupo-dia-semana {
+    font-size: 15px;
   }
 
-  /* DOS COLUMNAS */
+  .grupo-dia-mes {
+    font-size: 13px;
+  }
+
+  /* UNA COLUMNA */
 
   .lista-charlas {
     grid-template-columns: 1fr;
