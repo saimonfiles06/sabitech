@@ -87,7 +87,7 @@ export function RegisterView() {
 
   return (
     <main className="login">
-      <div className="login-layout">
+      <div className="login-layout login-layout-registro">
         <aside className="login-pasos">
           <h1>Crea tu cuenta en un minuto</h1>
 
@@ -106,39 +106,40 @@ export function RegisterView() {
           </header>
 
           <form className="login-formulario" onSubmit={handleSubmit}>
-            {/* Nombre */}
-            <div className="login-campo">
-              <label htmlFor="nombre">Nombre</label>
+            {/* Fila 1: Nombre + Apellidos */}
+            <div className="login-fila">
+              <div className="login-campo">
+                <label htmlFor="nombre">Nombre</label>
 
-              <input
-                type="text"
-                id="nombre"
-                name="nombre"
-                placeholder="Joan"
-                value={nombre}
-                onChange={(e) => setNombre(e.target.value)}
-                autoComplete="given-name"
-                required
-              />
+                <input
+                  type="text"
+                  id="nombre"
+                  name="nombre"
+                  placeholder="Joan"
+                  value={nombre}
+                  onChange={(e) => setNombre(e.target.value)}
+                  autoComplete="given-name"
+                  required
+                />
+              </div>
+
+              <div className="login-campo">
+                <label htmlFor="apellidos">Apellidos</label>
+
+                <input
+                  type="text"
+                  id="apellidos"
+                  name="apellidos"
+                  placeholder="Rosell Martín"
+                  value={apellidos}
+                  onChange={(e) => setApellidos(e.target.value)}
+                  autoComplete="family-name"
+                  required
+                />
+              </div>
             </div>
 
-            {/* Apellidos */}
-            <div className="login-campo">
-              <label htmlFor="apellidos">Apellidos</label>
-
-              <input
-                type="text"
-                id="apellidos"
-                name="apellidos"
-                placeholder="Rosell Martín"
-                value={apellidos}
-                onChange={(e) => setApellidos(e.target.value)}
-                autoComplete="family-name"
-                required
-              />
-            </div>
-
-            {/* Correo electrónico */}
+            {/* Fila 2: Correo electrónico */}
             <div className="login-campo">
               <label htmlFor="correo">Correo electrónico</label>
 
@@ -154,67 +155,68 @@ export function RegisterView() {
               />
             </div>
 
-            {/* Contraseña */}
-            <div className="login-campo">
-              <label htmlFor="password">Contraseña</label>
+            {/* Fila 3: Contraseña + Confirmar contraseña */}
+            <div className="login-fila">
+              <div className="login-campo">
+                <label htmlFor="password">Contraseña</label>
 
-              <div className="login-password">
-                <input
-                  type={mostrarPassword ? "text" : "password"}
-                  id="password"
-                  name="password"
-                  placeholder="Introduce tu contraseña"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  autoComplete="new-password"
-                  required
-                />
+                <div className="login-password">
+                  <input
+                    type={mostrarPassword ? "text" : "password"}
+                    id="password"
+                    name="password"
+                    placeholder="Tu contraseña"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    autoComplete="new-password"
+                    required
+                  />
 
-                <button
-                  type="button"
-                  className="login-password-toggle"
-                  onClick={() => setMostrarPassword(!mostrarPassword)}
-                  aria-label={
-                    mostrarPassword
-                      ? "Ocultar contraseña"
-                      : "Mostrar contraseña"
-                  }
-                >
-                  {mostrarPassword ? "Ocultar" : "Mostrar"}
-                </button>
+                  <button
+                    type="button"
+                    className="login-password-toggle"
+                    onClick={() => setMostrarPassword(!mostrarPassword)}
+                    aria-label={
+                      mostrarPassword
+                        ? "Ocultar contraseña"
+                        : "Mostrar contraseña"
+                    }
+                  >
+                    {mostrarPassword ? "Ocultar" : "Mostrar"}
+                  </button>
+                </div>
               </div>
-            </div>
 
-            {/* Confirmar contraseña */}
-            <div className="login-campo">
-              <label htmlFor="confirmarPassword">Confirmar contraseña</label>
+              <div className="login-campo">
+                <label htmlFor="confirmarPassword">Confirmar contraseña</label>
 
-              <div className="login-password">
-                <input
-                  type={mostrarConfirmarPassword ? "text" : "password"}
-                  id="confirmarPassword"
-                  name="confirmarPassword"
-                  placeholder="Repite tu contraseña"
-                  value={confirmarPassword}
-                  onChange={(e) => setConfirmarPassword(e.target.value)}
-                  autoComplete="new-password"
-                  required
-                />
+                <div className="login-password">
+                  <input
+                    type={mostrarConfirmarPassword ? "text" : "password"}
+                    id="confirmarPassword"
+                    name="confirmarPassword"
+                    placeholder="Repite tu contraseña"
+                    value={confirmarPassword}
+                    onChange={(e) => setConfirmarPassword(e.target.value)}
+                    autoComplete="new-password"
+                    required
+                  />
 
-                <button
-                  type="button"
-                  className="login-password-toggle"
-                  onClick={() =>
-                    setMostrarConfirmarPassword(!mostrarConfirmarPassword)
-                  }
-                  aria-label={
-                    mostrarConfirmarPassword
-                      ? "Ocultar contraseña"
-                      : "Mostrar contraseña"
-                  }
-                >
-                  {mostrarConfirmarPassword ? "Ocultar" : "Mostrar"}
-                </button>
+                  <button
+                    type="button"
+                    className="login-password-toggle"
+                    onClick={() =>
+                      setMostrarConfirmarPassword(!mostrarConfirmarPassword)
+                    }
+                    aria-label={
+                      mostrarConfirmarPassword
+                        ? "Ocultar contraseña"
+                        : "Mostrar contraseña"
+                    }
+                  >
+                    {mostrarConfirmarPassword ? "Ocultar" : "Mostrar"}
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -225,7 +227,7 @@ export function RegisterView() {
               </p>
             )}
 
-            {/* Botón de registro */}
+            {/* Fila 4: Botón de registro */}
             <button type="submit" className="login-boton" disabled={enviando}>
               {enviando ? "Creando cuenta..." : "Crear cuenta"}
             </button>
