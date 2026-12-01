@@ -14,6 +14,13 @@ class ReservaController extends Controller
             return response()->json(['message' => 'No tienes permisos para esta accion'], 403);
         }
 
+        // Filtro opcional: /api/reservas?estado=confirmada
+        $datos = $peticion->validate(
+            ['estado' => ['nullable', 'in:confirmada,cancelada']],
+            ['estado.in' => 'El estado ha de ser confirmada o cancelada.']
+        );
+        $estado = $datos['estado'] ?? null;
+
         $reservas = DB::table('reservas')
             ->join('usuarios', 'reservas.usuario_id', '=', 'usuarios.id')
             ->join('charlas', 'reservas.charla_id', '=', 'charlas.id')
@@ -30,13 +37,16 @@ class ReservaController extends Controller
                 'reservas.estado',
                 'reservas.correo_enviado_en',
                 'reservas.hora_entrada',
-                'reservas.created_at'
+                'reservas.created_at',
+                'reservas.updated_at'
             )
-
+            ->when($estado, function ($consulta) use ($estado) {
+                $consulta->where('reservas.estado', $estado);
+            })
             ->orderBy('reservas.id')
             ->get();
 
-        return response()->json(['data' => $reservas]);
+        return response()->json(['data' => $reservas], 200);
 
         // Respuesta JSON
         // ==============
