@@ -4,13 +4,13 @@
 | Semana    | 23 nov - 29 nov                                                                                                                                                                                                                                                                                                                                                                |
 | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | David     | Trabajo en back.<br>- Rutas de endpoints faltantes y creación de las funciones relacionadas a falta de rellenar.<br>- Añadidos campos de aforo y plazas en charla (controller en back y modelo en front).<br>- Añadido filtro por rama en index de charlasController.<br>- creaCharla añadida en charlaController.<br>- ReservasCharla implementado y documentación endpoints. |
-| Joan      | - Refactorización css de las diferentes vistas para separarlo por componentes.<br>- Cambios en la UI de las diferentes vistas.<br>- Creación nueva función en formatoFecha.js para formatear la fecha de los grupos de charlas.                                                                                                                                                |
+| Joan      | - Refactorización css de las diferentes vistas para separarlo por componentes.<br>- Creación nueva función en formatoFecha.js para formatear la fecha de los grupos de charlas.                                                                                                                                                                                                |
 | Alejandro |                                                                                                                                                                                                                                                                                                                                                                                |
 
 | Semana    | 30 nov - 6 Dic                                    |
 | --------- | ------------------------------------------------- |
 | David     | - Añadido edición y borrado en usuarioController. |
-| Joan      |                                                   |
+| Joan      | - Cambios en la UI de las diferentes vistas.      |
 | Alejandro |                                                   |
 
 | Semana    | 7 Dic - 13 Dic |
