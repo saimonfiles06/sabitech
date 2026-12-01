@@ -17,12 +17,24 @@
 
 .login-contenedor {
   width: 100%;
-  max-width: 420px;
-  padding: 36px;
+  flex: 1 1 0;
+  max-width: 440px;
+  padding: 22px 28px;
   border: 1px solid #8884;
   border-radius: 12px;
   background-color: transparent;
   box-sizing: border-box;
+}
+/* =====================================
+   REGISTRO: ANCHURA PARA DOS COLUMNAS
+===================================== */
+
+.login-layout.login-layout-registro {
+  max-width: 1000px;
+}
+
+.login-layout.login-layout-registro .login-contenedor {
+  max-width: 620px;
 }
 /* -------------------------
    CABECERA
@@ -30,33 +42,98 @@
 
 .login-header {
   text-align: center;
-  margin-bottom: 32px;
+  margin-bottom: 16px;
 }
 
 .login-header h1 {
-  margin: 0 0 28px;
-  font-size: 28px;
+  margin: 0 0 8px;
+  font-size: 24px;
   font-weight: 700;
   letter-spacing: 2px;
 }
 
 .login-header h2 {
-  margin: 0 0 10px;
-  font-size: 24px;
+  margin: 0 0 4px;
+  font-size: 20px;
 }
 
 .login-header p {
   margin: 0;
-  font-size: 14px;
+  font-size: 13px;
   opacity: 0.8;
   line-height: 1.5;
 }
+
+/* =====================================
+   TARJETA DE PASOS + FORMULARIO
+===================================== */
+
+.login-layout {
+  width: 100%;
+  max-width: 920px;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 24px;
+}
+
+.login-pasos {
+  flex: 1 1 0;
+  max-width: 440px;
+  padding: 22px 28px;
+  border: 1px solid #8884;
+  border-radius: 12px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.login-pasos h1 {
+  margin: 0 0 20px;
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.login-pasos-lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: paso;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.login-pasos-lista li {
+  counter-increment: paso;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.login-pasos-lista li::before {
+  content: counter(paso);
+  flex: 0 0 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: #3986c8;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
 /* -------------------------
    PIE DEL FORMULARIO
 ------------------------- */
 
 .login-footer {
-  margin-top: 28px;
+  margin-top: 14px;
   text-align: center;
 }
 
@@ -75,6 +152,7 @@
 .login-footer a:hover {
   text-decoration: underline;
 }
+
 /* =====================================
    RESPONSIVE - TABLET
    769px - 1023px
@@ -87,15 +165,20 @@
 
   .login-contenedor {
     max-width: 400px;
-    padding: 32px;
+    padding: 22px 28px;
   }
 
-  .login-header h1 {
-    font-size: 27px;
+  .login-layout {
+    flex-direction: column;
+    align-items: center;
+    max-width: 440px;
   }
 
-  .login-header h2 {
-    font-size: 23px;
+  .login-layout .login-contenedor,
+  .login-pasos {
+    flex: none;
+    width: 100%;
+    max-width: 100%;
   }
 }
 
@@ -112,31 +195,37 @@
     box-sizing: border-box;
   }
 
-  .login-contenedor {
+  /* La tarjeta de pasos no se muestra en móvil */
+  .login-pasos {
+    display: none;
+  }
+
+  .login-layout {
+    max-width: 100%;
+  }
+
+  .login-contenedor,
+  .login-layout .login-contenedor {
     width: 100%;
     max-width: 100%;
-    padding: 26px 22px;
+    padding: 20px 18px;
   }
 
   .login-header {
-    margin-bottom: 24px;
+    margin-bottom: 14px;
   }
 
   .login-header h1 {
-    font-size: 25px;
-    margin-bottom: 20px;
+    font-size: 22px;
+    margin-bottom: 8px;
   }
 
   .login-header h2 {
-    font-size: 21px;
-  }
-
-  .login-header p {
-    font-size: 13px;
+    font-size: 19px;
   }
 
   .login-footer {
-    margin-top: 22px;
+    margin-top: 12px;
   }
 
   .login-footer p {

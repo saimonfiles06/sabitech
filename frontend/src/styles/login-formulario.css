@@ -5,23 +5,23 @@
 .login-formulario {
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 12px;
 }
 
 .login-campo {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 5px;
 }
 
 .login-campo label {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
 }
 
 .login-campo input {
   width: 100%;
-  padding: 12px 14px;
+  padding: 9px 12px;
   border: 1px solid #8885;
   border-radius: 8px;
   background-color: transparent;
@@ -42,6 +42,21 @@
   border-color: #3986c8;
   box-shadow: 0 0 0 3px #3986c833;
 }
+
+/* -------------------------
+   FILAS DE DOS COLUMNAS
+------------------------- */
+
+.login-fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.login-fila > .login-campo {
+  min-width: 0;
+}
+
 /* -------------------------
    CONTRASEÑA
 ------------------------- */
@@ -53,17 +68,17 @@
 }
 
 .login-password input {
-  padding-right: 85px;
+  padding-right: 74px;
 }
 
 .login-password-toggle {
   position: absolute;
-  right: 12px;
+  right: 10px;
   padding: 4px;
   border: none;
   background: none;
   color: #3986c8;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -71,22 +86,24 @@
 .login-password-toggle:hover {
   text-decoration: underline;
 }
+
 /* -------------------------
    ERRORES
 ------------------------- */
 
 .login-error {
-  margin: -4px 0 0;
+  margin: 0;
   color: #d64545;
   font-size: 13px;
 }
+
 /* -------------------------
    BOTÓN PRINCIPAL
 ------------------------- */
 
 .login-boton {
   width: 100%;
-  padding: 13px;
+  padding: 11px;
   border: none;
   border-radius: 8px;
   background-color: #3986c8;
@@ -116,37 +133,22 @@
     gap: 17px;
   }
 }
-
 /* =====================================
    RESPONSIVE - MÓVIL
    Hasta 768px
 ===================================== */
 
 @media (max-width: 768px) {
-  .login-formulario {
-    gap: 16px;
-  }
-
-  .login-campo label {
-    font-size: 13px;
-  }
-
   .login-campo input {
-    padding: 12px;
+    padding: 9px 12px;
     font-size: 14px;
-  }
-
-  .login-password input {
-    padding-right: 85px;
-  }
-
-  .login-password-toggle {
-    right: 10px;
-    font-size: 12px;
   }
 
   .login-boton {
-    padding: 12px;
+    padding: 11px;
     font-size: 14px;
+  }
+  .login-fila {
+    grid-template-columns: 1fr;
   }
 }
