@@ -133,3 +133,9 @@ Se acuerda nuevo trabajo en ramas; en main solo funcionalidades acabadas, dev/ra
 División faena: David endpoints; Alejandro y Joan front.
 
 Front migración hacia mockups y refactorización css (separación por componentes).
+
+
+# 1/12/2026
+
+Reunion para hablar de la discrepancia en la productividad de uno de los componentes del grupo.
+Se le pide que cree una rama propia y suba a github el trabajo realizado en ese momento y si tiene errores que en posteriores commits lo vaya corrigiendo
