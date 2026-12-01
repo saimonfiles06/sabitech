@@ -239,14 +239,59 @@ class ReservaController extends Controller
 
     public function modificaReserva(Request $request, int $idReserva): JsonResponse
     {
-        // TODO
-        return response()->json(['message' => 'Pendiente de implementar.'], 501);
+        $usuarioActual = $request->user();
+        $esAdministrador = $usuarioActual->rol === 'administrador';
+
+    // La reserva existe?
+    $reserva = DB::table('reservas')->where('id', $idReserva)->first();
+    if (!$reserva) {
+        return response()->json(['mensaje' => 'Reserva no encontrada.'], 404);
     }
+
+    // Permisos: el propio usuario o el administrador
+    if ($usuarioActual->id !== $reserva->usuario_id && !$esAdministrador) {
+        return response()->json(['mensaje' => 'No tienes permisos para esta acción.'], 403);
+    }
+
+    // Solo se puede cambiar el estado
+    $datos = $request->validate(
+        ['estado' => ['required', 'in:cancelada']],
+        ['estado.in' => 'El estado solo puede cambiar a cancelada.']
+    );
+
+    DB::table('reservas')
+        ->where('id', $idReserva)
+        ->update([
+            'estado'     => $datos['estado'],
+            'updated_at' => now(),
+        ]);
+
+    return response()->json(['message' => 'Reserva actualizada correctamente.'], 200);
+    }
+
+
 
     public function borraReserva(Request $request, int $idReserva): JsonResponse
     {
-        // TODO
-        return response()->json(['message' => 'Pendiente de implementar.'], 501);
+        $usuarioActual = $request->user();
+        $esAdministrador = $usuarioActual->rol === 'administrador';
+
+    // La reserva existe?
+    $reserva = DB::table('reservas')->where('id', $idReserva)->first();
+    if (!$reserva) {
+        return response()->json(['mensaje' => 'Reserva no encontrada.'], 404);
+    }
+
+    // Permisos: solo administrador
+    if (!$esAdministrador) {
+        return response()->json(['mensaje' => 'No tienes permisos para esta acción.'], 403);
+    }
+    
+    //ToDo sumar las reservas asistidas en la charla
+
+    DB::table('reservas')->where('id', $idReserva)->delete();
+    
+    return response()->json(['mensaje' => 'Reserva eliminada correctamente.'], 200);
     }
 }
 
