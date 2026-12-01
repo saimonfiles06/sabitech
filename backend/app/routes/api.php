@@ -29,8 +29,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/reservas', [ReservaController::class, 'reservar']);
     Route::get('/usuarios/{usuarioId}/reservas', [ReservaController::class, 'reservasUsuario'])->whereNumber('usuarioId');
     Route::get('/charlas/{charlaId}/reservas', [ReservaController::class, 'reservasCharla'])->whereNumber('charlaId');
-    Route::put('/reservas/{reservaId}', [ReservaController::class, 'modificaReserva'])->whereNumber('reservaId'); //TODO
-    Route::delete('/reservas/{reservaId}', [ReservaController::class, 'borraReserva'])->whereNumber('reservaId'); //TODO
+    Route::put('/reservas/{reservaId}', [ReservaController::class, 'modificaReserva'])->whereNumber('reservaId');
+    Route::delete('/reservas/{reservaId}', [ReservaController::class, 'borraReserva'])->whereNumber('reservaId');
     
     //Rutas charlas
     Route::post('/charlas', [CharlaController::class, 'creaCharla']);
