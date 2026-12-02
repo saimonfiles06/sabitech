@@ -3,6 +3,9 @@ import { InicioView } from "./views/InicioView.jsx";
 import { LoginView } from "./views/LoginView.jsx";
 import { RegisterView } from "./views/RegisterView.jsx";
 import PerfilView from "./views/PerfilView.jsx";
+import { AccesibilidadView } from "./views/AccesibilidadView.jsx";
+import { PoliticaPrivacidadView } from "./views/PoliticaPrivacidadView.jsx";
+import { AvisoLegalView } from "./views/AvisoLegalView.jsx";
 
 function App() {
   return (
@@ -11,6 +14,9 @@ function App() {
       <Route path="/login" element={<LoginView />} />
       <Route path="/registro" element={<RegisterView />} />
       <Route path="/perfil" element={<PerfilView />} />
+      <Route path="/accesibilidad" element={<AccesibilidadView />} />
+      <Route path="/politica-privacidad" element={<PoliticaPrivacidadView />} />
+      <Route path="/aviso-legal" element={<AvisoLegalView />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

@@ -14,9 +14,7 @@ const CONTACTO = {
   direccion: "Calle San Vicente Mártir, 148, 46007 Valencia",
 };
 
-// Logos en frontend/public/ (si aún no existen, se muestra el texto alternativo)
-//TODO: Meter en las carpetas los logos + Cambio rutas si fuera necesario
-const LOGO_XTART = "/logo_xtart.png"; // TODO: ruta correcta al logo de Xtart
+const LOGO_XTART = "/logo_xtart.png";
 const LOGO_DESARROLLADORA = "/favicon-synapseIQ.svg";
 
 function Footer() {
