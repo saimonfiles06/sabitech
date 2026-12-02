@@ -1,5 +1,11 @@
+import { useEffect, useState } from "react";
 import BienvenidaCabecera from "../components/BienvenidaCabecera";
 import BienvenidaPiePagina from "../components/BienvenidaPiePagina";
+import { list as listarCharlas } from "../api/CharlaApi.js";
+import { formatearDia, formatearHora } from "../utils/formatoFecha.js";
+import imagenTech from "../assets/img/charlas/Imagen_Ref_Tech.avif";
+import imagenSalud from "../assets/img/charlas/Imagen_Ref_Salud.avif";
+import imagenBusiness from "../assets/img/charlas/Imagen_Ref_Buisness.avif";
 import "./LandingView.css";
 
 const categories = [
@@ -39,39 +45,11 @@ const categories = [
     description: "Estrategia, marketing y transformación digital.",
   },
 ];
-
-const featuredTalks = [
-  {
-    category: "DESARROLLO WEB",
-    title: "Accesibilidad web más allá del contraste",
-    date: "Mar 16 feb · 10:00–11:00",
-    room: "Aula Magna",
-    speaker: "Laura Gómez",
-    availability: "34 de 80 libres",
-    image:
-      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=700&q=85",
-  },
-  {
-    category: "INTELIGENCIA ARTIFICIAL",
-    title: "IA generativa en el día a día de un programador",
-    date: "Mar 16 feb · 13:00–14:00",
-    room: "Aula Magna",
-    speaker: "Marta Herrero",
-    availability: "Últimas 12 plazas",
-    image:
-      "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=700&q=85",
-  },
-  {
-    category: "SALUD Y BIENESTAR",
-    title: "Tecnología y salud: innovación al servicio de las personas",
-    date: "Mié 17 feb · 11:30–12:30",
-    room: "Sala 1",
-    speaker: "Ponente por confirmar",
-    availability: "Plazas disponibles",
-    image:
-      "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=700&q=85",
-  },
-];
+const imagenesPorRama = {
+  Tech: imagenTech,
+  Salud: imagenSalud,
+  Business: imagenBusiness,
+};
 
 function ArrowIcon() {
   return (
@@ -91,6 +69,33 @@ function TalkMeta({ icon, children }) {
 }
 
 export default function Home() {
+  const [charlas, setCharlas] = useState([]);
+  const [cargandoCharlas, setCargandoCharlas] = useState(true);
+  const [errorCharlas, setErrorCharlas] = useState(null);
+
+  useEffect(() => {
+    async function cargarCharlas() {
+      try {
+        const resultado = await listarCharlas();
+
+        // Una charla de cada rama
+        const ramas = ["Tech", "Salud", "Business"];
+
+        const seleccionadas = ramas
+          .map((rama) => resultado.find((charla) => charla.rama === rama))
+          .filter(Boolean);
+
+        setCharlas(seleccionadas);
+      } catch (error) {
+        console.error("Error cargando charlas destacadas:", error);
+        setErrorCharlas("No se han podido cargar las charlas.");
+      } finally {
+        setCargandoCharlas(false);
+      }
+    }
+
+    cargarCharlas();
+  }, []);
   return (
     <>
       <BienvenidaCabecera />
@@ -190,44 +195,76 @@ export default function Home() {
           </div>
 
           <div className="home-talks">
-            {featuredTalks.map((talk) => (
-              <article className="home-talk" key={talk.title}>
-                <img
-                  className="home-talk__image"
-                  src={talk.image}
-                  alt=""
-                  loading="lazy"
-                />
-                <div className="home-talk__body">
-                  <span className="home-talk__category">{talk.category}</span>
-                  <h3>{talk.title}</h3>
-                  <div className="home-talk__metadata">
-                    <TalkMeta icon="▦">{talk.date}</TalkMeta>
-                    <TalkMeta icon="⌖">{talk.room}</TalkMeta>
-                    <TalkMeta icon="♙">{talk.speaker}</TalkMeta>
+            {cargandoCharlas ? (
+              <p className="home-talks__message">
+                Cargando charlas destacadas...
+              </p>
+            ) : errorCharlas ? (
+              <p className="home-talks__message home-talks__error">
+                {errorCharlas}
+              </p>
+            ) : charlas.length === 0 ? (
+              <p className="home-talks__message">
+                Actualmente no hay charlas destacadas disponibles.
+              </p>
+            ) : (
+              charlas.map((talk) => (
+                <article className="home-talk" key={talk.id}>
+                  {talk.url_imagen ? (
+                    <img
+                      className="home-talk__image"
+                      src={imagenesPorRama[talk.rama] || talk.url_imagen}
+                      alt={`Imagen de la charla ${talk.titulo}`}
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div className="home-talk__image home-talk__image--empty">
+                      <span aria-hidden="true">✦</span>
+                    </div>
+                  )}
+
+                  <div className="home-talk__body">
+                    <span className="home-talk__category">{talk.rama}</span>
+
+                    <h3>{talk.titulo}</h3>
+
+                    <div className="home-talk__metadata">
+                      <TalkMeta icon="▦">
+                        {formatearDia(talk.fecha_hora_charla)} ·{" "}
+                        {formatearHora(talk.fecha_hora_charla)}–
+                        {formatearHora(talk.fecha_hora_fin)}
+                      </TalkMeta>
+
+                      <TalkMeta icon="⌖">{talk.nombre_sala}</TalkMeta>
+
+                      <TalkMeta icon="♙">
+                        {talk.nombre_ponente} {talk.apellidos_ponente}
+                      </TalkMeta>
+                    </div>
+
+                    <div className="home-talk__bottom">
+                      <a href="/catalogo" className="home-talk__more">
+                        + Info
+                      </a>
+
+                      <span className="home-talk__availability">
+                        {talk.plazas_libres > 0
+                          ? `${talk.plazas_libres} plazas libres`
+                          : "Completa"}
+                      </span>
+
+                      <a
+                        href="/login"
+                        className="home-button home-button--primary home-button--reserve"
+                      >
+                        Reservar plaza
+                      </a>
+                    </div>
                   </div>
-                  <div className="home-talk__bottom">
-                    <a href="/catalogo" className="home-talk__more">
-                      + Info
-                    </a>
-                    <span className="home-talk__availability">
-                      {talk.availability}
-                    </span>
-                    <a
-                      href="/login"
-                      className="home-button home-button--primary home-button--reserve"
-                    >
-                      Reservar plaza
-                    </a>
-                  </div>
-                </div>
-              </article>
-            ))}
+                </article>
+              ))
+            )}
           </div>
-          <p className="home-demo-note">
-            Las charlas mostradas son ejemplos de presentación. Sustituye estos
-            datos por los registros reales del catálogo.
-          </p>
         </section>
 
         <section className="home-section home-steps">

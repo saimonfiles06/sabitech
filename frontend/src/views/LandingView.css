@@ -413,12 +413,6 @@
   padding: 0 12px;
   font-size: 10px;
 }
-/* Estiliza la nota que aclara que las charlas son datos de ejemplo. */
-.home-demo-note {
-  margin: 12px 0 0;
-  color: #77718d;
-  font-size: 11px;
-}
 
 /* Controla el espacio de la sección sobre cómo participar. */
 .home-steps {
@@ -479,6 +473,17 @@
   font-size: 13px;
   line-height: 1.4;
   margin: 10px 0 0;
+}
+.home-talks__message {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 35px 20px;
+  color: #39345d;
+  font-size: 14px;
+}
+
+.home-talks__error {
+  color: #c50050;
 }
 
 /* Ajustes para pantallas medianas y tablets. */
