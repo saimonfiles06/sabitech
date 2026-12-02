@@ -35,6 +35,6 @@ Route::middleware('auth:sanctum')->group(function () {
     //Rutas charlas
     Route::post('/charlas', [CharlaController::class, 'creaCharla']);
     Route::put('/charlas/{charlaId}', [CharlaController::class, 'modificaCharla'])->whereNumber('charlaId');
-    Route::delete('/charlas/{charlaId}', [CharlaController::class, 'borraCharla'])->whereNumber('charlaId'); //TODO
+    Route::put('/charlas/{charlaId}/cancela', [CharlaController::class, 'cancelaCharla'])->whereNumber('charlaId');
 
 });

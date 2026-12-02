@@ -114,7 +114,7 @@ class CharlaController extends Controller
             ->first();
 
             if(!$charla){
-                return response()->json(['mensaje' => 'La charla no existe.'], 404);
+                return response()->json(['message' => 'La charla no existe.'], 404);
             }
 
         // Plazas libres de la charla
@@ -129,7 +129,7 @@ class CharlaController extends Controller
     
     // Permiso: solo el administrador
     if ($peticion->user()->rol !== 'administrador') {
-        return response()->json(['mensaje' => 'No tienes permiso.'], 403);
+        return response()->json(['message' => 'No tienes permiso.'], 403);
     }
 
     $datos = $peticion->validate([
@@ -163,7 +163,7 @@ class CharlaController extends Controller
         // ¿La charla existe?
         $charla = DB::table('charlas')->where('id', $idCharla)->first();
         if (!$charla) {
-            return response()->json(['mensaje' => 'Charla no encontrada'], 404);
+            return response()->json(['message' => 'Charla no encontrada'], 404);
         }
 
         // Permiso (administrador o ponente de esta charla)
@@ -190,7 +190,7 @@ class CharlaController extends Controller
             if ($esAdministrador) {
             $reglas['supervisor_id'] = ['nullable', Rule::exists('usuarios', 'id')->where('rol', 'supervisor')];
             $reglas['ponente_id'] = ['required', Rule::exists('usuarios', 'id')->where('rol', 'ponente')];
-            $reglas['estado']     = ['required', 'in:activa,en_edicion,finalizada,cancelada'];
+            $reglas['estado']     = ['required', 'in:activa,en_edicion,finalizada'];
         }
 
         $datos = $request->validate($reglas);
@@ -198,35 +198,55 @@ class CharlaController extends Controller
 
         DB::table('charlas')->where('id', $idCharla)->update($datos);
 
-        return response()->json(['mensaje' => 'Charla actualizada correctamente'], 200);
+        return response()->json(['message' => 'Charla actualizada correctamente'], 200);
     }
 
-    //Elimina charla //! ¿Se borran las charlas o solo se cancelan?, si se cancelan hay que gwstionar el aviso desde la cancelación y ver que se hace con las reservas.
-    // public function borraCharla(Request $request, int $idCharla): JsonResponse
-    // {
-    //     $usuarioActual  = $request->user();
-    //     $esAdministrador = $usuarioActual->rol === 'administrador';
+    // Cancela charla
+    public function cancelaCharla(Request $request, int $idCharla): JsonResponse
+    {
+        $usuarioActual = $request->user();
+        $esAdministrador = $usuarioActual->rol === 'administrador';
 
-    //     // Existe la charla?
-    //     $charla = DB::table('charla')->where('id', $idCharla)->first();
-    //     if(!$charla){
-    //         return response()->json(['mensaje' => 'No existe esa charla'], 404);
-    //     }
+        // Permiso (solo administrador)
+        if (!$esAdministrador) {
+            return response()->json(['message' => 'No tienes permisos para esta acción'], 403);
+            }
+            
+        // ¿La charla existe?
+        $charla = DB::table('charlas')->where('id', $idCharla)->first();
+        if (!$charla) {
+            return response()->json(['message' => 'Charla no encontrada'], 404);
+        }
 
-    //     // Permiso: solo administrador
-    //     if (!$esAdministrador) {
-    //         return response()->json(['mensaje' => 'No tienes permiso para esa accion'], 403);
-    //     }
+        // ¿La charla esta cancelada?
+        if ($charla->estado === 'cancelada') {
+            return response()->json(['message' => 'La charla ya está cancelada.'], 409);
+        }
 
-    //     // Borra primero las reservas y luego la charla. //TODO ¿Como se manda aviso a los usuarios con reserva?
-        
-    //     // Primero saco la lista de reservas.
-    //     $reservas = DB::table('reservas')->where('charla_id', $idCharla);
+        // // Usuarios a avisar (antes de cambiar las reservas)
+        // $usuariosPerjudicados = DB::table('reservas')
+        //     ->join('usuarios', 'reservas.usuario_id', '=', 'usuarios.id')
+        //     ->where('reservas.charla_id', $idCharla)
+        //     ->where('reservas.estado', 'confirmada')
+        //     ->select('usuarios.id', 'usuarios.nombre', 'usuarios.correo_electronico')
+        //     ->get()
+        //     ->all();
 
-    //     // Segundo aviso de la cancelacion a los usuarios.
+        // Cancelación de la charla y sus reservas dentro de transacción.(Se hace todo o nada)
+        DB::transaction(function () use ($idCharla) {
+            DB::table('charlas')
+                ->where('id', $idCharla)
+                ->update(['estado' => 'cancelada', 'updated_at' => now()]);
 
-    //     // TODO Necesario mailing implantado y ver como se hace.
+            DB::table('reservas')
+                ->where('charla_id', $idCharla)
+                ->where('estado', 'confirmada')
+                ->update(['estado' => 'cancelada', 'updated_at' => now()]);
+         });
 
-    //     return response()->json(['mensaje' => 'Pendiente de implementar.'], 501);
-    // }
+        // !Hay que avisar de la cancelacion a los usuarios.
+        // TODO Necesario mailing implantado y ver como se hace.
+
+        return response()->json(['message' => 'Charla cancelada correctamente.'], 200);
+    }
 }

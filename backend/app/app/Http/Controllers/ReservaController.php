@@ -245,12 +245,12 @@ class ReservaController extends Controller
     // La reserva existe?
     $reserva = DB::table('reservas')->where('id', $idReserva)->first();
     if (!$reserva) {
-        return response()->json(['mensaje' => 'Reserva no encontrada.'], 404);
+        return response()->json(['message' => 'Reserva no encontrada.'], 404);
     }
 
     // Permisos: el propio usuario o el administrador
     if ($usuarioActual->id !== $reserva->usuario_id && !$esAdministrador) {
-        return response()->json(['mensaje' => 'No tienes permisos para esta acción.'], 403);
+        return response()->json(['message' => 'No tienes permisos para esta acción.'], 403);
     }
 
     // Solo se puede cambiar el estado
@@ -279,19 +279,19 @@ class ReservaController extends Controller
     // La reserva existe?
     $reserva = DB::table('reservas')->where('id', $idReserva)->first();
     if (!$reserva) {
-        return response()->json(['mensaje' => 'Reserva no encontrada.'], 404);
+        return response()->json(['message' => 'Reserva no encontrada.'], 404);
     }
 
     // Permisos: solo administrador
     if (!$esAdministrador) {
-        return response()->json(['mensaje' => 'No tienes permisos para esta acción.'], 403);
+        return response()->json(['message' => 'No tienes permisos para esta acción.'], 403);
     }
     
     //ToDo sumar las reservas asistidas en la charla
 
     DB::table('reservas')->where('id', $idReserva)->delete();
     
-    return response()->json(['mensaje' => 'Reserva eliminada correctamente.'], 200);
+    return response()->json(['message' => 'Reserva eliminada correctamente.'], 200);
     }
 }
 
