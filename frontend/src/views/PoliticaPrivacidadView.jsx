@@ -90,9 +90,10 @@ export function PoliticaPrivacidadView() {
         <h2>8. Cookies y almacenamiento local</h2>
         <p>
           Esta web guarda en tu navegador la información necesaria para mantener
-          tu sesión iniciada. No utiliza cookies publicitarias ni de
-          seguimiento. El mapa de ubicación es un contenido de un tercero
-          (Google Maps) que puede tratar datos según su propia política.
+          tu sesión iniciada. No utiliza cookies publicitarias ni de seguimiento
+          ni carga contenidos de terceros incrustados. Al pulsar la dirección
+          del pie de página se abre Google Maps en una pestaña nueva, y a partir
+          de ahí se aplica la política de privacidad de Google.
         </p>
       </section>
     </LegalPagina>

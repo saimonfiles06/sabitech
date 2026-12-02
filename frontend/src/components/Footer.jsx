@@ -2,18 +2,24 @@ import { Link } from "react-router-dom";
 import "./Footer.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 
-const FECHA_INICIO = "1 de diciembre de 2026"; // TODO: fecha inicio real
-const FECHA_FIN = "2 de diciembre de 2026"; // TODO: fecha fin real
-
-const URL_MAPA =
-  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3158.5648557013683!2d-0.38283153066408326!3d39.464200487177145!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd604fe8c8e5fcfb%3A0x4759b8a40b55f657!2sXTART%20Formaci%C3%B3n%20Profesional!5e1!3m2!1ses!2ses!4v1796203676807!5m2!1ses!2ses";
+/* ---------------------------------------------------
+   DATOS EDITABLES (cámbialos aquí, no en el JSX)
+--------------------------------------------------- */
+const FECHA_INICIO = "1 de diciembre de 2026"; // TODO: fecha real
+const FECHA_FIN = "2 de diciembre de 2026"; // TODO: fecha real
 
 const CONTACTO = {
-  email: "info@xtart.es", // TODO: Actualizar con el correo de contacto real
-  telefono: "+34 900 000 000", // TODO: Actualizar con el teléfono de contacto real
-  direccion: "Calle San Vicente Mártir, 148, 46007 Valencia",
+  email: "info@xtart.es", // TODO
+  telefono: "+34 900 000 000", // TODO
+  direccion: "San Vicente Mártir, 148, 46007 Valencia",
 };
 
+// Abre Google Maps con la dirección buscada (se genera sola a partir de CONTACTO.direccion)
+const URL_UBICACION = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+  CONTACTO.direccion,
+)}`;
+
+// Logos en frontend/public/ (si aún no existen, se muestra el texto alternativo)
 const LOGO_XTART = "/logo_xtart.png";
 const LOGO_DESARROLLADORA = "/favicon-synapseIQ.svg";
 
@@ -21,8 +27,8 @@ function Footer() {
   return (
     <footer className="footer">
       <div className="footer-contenido">
-        {/* COLUMNA 1: Xtart, fechas y ubicación */}
-        <section className="footer-columna" aria-label="Xtart y ubicación">
+        {/* COLUMNA 1: Xtart y fechas */}
+        <section className="footer-columna" aria-label="Xtart y fechas">
           <img
             src={LOGO_XTART}
             alt="Logo Xtart"
@@ -45,15 +51,6 @@ function Footer() {
               </div>
             </li>
           </ul>
-
-          <iframe
-            className="footer-mapa"
-            title="Ubicación de las jornadas SABITECH"
-            src={URL_MAPA}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            allowFullScreen
-          ></iframe>
         </section>
 
         {/* COLUMNA 2: contacto */}
@@ -73,7 +70,14 @@ function Footer() {
             </li>
             <li>
               <i className="bi bi-geo-alt" aria-hidden="true"></i>
-              <span>{CONTACTO.direccion}</span>
+              <a
+                href={URL_UBICACION}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${CONTACTO.direccion} (se abre en Google Maps en una pestaña nueva)`}
+              >
+                {CONTACTO.direccion}
+              </a>
             </li>
           </ul>
         </section>
@@ -98,7 +102,9 @@ function Footer() {
 
       {/* LÍNEA DIVISORIA + COPYRIGHT Y DESARROLLADORA */}
       <div className="footer-inferior">
-        <p className="footer-copyright">© 2027 Xtart · Jornadas SABITECH</p>
+        <p className="footer-copyright">
+          &copy; 2027 Xtart · Jornadas SABITECH
+        </p>
 
         <img
           src={LOGO_DESARROLLADORA}

@@ -62,9 +62,9 @@ export function AvisoLegalView() {
       <section>
         <h2>6. Enlaces externos</h2>
         <p>
-          Este sitio puede incluir enlaces o contenidos de terceros (por
-          ejemplo, el mapa de ubicación). {d.titular} no controla ni se
-          responsabiliza de sus contenidos ni de sus políticas de privacidad.
+          Este sitio puede incluir enlaces a páginas de terceros (por ejemplo,
+          Google Maps para consultar la ubicación). {d.titular} no controla ni
+          se responsabiliza de sus contenidos ni de sus políticas de privacidad.
         </p>
       </section>
 
