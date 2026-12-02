@@ -2,16 +2,16 @@ import { Link } from "react-router-dom";
 import "./Footer.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 
-const FECHA_INICIO = "1 de diciembre de 2026"; // TODO: fecha real
-const FECHA_FIN = "2 de diciembre de 2026"; // TODO: fecha real
+const FECHA_INICIO = "1 de diciembre de 2026"; // TODO: fecha inicio real
+const FECHA_FIN = "2 de diciembre de 2026"; // TODO: fecha fin real
 
 const URL_MAPA =
   "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3158.5648557013683!2d-0.38283153066408326!3d39.464200487177145!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd604fe8c8e5fcfb%3A0x4759b8a40b55f657!2sXTART%20Formaci%C3%B3n%20Profesional!5e1!3m2!1ses!2ses!4v1796203676807!5m2!1ses!2ses";
 
 const CONTACTO = {
-  email: "info@xtart.es", // TODO
-  telefono: "+34 900 000 000", // TODO
-  direccion: "Calle San Vicente Mártir, 148, 46007 Valencia", // TODO
+  email: "info@xtart.es", // TODO: Actualizar con el correo de contacto real
+  telefono: "+34 900 000 000", // TODO: Actualizar con el teléfono de contacto real
+  direccion: "Calle San Vicente Mártir, 148, 46007 Valencia",
 };
 
 // Logos en frontend/public/ (si aún no existen, se muestra el texto alternativo)
@@ -100,9 +100,7 @@ function Footer() {
 
       {/* LÍNEA DIVISORIA + COPYRIGHT Y DESARROLLADORA */}
       <div className="footer-inferior">
-        <p className="footer-copyright">
-          &copy; 2027 Xtart · Jornadas SABITECH
-        </p>
+        <p className="footer-copyright">© 2027 Xtart · Jornadas SABITECH</p>
 
         <img
           src={LOGO_DESARROLLADORA}
