@@ -1,7 +1,9 @@
 import LegalPagina from "../components/LegalPagina.jsx";
 import { DATOS_LEGALES as d } from "../utils/datosLegales.js";
+import { useTitulo } from "../hooks/useTitulo.js";
 
 export function AccesibilidadView() {
+  useTitulo("Accesibilidad");
   return (
     <LegalPagina titulo="Accesibilidad">
       <section>

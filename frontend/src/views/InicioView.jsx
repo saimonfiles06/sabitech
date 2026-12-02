@@ -4,15 +4,15 @@ import { list as listarCharlas } from "../api/CharlaApi.js";
 import { listarDeUsuario, reservar } from "../api/ReservaApi.js"; // CAMBIA: añade reservar
 import { ApiError } from "../api/ApiError.js"; // NUEVO
 import { useAuth } from "../auth/ContextoAuth.jsx";
-
 import InicioHeader from "../components/InicioHeader.jsx";
 import CharlasListado from "../components/CharlasListado.jsx";
-
 import "./InicioView.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import Footer from "../components/Footer.jsx";
+import { useTitulo } from "../hooks/useTitulo.js";
 
 export function InicioView() {
+  useTitulo("Charlas");
   const [charlas, setCharlas] = useState([]);
   const [idsReservadas, setIdsReservadas] = useState(new Set());
   const [cargando, setCargando] = useState(true);

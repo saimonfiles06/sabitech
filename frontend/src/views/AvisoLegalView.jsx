@@ -1,7 +1,8 @@
 import LegalPagina from "../components/LegalPagina.jsx";
 import { DATOS_LEGALES as d } from "../utils/datosLegales.js";
-
+import { useTitulo } from "../hooks/useTitulo.js";
 export function AvisoLegalView() {
+  useTitulo("Aviso legal");
   return (
     <LegalPagina titulo="Aviso legal">
       <section>

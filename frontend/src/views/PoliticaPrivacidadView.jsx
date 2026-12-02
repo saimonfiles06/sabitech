@@ -1,7 +1,8 @@
 import LegalPagina from "../components/LegalPagina.jsx";
 import { DATOS_LEGALES as d } from "../utils/datosLegales.js";
-
+import { useTitulo } from "../hooks/useTitulo.js";
 export function PoliticaPrivacidadView() {
+  useTitulo("Política de privacidad");
   return (
     <LegalPagina titulo="Política de privacidad">
       <section>
