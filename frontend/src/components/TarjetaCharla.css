@@ -1,0 +1,293 @@
+/* -------------------------
+   TARJETA DE CHARLA
+   [ hora | caja: imagen + datos ]
+------------------------- */
+
+.charla-fila {
+  display: grid;
+  
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+
+  min-width: 0;
+
+  animation: aparecer-charla 0.5s ease both;
+  animation-delay: var(--retraso, 0ms);
+}
+
+@keyframes aparecer-charla {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* -------------------------
+   IZQUIERDA: HORA (transparente)
+------------------------- */
+
+.tarjeta-charla-hora {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 18px;
+
+  background: transparent;
+}
+
+.hora-inicio {
+  color: var(--texto);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.hora-fin {
+  color: #6b7f8f;
+  font-size: 14px;
+}
+
+/* -------------------------
+   CAJA: borde y fondo blanco
+------------------------- */
+
+.tarjeta-charla-caja {
+  display: grid;
+  grid-template-columns: minmax(180px, 28%) minmax(0, 1fr);
+
+  min-width: 0;
+  overflow: hidden;
+
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(7, 59, 99, 0.04);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.tarjeta-charla-caja:hover {
+  transform: translateY(-3px);
+  border-color: #b7d8ec;
+  box-shadow: 0 7px 20px rgba(7, 59, 99, 0.09);
+}
+
+/* -------------------------
+   CENTRO: IMAGEN
+------------------------- */
+
+.tarjeta-charla-imagen {
+  position: relative;
+  min-height: 190px;
+
+  /* Se ve si la charla no tiene imagen o no carga */
+  background: linear-gradient(160deg, #c3e6ee 0%, #dcc3f0 55%, #f3cdd6 100%);
+}
+
+.tarjeta-charla-imagen img {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* -------------------------
+   DERECHA: DATOS
+------------------------- */
+
+.tarjeta-charla-cuerpo {
+  display: flex;
+  text-align: left;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+
+  min-width: 0;
+  padding: 18px 22px 0;
+}
+
+/* Rama: recuadro redondeado, color según la rama */
+
+.charla-rama {
+  padding: 3px 10px;
+
+  color: #c2185b;
+  background-color: #fde7ef;
+  border: 1px solid #f4b6cd;
+  border-radius: 999px;
+
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.charla-rama.salud {
+  color: #0b7a4b;
+  background-color: #e3f6ec;
+  border-color: #a8dfc4;
+}
+
+.charla-rama.business {
+  color: #c2410c;
+  background-color: #ffeee3;
+  border-color: #fbc7a3;
+}
+
+.charla-rama.tech {
+  color: #6d28d9;
+  background-color: #f0e8fd;
+  border-color: #cdb4f5;
+}
+
+.charla-titulo {
+  margin: 0;
+
+  color: var(--texto);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.sala-charla {
+  margin: 0;
+
+  color: #6b7f8f;
+  font-size: 14px;
+}
+
+.ponente-charla {
+  margin: 0;
+
+  color: var(--texto);
+  font-size: 15px;
+}
+
+.charla-resumen {
+  margin: 0 0 14px;
+
+  color: #5b6b78;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+/* -------------------------
+   PIE: info, plazas y reserva
+------------------------- */
+
+.tarjeta-charla-pie {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  box-sizing: border-box;
+  width: calc(100% + 44px);
+  margin: auto -22px 0;
+  padding: 12px 22px;
+
+  border-top: 1px solid var(--borde);
+}
+
+.boton-info-charla {
+  padding: 0;
+
+  color: var(--texto);
+  background: none;
+  border: none;
+
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* Aviso de plazas (empuja el botón a la derecha) */
+
+.plazas-libres,
+.plazas-ultimas,
+.plazas-completa {
+  margin-left: auto;
+
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.plazas-libres {
+  color: #0b7a4b;
+}
+
+.plazas-ultimas {
+  color: #b45309;
+}
+
+.plazas-completa {
+  color: #c62828;
+}
+
+.charla-boton-reservar {
+  padding: 10px 20px;
+
+  color: var(--blanco);
+  background-color: #c2185b;
+  border: none;
+  border-radius: var(--radio-boton);
+
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+
+  transition: background-color 0.2s ease;
+}
+
+.charla-boton-reservar:hover:not(:disabled) {
+  background-color: #a3144c;
+}
+
+/* Completa, ya reservada o reservando */
+.charla-boton-reservar:disabled {
+  color: #5b6b78;
+  background-color: #ececf1;
+  cursor: not-allowed;
+}
+
+/* -------------------------
+   MÓVIL
+------------------------- */
+
+@media (max-width: 760px) {
+  .charla-fila {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .tarjeta-charla-hora {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 8px;
+    padding-top: 0;
+  }
+
+  .tarjeta-charla-caja {
+    grid-template-columns: 1fr;
+  }
+
+  .tarjeta-charla-imagen {
+    min-height: 140px;
+  }
+
+  .tarjeta-charla-pie {
+    flex-wrap: wrap;
+  }
+}

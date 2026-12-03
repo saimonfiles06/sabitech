@@ -1,8 +1,8 @@
 import CatalogoCabecera from "./CatalogoCabecera.jsx";
-import CharlaTarjeta from "./CharlaTarjeta.jsx";
 import EstadoVacioCharlas from "./EstadoVacioCharlas.jsx";
 import { formatearPartesDia } from "../utils/formatoFecha.js";
 import "./CharlasListado.css";
+import TarjetaCharla from "./TarjetaCharla.jsx";
 
 // Agrupa las charlas por día: "2026-11-20 10:00:00" -> "2026-11-20"
 // Devuelve [{ dia, tarjetas: [{ charla, index }] }] ordenado por fecha.
@@ -66,7 +66,7 @@ function CharlasListado({
 
               <div className="lista-charlas">
                 {tarjetas.map(({ charla, index }) => (
-                  <CharlaTarjeta
+                  <TarjetaCharla
                     key={charla.id}
                     charla={charla}
                     index={index}
