@@ -1,26 +1,27 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";                       // NUEVO
+import { useNavigate } from "react-router-dom"; // NUEVO
 import { list as listarCharlas } from "../api/CharlaApi.js";
-import { listarDeUsuario, reservar } from "../api/ReservaApi.js";     // CAMBIA: añade reservar
-import { ApiError } from "../api/ApiError.js";                        // NUEVO
+import { listarDeUsuario, reservar } from "../api/ReservaApi.js"; // CAMBIA: añade reservar
+import { ApiError } from "../api/ApiError.js"; // NUEVO
 import { useAuth } from "../auth/ContextoAuth.jsx";
-
 import InicioHeader from "../components/InicioHeader.jsx";
 import CharlasListado from "../components/CharlasListado.jsx";
-
 import "./InicioView.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
+import Footer from "../components/Footer.jsx";
+import { useTitulo } from "../hooks/useTitulo.js";
 
 export function InicioView() {
+  useTitulo("Charlas");
   const [charlas, setCharlas] = useState([]);
   const [idsReservadas, setIdsReservadas] = useState(new Set());
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(null);
   const { usuario, token } = useAuth();
 
-  const navegar = useNavigate();                                      // NUEVO
-  const [idCharlaEnProceso, setIdCharlaEnProceso] = useState(null);   // NUEVO
-  const [aviso, setAviso] = useState(null);                           // NUEVO: { tipo, texto }
+  const navegar = useNavigate(); // NUEVO
+  const [idCharlaEnProceso, setIdCharlaEnProceso] = useState(null); // NUEVO
+  const [aviso, setAviso] = useState(null); // NUEVO: { tipo, texto }
 
   // Catálogo de charlas (para todo el mundo)
   useEffect(() => {
@@ -96,7 +97,10 @@ export function InicioView() {
           <>
             {/* NUEVO: mensaje de éxito o error de la reserva */}
             {aviso && (
-              <p className={`inicio-aviso inicio-aviso-${aviso.tipo}`} role="status">
+              <p
+                className={`inicio-aviso inicio-aviso-${aviso.tipo}`}
+                role="status"
+              >
                 {aviso.texto}
               </p>
             )}
@@ -111,6 +115,7 @@ export function InicioView() {
           </>
         )}
       </main>
+      <Footer />
     </div>
   );
 }

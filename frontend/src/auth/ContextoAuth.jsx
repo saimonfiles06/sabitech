@@ -9,7 +9,7 @@ const ContextoAuth = createContext(null);
 // Recupera la sesión guardada en el navegador (si la hay)
 function leerSesionGuardada() {
   try {
-    const texto = sessionStorage.getItem(CLAVE_SESION);
+    const texto = localStorage.getItem(CLAVE_SESION);
     if (!texto) return null;
 
     const { token, usuario } = JSON.parse(texto);
@@ -23,7 +23,7 @@ export function ProveedorAuth({ children }) {
   const [sesion, setSesion] = useState(leerSesionGuardada);
 
   function guardarSesion(nuevaSesion) {
-    sessionStorage.setItem(CLAVE_SESION, JSON.stringify(nuevaSesion));
+    localStorage.setItem(CLAVE_SESION, JSON.stringify(nuevaSesion));
     setSesion(nuevaSesion);
   }
 
@@ -43,7 +43,7 @@ export function ProveedorAuth({ children }) {
     } catch {
       // Si el token ya había caducado, no pasa nada: cerramos la sesión local igualmente
     }
-    sessionStorage.removeItem(CLAVE_SESION);
+    localStorage.removeItem(CLAVE_SESION);
     setSesion(null);
   }
 
@@ -55,7 +55,9 @@ export function ProveedorAuth({ children }) {
     cerrarSesion,
   };
 
-  return <ContextoAuth.Provider value={valor}>{children}</ContextoAuth.Provider>;
+  return (
+    <ContextoAuth.Provider value={valor}>{children}</ContextoAuth.Provider>
+  );
 }
 
 // Función corta para usar el contexto desde cualquier pantalla

@@ -5,8 +5,10 @@ import { useAuth } from "../auth/ContextoAuth.jsx";
 import "../styles/login-tarjeta.css";
 import "../styles/login-formulario.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
+import { useTitulo } from "../hooks/useTitulo.js";
 
 export function LoginView() {
+  useTitulo("Iniciar sesión");
   const [correo, setCorreo] = useState("");
   const [password, setPassword] = useState("");
   const [mostrarPassword, setMostrarPassword] = useState(false);

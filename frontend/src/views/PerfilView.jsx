@@ -11,8 +11,9 @@ import PerfilCharlas from "../components/PerfilCharlas.jsx";
 
 import "./PerfilView.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
-
+import { useTitulo } from "../hooks/useTitulo.js";
 function PerfilView() {
+  useTitulo("Perfil");
   const { usuario, token, cerrarSesion } = useAuth();
 
   const [charlas, setCharlas] = useState([]);

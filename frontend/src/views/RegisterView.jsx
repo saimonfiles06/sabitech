@@ -4,8 +4,10 @@ import { ApiError } from "../api/ApiError.js";
 import { useAuth } from "../auth/ContextoAuth.jsx";
 import "../styles/login-tarjeta.css";
 import "../styles/login-formulario.css";
+import { useTitulo } from "../hooks/useTitulo.js";
 
 export function RegisterView() {
+  useTitulo("Crear cuenta");
   const [nombre, setNombre] = useState("");
   const [apellidos, setApellidos] = useState("");
   const [correo, setCorreo] = useState("");
