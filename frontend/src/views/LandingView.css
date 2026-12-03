@@ -485,6 +485,38 @@
 .home-talks__error {
   color: #c50050;
 }
+/* Botón de reserva */
+.home-button--reserve {
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.home-button--reserve:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Mensajes de reserva */
+.home-reservation-message {
+  margin: 18px 0;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.home-reservation-message--exito {
+  color: #087c48;
+  background: #e8f7ef;
+}
+
+.home-reservation-message--error {
+  color: #a52c2c;
+  background: #fdecec;
+}
 
 /* Ajustes para pantallas medianas y tablets. */
 @media (max-width: 1050px) {

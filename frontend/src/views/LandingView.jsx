@@ -3,6 +3,10 @@ import BienvenidaCabecera from "../components/BienvenidaCabecera";
 import BienvenidaPiePagina from "../components/BienvenidaPiePagina";
 import { list as listarCharlas } from "../api/CharlaApi.js";
 import { formatearDia, formatearHora } from "../utils/formatoFecha.js";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../auth/ContextoAuth.jsx";
+import { listarDeUsuario, reservar } from "../api/ReservaApi.js";
+import { ApiError } from "../api/ApiError.js";
 import imagenTech from "../assets/img/charlas/Imagen_Ref_Tech.avif";
 import imagenSalud from "../assets/img/charlas/Imagen_Ref_Salud.avif";
 import imagenBusiness from "../assets/img/charlas/Imagen_Ref_Buisness.avif";
@@ -73,6 +77,13 @@ export default function Home() {
   const [cargandoCharlas, setCargandoCharlas] = useState(true);
   const [errorCharlas, setErrorCharlas] = useState(null);
 
+  const { usuario, token } = useAuth();
+  const navegar = useNavigate();
+
+  const [idsReservadas, setIdsReservadas] = useState(new Set());
+  const [idCharlaEnProceso, setIdCharlaEnProceso] = useState(null);
+  const [aviso, setAviso] = useState(null);
+
   useEffect(() => {
     async function cargarCharlas() {
       try {
@@ -96,6 +107,69 @@ export default function Home() {
 
     cargarCharlas();
   }, []);
+
+  // Consultar las reservas que ya tiene el usuario
+
+  useEffect(() => {
+    async function cargarReservasUsuario() {
+      if (!usuario) {
+        return;
+      }
+
+      try {
+        const reservadas = await listarDeUsuario(usuario.id, token);
+
+        setIdsReservadas(new Set(reservadas.map((charla) => charla.id)));
+      } catch (error) {
+        console.error("Error cargando las reservas del usuario:", error);
+      }
+    }
+
+    cargarReservasUsuario();
+  }, [usuario, token]);
+
+  async function reservarCharla(idCharla) {
+    // Si no hay sesión, enviamos al usuario al login
+    if (!usuario) {
+      navegar("/login");
+      return;
+    }
+
+    // Evitamos enviar varias peticiones simultáneas
+    setIdCharlaEnProceso(idCharla);
+    setAviso(null);
+
+    try {
+      const respuesta = await reservar(idCharla, token);
+
+      // Actualizamos las charlas que ya están reservadas
+      setIdsReservadas((anteriores) => {
+        const nuevas = new Set(anteriores);
+        nuevas.add(idCharla);
+        return nuevas;
+      });
+
+      setAviso({
+        tipo: "exito",
+        texto: respuesta.message,
+      });
+    } catch (error) {
+      const mensaje =
+        error instanceof ApiError && error.status === 401
+          ? "Tu sesión ha caducado. Vuelve a iniciar sesión."
+          : error instanceof ApiError
+            ? error.message
+            : "No se ha podido reservar la plaza.";
+
+      setAviso({
+        tipo: "error",
+        texto: mensaje,
+      });
+    } finally {
+      setIdCharlaEnProceso(null);
+    }
+  }
+
   return (
     <>
       <BienvenidaCabecera />
@@ -193,6 +267,14 @@ export default function Home() {
               Ver todas las charlas <ArrowIcon />
             </a>
           </div>
+          {aviso && (
+            <p
+              className={`home-reservation-message home-reservation-message--${aviso.tipo}`}
+              role="status"
+            >
+              {aviso.texto}
+            </p>
+          )}
 
           <div className="home-talks">
             {cargandoCharlas ? (
@@ -252,13 +334,24 @@ export default function Home() {
                           ? `${talk.plazas_libres} plazas libres`
                           : "Completa"}
                       </span>
-
-                      <a
-                        href="/login"
+                      <button
+                        type="button"
                         className="home-button home-button--primary home-button--reserve"
+                        onClick={() => reservarCharla(talk.id)}
+                        disabled={
+                          idsReservadas.has(talk.id) ||
+                          idCharlaEnProceso === talk.id ||
+                          talk.plazas_libres <= 0
+                        }
                       >
-                        Reservar plaza
-                      </a>
+                        {idsReservadas.has(talk.id)
+                          ? "Plaza reservada"
+                          : idCharlaEnProceso === talk.id
+                            ? "Reservando..."
+                            : talk.plazas_libres <= 0
+                              ? "Completa"
+                              : "Reservar plaza"}
+                      </button>
                     </div>
                   </div>
                 </article>

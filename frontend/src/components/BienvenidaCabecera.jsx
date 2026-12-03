@@ -1,11 +1,14 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
+import { useAuth } from "../auth/ContextoAuth.jsx";
 import "./BienvenidadCabecera.css";
 
 export default function BienvenidadCabecera() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const closeMenu = () => setMenuOpen(false);
+
+  const { usuario, cerrarSesion } = useAuth();
 
   return (
     <header className="sab-header">
@@ -54,16 +57,50 @@ export default function BienvenidadCabecera() {
             Contacto
           </NavLink>
           <div className="sab-nav__account">
-            <Link to="/login" className="sab-nav__login" onClick={closeMenu}>
-              Iniciar sesión
-            </Link>
-            <Link
-              to="/registro"
-              className="sab-button sab-button--dark sab-nav__register"
-              onClick={closeMenu}
-            >
-              Crear cuenta
-            </Link>
+            {usuario ? (
+              <div className="sab-nav__user">
+                <span className="sab-nav__username">
+                  Hola, {usuario.nombre}
+                </span>
+
+                <Link
+                  to="/perfil"
+                  className="sab-nav__profile"
+                  onClick={closeMenu}
+                >
+                  Mi cuenta
+                </Link>
+
+                <button
+                  type="button"
+                  className="sab-nav__logout"
+                  onClick={() => {
+                    cerrarSesion();
+                    closeMenu();
+                  }}
+                >
+                  Cerrar sesión
+                </button>
+              </div>
+            ) : (
+              <>
+                <Link
+                  to="/login"
+                  className="sab-nav__login"
+                  onClick={closeMenu}
+                >
+                  Iniciar sesión
+                </Link>
+
+                <Link
+                  to="/registro"
+                  className="sab-button sab-button--dark sab-nav__register"
+                  onClick={closeMenu}
+                >
+                  Crear cuenta
+                </Link>
+              </>
+            )}
           </div>
         </nav>
       </div>
