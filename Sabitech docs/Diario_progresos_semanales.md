@@ -7,11 +7,11 @@
 | Joan      | - Refactorización css de las diferentes vistas para separarlo por componentes.<br>- Creación nueva función en formatoFecha.js para formatear la fecha de los grupos de charlas.                                                                                                                                                                                                |
 | Alejandro |                                                                                                                                                                                                                                                                                                                                                                                |
 
-| Semana    | 30 nov - 6 Dic                                    |
-| --------- | ------------------------------------------------- |
-| David     | - Añadido edición y borrado en usuarioController. |
-| Joan      | - Cambios en la UI de las diferentes vistas.      |
-| Alejandro |                                                   |
+| Semana    | 30 nov - 6 Dic                                                                                                                                                                                                                                      |
+| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| David     - UsuarioController: añadido edición y borrado.<br>- CharlaController: añadido modifica, borrado pendiente de decisión del grupo.<br>- ReservasController: añadido filtro al listado, modifica y elimina.<br>- Doc de modelo de datos y endpoints. -  |
+| Joan      | - Cambios en la UI de las diferentes vist                                                                                                                                                                                                           |
+| Alejandr                                                                                                                                                                                                                                                        |
 
 | Semana    | 7 Dic - 13 Dic |
 | --------- | -------------- |
