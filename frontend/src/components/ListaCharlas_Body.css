@@ -1,0 +1,314 @@
+/* -------------------------
+   CABECERA DEL CATÁLOGO
+------------------------- */
+
+.catalogo-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+/* Se sobrescriben el h1 y el h2 globales de index.css */
+
+.catalogo-cabecera h1 {
+  margin: 0;
+  color: #000;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+
+.catalogo-cabecera h2 {
+  margin: 6px 0 0;
+  color: #000;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+/* -------------------------
+   FILTRO POR RAMA
+------------------------- */
+
+.catalogo-filtro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Etiqueta solo para lectores de pantalla */
+.catalogo-filtro-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.catalogo-filtro-select {
+  box-sizing: border-box;
+  min-width: 210px;
+  height: 40px;
+  padding: 0 38px 0 14px;
+
+  color: var(--azul-1);
+  background-color: var(--blanco);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%231664c2' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  border: 1px solid var(--azul-1);
+  border-radius: var(--radio-boton);
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+
+  appearance: none;
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.catalogo-filtro-select:hover {
+  background-color: #e8f3fb;
+}
+
+.catalogo-filtro-select:focus-visible {
+  outline: 2px solid var(--azul-4);
+  outline-offset: 3px;
+}
+
+.catalogo-filtro-contador {
+  margin: 0;
+  color: #000;
+  font-size: 14px;
+}
+
+/* =====================================
+   RESPONSIVE - MÓVIL
+   Hasta 768px
+===================================== */
+
+@media (max-width: 768px) {
+  .catalogo-cabecera {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .catalogo-cabecera h1 {
+    font-size: 24px;
+  }
+
+  .catalogo-cabecera h2 {
+    margin-top: 4px;
+    font-size: 15px;
+  }
+
+  .catalogo-filtro {
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .catalogo-filtro-select {
+    width: 100%;
+    height: 38px;
+    font-size: 13px;
+  }
+
+  .catalogo-filtro-contador {
+    font-size: 12px;
+  }
+}
+/* -------------------------
+   SIN CHARLAS
+------------------------- */
+
+.inicio-sin-charlas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 55px 20px;
+
+  background-color: var(--blanco);
+  border: 1px dashed #bfd5e3;
+  border-radius: 12px;
+
+  text-align: center;
+}
+
+.inicio-sin-charlas > i {
+  color: var(--azul-2);
+  font-size: 38px;
+  margin-bottom: 12px;
+}
+
+.inicio-sin-charlas h3 {
+  margin: 0 0 8px;
+  color: var(--azul-oscuro);
+  font-size: 18px;
+}
+
+.inicio-sin-charlas p {
+  margin: 0;
+  color: var(--texto);
+  font-size: 14px;
+  opacity: 0.75;
+}
+/* =====================================
+   RESPONSIVE - MÓVIL
+   Hasta 768px
+===================================== */
+
+@media (max-width: 768px) {
+  /* SIN CHARLAS */
+
+  .inicio-sin-charlas {
+    padding: 40px 15px;
+  }
+
+  .inicio-sin-charlas h3 {
+    font-size: 16px;
+  }
+
+  .inicio-sin-charlas p {
+    font-size: 12px;
+  }
+}
+.inicio-bloque {
+  margin-bottom: 40px;
+}
+
+/* -------------------------
+   GRUPO DE CHARLAS POR DÍA
+------------------------- */
+
+.grupo-dia {
+  margin-bottom: 36px;
+}
+
+.grupo-dia:last-child {
+  margin-bottom: 0;
+}
+
+/* Título: número del día a la izquierda ocupando 2 líneas;
+   a la derecha, día de la semana y debajo mes y año */
+
+.grupo-dia-titulo {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 12px;
+  align-items: center;
+  justify-content: start;
+
+  margin: 0 0 16px;
+
+  color: #000;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-align: left;
+}
+
+.grupo-dia-numero {
+  grid-row: 1 / span 2;
+
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.grupo-dia-semana {
+  align-self: end;
+
+  font-size: 18px;
+  line-height: 1.2;
+  text-transform: capitalize;
+}
+
+.grupo-dia-mes {
+  align-self: start;
+
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-transform: capitalize;
+}
+
+/* -------------------------
+   LISTADO DE CHARLAS
+------------------------- */
+
+.lista-charlas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+/* =====================================
+   RESPONSIVE - TABLET
+   769px - 1023px
+===================================== */
+
+@media (min-width: 769px) and (max-width: 1023px) {
+  /* DOS COLUMNAS */
+
+  .lista-charlas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+/* =====================================
+   RESPONSIVE - MÓVIL
+   Hasta 768px
+===================================== */
+
+@media (max-width: 768px) {
+  .inicio-bloque {
+    margin-bottom: 30px;
+  }
+
+  .grupo-dia {
+    margin-bottom: 28px;
+  }
+
+  .grupo-dia-titulo {
+    column-gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .grupo-dia-numero {
+    font-size: 40px;
+  }
+
+  .grupo-dia-semana {
+    font-size: 15px;
+  }
+
+  .grupo-dia-mes {
+    font-size: 13px;
+  }
+
+  /* UNA COLUMNA */
+
+  .lista-charlas {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
