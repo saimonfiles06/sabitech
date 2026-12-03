@@ -13,144 +13,149 @@ class CharlaSeeder extends Seeder
         // Ids de los 10 ponentes, los 3 supervisores y las 5 salas, en orden de creación
         $ponentes     = DB::table('usuarios')->where('rol', 'ponente')->orderBy('id')->pluck('id');
         $supervisores = DB::table('usuarios')->where('rol', 'supervisor')->orderBy('id')->pluck('id');
-        $salas    = DB::table('salas')->orderBy('id')->pluck('id');
+        $salas        = DB::table('salas')->orderBy('id')->pluck('id');
 
-        // Días de las jornadas
-        $dias = [
-            1 => '2026-12-01',
-            2 => '2026-12-02',
+        // Días lectivos de la tercera semana de febrero
+        $dias = ['2027-02-15', '2027-02-16', '2027-02-17', '2027-02-18', '2027-02-19'];
+
+        // Horario de cada día: [posición de la sala, hora de inicio, duración en minutos]
+        $horario = [
+            [0, '09:00', 60],
+            [1, '09:00', 45],
+            [2, '09:30', 75],
+            [1, '10:00', 70],
+            [0, '10:30', 75],
+            [3, '10:45', 60],
+            [2, '11:15', 45],
+            [3, '12:15', 75],
+            [4, '12:50', 65],
         ];
 
-        // Posición de cada sala en $salas (mismo orden que en SalaSeeder)
-        $auditorio     = 0;
-        $conferencias  = 1;
-        $aula1         = 2;
-        $aula2         = 3;
-        $reuniones     = 4;
-
-        $charlas = [
-            // ---------- Día 1 ----------
-            [
-                'dia'  => 1,
-                'sala' => $auditorio,
-                'rama' => 'Tech',
-                'titulo' => 'IA generativa en el desarrollo web',
-                'resumen_contenido' => 'Cómo las herramientas de IA generativa están cambiando la forma de programar, y qué tareas conviene delegarles y cuáles no.',
-                'contenido' => 'Recorrido práctico por asistentes de código basados en IA: generación de componentes, pruebas automáticas y documentación. Veremos ejemplos reales, los errores más habituales que cometen estas herramientas y cómo revisar su trabajo antes de llevarlo a producción.',
+        // Ponentes agrupados por rama. Cada ponente tiene una especialidad y sus charlas.
+        // Cada charla es: [título, resumen, contenido]
+        $ramas = [
+            'Salud' => [
+                ['ponente' => 0, 'especialidad' => 'Telemedicina', 'charlas' => [
+                    ['La consulta médica a distancia', 'Qué tecnologías hacen posible atender pacientes sin que se desplacen.', 'Repasaremos las plataformas de videoconsulta, sus ventajas y los casos en los que sigue siendo necesaria la visita presencial.'],
+                    ['Seguimiento remoto de pacientes crónicos', 'Cómo controlar enfermedades crónicas desde casa.', 'Veremos dispositivos de medición, alertas automáticas y la coordinación entre atención primaria y hospital.'],
+                    ['Receta electrónica e historia clínica digital', 'Cómo circula la información clínica entre centros y farmacias.', 'Explicaremos el funcionamiento de la receta electrónica y el acceso compartido al historial del paciente.'],
+                    ['Brecha digital en la atención sanitaria', 'Cómo evitar que la tecnología deje fuera a parte de los pacientes.', 'Analizaremos las dificultades de las personas mayores y de las zonas rurales, y las medidas para reducirlas.'],
+                    ['Urgencias y triaje a distancia', 'Cómo se prioriza la atención por teléfono y videollamada.', 'Estudiaremos protocolos de triaje remoto, sus límites y ejemplos de coordinación con los servicios de emergencia.'],
+                ]],
+                ['ponente' => 1, 'especialidad' => 'Nutrición y bienestar', 'charlas' => [
+                    ['Alimentación saludable para estudiantes', 'Pautas sencillas para comer bien con poco tiempo.', 'Planificaremos menús equilibrados, aprenderemos a leer etiquetas y desmontaremos mitos frecuentes sobre la comida.'],
+                    ['Descanso y rendimiento', 'Por qué dormir bien mejora la concentración y la salud.', 'Veremos las fases del sueño, el efecto de las pantallas y hábitos para descansar mejor.'],
+                    ['Ergonomía frente al ordenador', 'Cómo cuidar la espalda y la vista en trabajos sedentarios.', 'Ajustaremos la silla y el monitor, y practicaremos pausas activas y ejercicios de descanso visual.'],
+                    ['Gestión del estrés en época de exámenes', 'Técnicas para organizarse y mantener la calma.', 'Practicaremos respiración, planificación del estudio y señales que indican que conviene pedir ayuda profesional.'],
+                    ['Actividad física en la vida diaria', 'Cómo moverse más sin necesidad de un gimnasio.', 'Revisaremos las recomendaciones de actividad semanal y propondremos rutinas fáciles de mantener.'],
+                ]],
+                ['ponente' => 2, 'especialidad' => 'Datos de salud', 'charlas' => [
+                    ['Apps de salud y protección de datos', 'Qué datos recogen las apps de salud y quién accede a ellos.', 'Aplicaremos el RGPD a las apps de salud: permisos, consentimiento y almacenamiento de datos sensibles.'],
+                    ['Wearables: datos que cuidan tu salud', 'Qué miden los relojes y pulseras inteligentes.', 'Analizaremos la fiabilidad del ritmo cardiaco, el sueño y la actividad, y sus límites frente a un diagnóstico.'],
+                    ['Inteligencia artificial en el diagnóstico', 'Cómo ayudan los algoritmos a interpretar pruebas médicas.', 'Veremos ejemplos en imagen médica, los riesgos de sesgo y el papel imprescindible del profesional sanitario.'],
+                    ['Investigación con datos clínicos anónimos', 'Cómo usar datos de pacientes sin revelar su identidad.', 'Explicaremos la anonimización, la seudonimización y los comités que autorizan los estudios.'],
+                    ['Bulos de salud en internet', 'Cómo distinguir información fiable de la que no lo es.', 'Aprenderemos a comprobar fuentes y a reconocer las señales habituales de la desinformación sanitaria.'],
+                ]],
             ],
-            [
-                'dia'  => 1,
-                'sala' => $auditorio,
-                'rama' => 'Business',
-                'titulo' => 'Cómo validar una idea de negocio digital',
-                'resumen_contenido' => 'Métodos sencillos para comprobar si una idea tiene clientes antes de invertir tiempo y dinero en desarrollarla.',
-                'contenido' => 'Aprenderás a definir una propuesta de valor, a identificar a tus primeros clientes y a construir un producto mínimo viable para contrastar la idea. Analizaremos casos de startups que pivotaron a tiempo y otras que no supieron escuchar al mercado.',
+            'Business' => [
+                ['ponente' => 3, 'especialidad' => 'Emprendimiento', 'charlas' => [
+                    ['Cómo validar una idea de negocio digital', 'Comprueba si tu idea tiene clientes antes de desarrollarla.', 'Definiremos la propuesta de valor, los primeros clientes y un producto mínimo viable para contrastar la idea.'],
+                    ['El modelo Canvas paso a paso', 'Describe un negocio completo en una sola página.', 'Rellenaremos entre todos los nueve bloques del lienzo con un ejemplo de empresa tecnológica.'],
+                    ['Alta como autónomo o crear una sociedad', 'Diferencias entre las formas jurídicas más habituales.', 'Compararemos trámites, responsabilidad, costes y fiscalidad básica para elegir con criterio.'],
+                    ['Presenta tu proyecto en cinco minutos', 'Cómo preparar una presentación breve y convincente.', 'Trabajaremos la estructura del discurso, las diapositivas imprescindibles y las preguntas típicas de un inversor.'],
+                    ['Errores frecuentes de una startup', 'Qué falla en muchos proyectos y cómo anticiparse.', 'Analizaremos problemas de mercado, de equipo y de caja, y las decisiones que permiten corregir a tiempo.'],
+                ]],
+                ['ponente' => 4, 'especialidad' => 'Marketing digital', 'charlas' => [
+                    ['Marketing digital para startups', 'Estrategias de bajo coste para conseguir los primeros usuarios.', 'Trabajaremos el marketing de contenidos, las redes profesionales y cómo medir resultados sin gran presupuesto.'],
+                    ['Posicionamiento en buscadores', 'Las bases del SEO para que tu web se encuentre.', 'Veremos palabras clave, estructura de la página, velocidad de carga y herramientas gratuitas de análisis.'],
+                    ['Marca personal en redes profesionales', 'Cómo mostrar tu trabajo y abrir oportunidades.', 'Mejoraremos un perfil profesional y prepararemos un calendario sencillo de publicaciones.'],
+                    ['Métricas que importan', 'Qué cifras ayudan a decidir y cuáles solo adornan.', 'Explicaremos la conversión, el coste de adquisición y la retención con ejemplos de campañas.'],
+                    ['Campañas de correo que se leen', 'Cómo escribir correos útiles sin acabar en la carpeta de spam.', 'Hablaremos de consentimiento, segmentación, asuntos claros y medición de aperturas y clics.'],
+                ]],
+                ['ponente' => 5, 'especialidad' => 'Finanzas y gestión', 'charlas' => [
+                    ['Financiación para emprendedores', 'Opciones para financiar un proyecto en sus primeras fases.', 'Repasaremos ayudas públicas, préstamos, aceleradoras, crowdfunding e inversores privados.'],
+                    ['Presupuesto y previsión de tesorería', 'Cómo saber si habrá dinero para pagar a tiempo.', 'Elaboraremos un presupuesto anual y una previsión mensual de cobros y pagos.'],
+                    ['Cómo poner precio a un servicio', 'Métodos para fijar precios que cubran costes.', 'Calcularemos costes, margen y punto de equilibrio, y compararemos modelos de pago único y suscripción.'],
+                    ['Gestión ágil de proyectos', 'Organiza un equipo con tableros y entregas cortas.', 'Practicaremos la priorización de tareas, las reuniones breves y la revisión de resultados.'],
+                    ['Facturación e impuestos básicos', 'Lo mínimo que hay que saber al empezar a facturar.', 'Veremos los datos obligatorios de una factura, el IVA, las retenciones y el calendario de declaraciones.'],
+                ]],
             ],
-            [
-                'dia'  => 1,
-                'sala' => $conferencias,
-                'rama' => 'Salud',
-                'titulo' => 'Telemedicina: la consulta médica del futuro',
-                'resumen_contenido' => 'Qué tecnologías hacen posible la atención sanitaria a distancia y qué retos plantea para pacientes y profesionales.',
-                'contenido' => 'Repasaremos las plataformas de videoconsulta, el seguimiento remoto de pacientes crónicos y la receta electrónica. También hablaremos de la brecha digital, la privacidad de los datos clínicos y la experiencia de los profesionales sanitarios que ya trabajan así.',
-            ],
-            [
-                'dia'  => 1,
-                'sala' => $conferencias,
-                'rama' => 'Tech',
-                'titulo' => 'Ciberseguridad básica para tus aplicaciones',
-                'resumen_contenido' => 'Las vulnerabilidades más comunes en aplicaciones web y las medidas mínimas para protegerse de ellas.',
-                'contenido' => 'Explicaremos con ejemplos ataques como la inyección SQL, el XSS o el robo de sesiones, y cómo los frameworks modernos ayudan a evitarlos. Terminaremos con una lista de comprobaciones de seguridad que cualquier equipo puede aplicar antes de publicar su aplicación.',
-            ],
-            [
-                'dia'  => 1,
-                'sala' => $reuniones,
-                'rama' => 'Salud',
-                'titulo' => 'Apps de salud y protección de datos',
-                'resumen_contenido' => 'Qué datos recogen las aplicaciones de salud, quién puede acceder a ellos y qué dice la normativa europea.',
-                'contenido' => 'Sesión reducida y participativa sobre el RGPD aplicado a las apps de salud y bienestar. Analizaremos permisos, consentimiento y almacenamiento de datos sensibles, y revisaremos entre todos la política de privacidad de varias aplicaciones conocidas.',
-            ],
-
-            // ---------- Día 2 ----------
-            [
-                'dia'  => 2,
-                'sala' => $auditorio,
-                'rama' => 'Tech',
-                'titulo' => 'Del código a producción con Docker',
-                'resumen_contenido' => 'Cómo los contenedores permiten que una aplicación funcione igual en el portátil del desarrollador y en el servidor.',
-                'contenido' => 'Partiremos de una aplicación web sencilla y la llevaremos paso a paso a contenedores con Docker y Docker Compose: servidor web, base de datos y servicios auxiliares. Veremos buenas prácticas para variables de entorno, volúmenes y despliegue.',
-            ],
-            [
-                'dia'  => 2,
-                'sala' => $auditorio,
-                'rama' => 'Business',
-                'titulo' => 'Marketing digital para startups tecnológicas',
-                'resumen_contenido' => 'Estrategias de bajo coste para dar a conocer un producto tecnológico y conseguir los primeros usuarios.',
-                'contenido' => 'Trabajaremos el posicionamiento en buscadores, el marketing de contenidos y las redes sociales profesionales. Veremos cómo medir los resultados con métricas sencillas y cómo ajustar la estrategia sin un gran presupuesto.',
-            ],
-            [
-                'dia'  => 2,
-                'sala' => $aula1,
-                'rama' => 'Salud',
-                'titulo' => 'Wearables: datos que cuidan tu salud',
-                'resumen_contenido' => 'Relojes inteligentes, pulseras y sensores: qué miden realmente y cómo pueden ayudar a la prevención.',
-                'contenido' => 'Analizaremos la fiabilidad de los datos que recogen los dispositivos que llevamos puestos, como el ritmo cardiaco, el sueño o la actividad física. Hablaremos de su uso en la prevención y en estudios clínicos, y de sus límites frente a un diagnóstico médico.',
-            ],
-            [
-                'dia'  => 2,
-                'sala' => $aula2,
-                'rama' => 'Business',
-                'titulo' => 'Financiación para emprendedores tecnológicos',
-                'resumen_contenido' => 'Desde ayudas públicas hasta inversores privados: opciones para financiar un proyecto tecnológico en sus primeras fases.',
-                'contenido' => 'Repasaremos las subvenciones y préstamos públicos para emprendedores, las aceleradoras, el crowdfunding y los business angels. Veremos qué espera cada tipo de inversor y cómo preparar un plan de negocio y una presentación convincentes.',
-            ],
-            [
-                'dia'  => 2,
-                'sala' => $aula2,
-                'rama' => 'Tech',
-                'titulo' => 'Accesibilidad web: diseñar para todos',
-                'resumen_contenido' => 'Por qué la accesibilidad es obligatoria y cómo aplicar las pautas básicas en cualquier proyecto web.',
-                'contenido' => 'Veremos las pautas WCAG con ejemplos: contraste, navegación por teclado, etiquetas en formularios y textos alternativos. Probaremos una web con un lector de pantalla y repasaremos herramientas gratuitas para detectar problemas de accesibilidad.',
+            'Tech' => [
+                ['ponente' => 6, 'especialidad' => 'Desarrollo web', 'charlas' => [
+                    ['IA generativa en el desarrollo web', 'Cómo están cambiando los asistentes la forma de programar.', 'Veremos generación de componentes, pruebas y documentación, y cómo revisar el resultado antes de publicarlo.'],
+                    ['Accesibilidad web: diseñar para todos', 'Cómo aplicar las pautas básicas de accesibilidad.', 'Repasaremos las pautas WCAG: contraste, teclado, formularios, textos alternativos y lectores de pantalla.'],
+                    ['Diseño de API REST', 'Buenas prácticas para una API clara y fácil de usar.', 'Hablaremos de rutas, métodos, códigos de estado, validación y documentación con ejemplos.'],
+                    ['Rendimiento en el navegador', 'Técnicas para que una web cargue más rápido.', 'Mediremos una página y mejoraremos imágenes, caché y carga de scripts.'],
+                ]],
+                ['ponente' => 7, 'especialidad' => 'Ciberseguridad', 'charlas' => [
+                    ['Ciberseguridad básica para tus aplicaciones', 'Las vulnerabilidades web más comunes y cómo evitarlas.', 'Explicaremos la inyección SQL, el XSS y el robo de sesiones, con una lista de comprobaciones.'],
+                    ['Contraseñas y doble factor', 'Cómo proteger las cuentas de los usuarios.', 'Veremos el almacenamiento seguro de contraseñas, los gestores y los distintos tipos de segundo factor.'],
+                    ['Cómo detectar el phishing', 'Aprende a reconocer correos y webs fraudulentas.', 'Analizaremos ejemplos de engaños habituales y qué hacer si se ha facilitado información.'],
+                    ['Copias de seguridad ante un ransomware', 'Cómo recuperar la actividad tras un secuestro de datos.', 'Diseñaremos una estrategia de copias, probaremos la restauración y prepararemos un plan de respuesta.'],
+                ]],
+                ['ponente' => 8, 'especialidad' => 'DevOps', 'charlas' => [
+                    ['Del código a producción con Docker', 'Contenedores para que todo funcione igual en cualquier equipo.', 'Llevaremos una aplicación a Docker Compose con servidor web, base de datos, variables y volúmenes.'],
+                    ['Integración y despliegue continuo', 'Automatiza las pruebas y la publicación de tu aplicación.', 'Construiremos un flujo sencillo que ejecute pruebas y despliegue al actualizar el repositorio.'],
+                    ['Git en equipo', 'Ramas y revisiones para trabajar sin pisarse.', 'Practicaremos ramas, peticiones de cambios y resolución de conflictos.'],
+                    ['Monitorizar un servidor', 'Cómo enterarse de los fallos antes que los usuarios.', 'Veremos registros, métricas básicas y avisos para detectar problemas a tiempo.'],
+                ]],
+                ['ponente' => 9, 'especialidad' => 'Bases de datos', 'charlas' => [
+                    ['Diseño de bases de datos relacionales', 'Cómo organizar las tablas para evitar datos repetidos.', 'Repasaremos el modelo entidad-relación, las claves y la normalización con un caso práctico.'],
+                    ['Consultas SQL más rápidas', 'Índices y buenas prácticas para mejorar el rendimiento.', 'Leeremos planes de ejecución y optimizaremos consultas lentas.'],
+                    ['Transacciones y concurrencia', 'Qué ocurre cuando dos usuarios modifican lo mismo a la vez.', 'Explicaremos transacciones, bloqueos y niveles de aislamiento con un ejemplo de reservas.'],
+                ]],
             ],
         ];
 
-        // Hora a la que queda libre cada sala cada día (se va rellenando)
-        $salaLibreDesde = [];
+        // Prepara la lista de charlas de cada rama, alternando sus ponentes
+        $pendientes = [];
 
+        foreach ($ramas as $rama => $grupo) {
+            for ($vuelta = 0; $vuelta < 5; $vuelta++) {
+                foreach ($grupo as $datosPonente) {
+                    if (isset($datosPonente['charlas'][$vuelta])) {
+                        $pendientes[$rama][] = [
+                            'ponente'      => $datosPonente['ponente'],
+                            'especialidad' => $datosPonente['especialidad'],
+                            'textos'       => $datosPonente['charlas'][$vuelta],
+                        ];
+                    }
+                }
+            }
+        }
+
+        $nombresRamas = array_keys($ramas);
         $filas = [];
 
-        foreach ($charlas as $indice => $charla) {
-            $salaId = $salas[$charla['sala']];
-            $clave  = $charla['dia'] . '-' . $salaId;
+        foreach ($dias as $numeroDia => $dia) {
+            foreach ($horario as $posicion => [$sala, $hora, $duracion]) {
+                // Las ramas se turnan: cada día salen 3 charlas de cada una
+                $rama   = $nombresRamas[($posicion + $numeroDia) % 3];
+                $charla = array_shift($pendientes[$rama]);
+                [$titulo, $resumen, $contenido] = $charla['textos'];
 
-            // Si la sala no se ha usado aún ese día, la charla empieza a las 9:30
-            $inicio = $salaLibreDesde[$clave]
-                ?? CarbonImmutable::parse($dias[$charla['dia']] . ' 09:30');
+                $inicio = CarbonImmutable::parse("$dia $hora");
 
-            // Duración aleatoria: 1 hora o 1 hora y media
-            $duracion = fake()->randomElement([60, 90]);
-            $fin      = $inicio->addMinutes($duracion);
-
-            // La sala vuelve a estar libre 30 minutos después de terminar
-            $salaLibreDesde[$clave] = $fin->addMinutes(30);
-
-            $filas[] = [
-                'titulo'             => $charla['titulo'],
-                'rama'               => $charla['rama'],
-                'ponente_id'         => $ponentes[$indice],
-                // Reparto rotatorio: charla 0 → supervisor 0, charla 1 → supervisor 1, ...
-                'supervisor_id'      => $supervisores[$indice % count($supervisores)],
-                'resumen_contenido'  => $charla['resumen_contenido'],
-                'contenido'          => $charla['contenido'],
-                'url_imagen'         => null,
-                'estado'             => 'activa',
-                'sala_id'            => $salaId,
-                'fecha_hora_charla'  => $inicio,
-                'fecha_hora_entrada' => $inicio->subMinutes(15),
-                'fecha_hora_fin'     => $fin,
-                'created_at'         => now(),
-                'updated_at'         => now(),
-            ];
+                $filas[] = [
+                    'titulo'               => $titulo,
+                    'rama'                 => $rama,
+                    'ponente_id'           => $ponentes[$charla['ponente']],
+                    'especialidad_ponente' => $charla['especialidad'],
+                    // Reparto rotatorio de supervisores
+                    'supervisor_id'        => $supervisores[count($filas) % count($supervisores)],
+                    'resumen_contenido'    => $resumen,
+                    'contenido'            => $contenido,
+                    'url_imagen'           => null,
+                    'estado'               => 'activa',
+                    'sala_id'              => $salas[$sala],
+                    'fecha_hora_charla'    => $inicio,
+                    // La entrada se abre 15 minutos antes
+                    'fecha_hora_entrada'   => $inicio->subMinutes(15),
+                    'fecha_hora_fin'       => $inicio->addMinutes($duracion),
+                    'created_at'           => now(),
+                    'updated_at'           => now(),
+                ];
+            }
         }
 
         DB::table('charlas')->insert($filas);

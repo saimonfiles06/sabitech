@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('titulo', 80);
             $table->enum('rama', ['Salud', 'Business', 'Tech']);
             $table->foreignId('ponente_id')->constrained('usuarios');
+            $table->string('especialidad_ponente')->nullable();
             $table->foreignId('supervisor_id')->nullable()->constrained('usuarios');
             $table->string('resumen_contenido')->nullable();
             $table->text('contenido'); // Se configura como text para que pueda contener más de 255 caracteres
