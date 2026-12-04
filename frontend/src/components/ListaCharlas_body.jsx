@@ -45,12 +45,14 @@ function ListaCharlas_Body() {
   const [aviso, setAviso] = useState(null); // { tipo, texto }
   const { usuario, token } = useAuth();
   const navegar = useNavigate();
+  const [ramaSeleccionada, setRamaSeleccionada] = useState("todas");
 
   // Catálogo de charlas (para todo el mundo)
   useEffect(() => {
     async function cargarDatos() {
       try {
-        const listaCharlas = await listarCharlas();
+        const rama = ramaSeleccionada === "todas" ? undefined : ramaSeleccionada;
+        const listaCharlas = await listarCharlas(rama);
         setCharlas(listaCharlas);
       } catch (e) {
         setError("No se han podido cargar los datos.");
@@ -61,7 +63,7 @@ function ListaCharlas_Body() {
     }
 
     cargarDatos();
-  }, []);
+  }, [ramaSeleccionada]);
 
   // Charlas que ya tiene reservadas el usuario (solo si hay sesión)
   useEffect(() => {
@@ -144,11 +146,11 @@ function ListaCharlas_Body() {
                   Filtrar por rama
                 </label>
 
-                {/* De momento solo interfaz: todavía no filtra */}
                 <select
                   id="filtro-rama"
                   className="catalogo-filtro-select"
-                  defaultValue="todas"
+                  defaultValue={ramaSeleccionada}
+                  onChange={(e) => setRamaSeleccionada(e.target.value)}
                 >
                   <option value="todas">Todas las ramas</option>
                   {RAMAS.map((rama) => (
