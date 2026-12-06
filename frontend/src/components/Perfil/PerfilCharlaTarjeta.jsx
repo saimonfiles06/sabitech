@@ -1,4 +1,4 @@
-import { formatearDia, formatearHora } from "../utils/formatoFecha.js";
+import { formatearDia, formatearHora } from "../../utils/formatoFecha.js";
 
 function PerfilCharlaTarjeta({ charla }) {
   return (

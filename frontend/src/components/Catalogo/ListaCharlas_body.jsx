@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { list as listarCharlas } from "../api/CharlaApi.js";
-import { listarDeUsuario, reservar } from "../api/ReservaApi.js";
-import { ApiError } from "../api/ApiError.js";
-import { useAuth } from "../auth/ContextoAuth.jsx";
-import { formatearPartesDia } from "../utils/formatoFecha.js";
+import { list as listarCharlas } from "../../api/CharlaApi.js";
+import { listarDeUsuario, reservar } from "../../api/ReservaApi.js";
+import { ApiError } from "../../api/ApiError.js";
+import { useAuth } from "../../auth/ContextoAuth.jsx";
+import { formatearPartesDia } from "../../utils/formatoFecha.js";
 import TarjetaCharla from "./TarjetaCharla.jsx";
-import "./ListaCharlas_Body.css";
+import "./ListaCharlas_body.css";
 
 // Ramas del catálogo (coinciden con el enum de la tabla charlas)
 const RAMAS = ["Tech", "Salud", "Business"];
@@ -51,7 +51,8 @@ function ListaCharlas_Body() {
   useEffect(() => {
     async function cargarDatos() {
       try {
-        const rama = ramaSeleccionada === "todas" ? undefined : ramaSeleccionada;
+        const rama =
+          ramaSeleccionada === "todas" ? undefined : ramaSeleccionada;
         const listaCharlas = await listarCharlas(rama);
         setCharlas(listaCharlas);
       } catch (e) {

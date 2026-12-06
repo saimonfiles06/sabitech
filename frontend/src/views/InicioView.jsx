@@ -1,5 +1,5 @@
 import InicioHeader from "../components/InicioHeader.jsx";
-import ListaCharlas_Body from "../components/ListaCharlas_body.jsx";
+import ListaCharlas_Body from "../components/Catalogo/ListaCharlas_body.jsx";
 import Footer from "../components/Footer.jsx";
 import { useTitulo } from "../hooks/useTitulo.js";
 import "./InicioView.css";
