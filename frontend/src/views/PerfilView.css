@@ -1,5 +1,4 @@
 .perfil-pagina {
-  max-width: 1100px;
   width: 100%;
   margin: 0 auto;
   padding: 24px;
@@ -16,6 +15,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
   gap: 20px;
   align-items: start;
+  margin-bottom: 24px;
 }
 /* =====================================
    RESPONSIVE - TABLET
