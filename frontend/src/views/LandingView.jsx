@@ -11,6 +11,8 @@ import imagenTech from "../assets/img/charlas/Imagen_Ref_Tech.avif";
 import imagenSalud from "../assets/img/charlas/Imagen_Ref_Salud.avif";
 import imagenBusiness from "../assets/img/charlas/Imagen_Ref_Buisness.avif";
 import "./LandingView.css";
+import "./LandingViewResponsive.css";
+import "./LandingViewSecciones.css";
 
 const categories = [
   {

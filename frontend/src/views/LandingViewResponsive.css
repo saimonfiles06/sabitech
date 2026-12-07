@@ -1,0 +1,170 @@
+/* Ajustes para pantallas medianas y tablets. */
+@media (max-width: 1050px) {
+  /* Coloca y recorta la imagen decorativa del encabezado principal. */
+  .home-hero__visual {
+    left: 43%;
+    opacity: 0.8;
+  }
+  .home-category,
+/* Ajusta el ancho de las categorías de la segunda fila. */
+  .home-category:nth-child(n + 4) {
+    grid-column: span 6;
+  }
+  /* Distribuye las tarjetas de charlas en columnas. */
+  .home-talks {
+    grid-template-columns: 1fr;
+  }
+  /* Diseña la tarjeta individual de una charla. */
+  .home-talk {
+    grid-template-columns: 150px 1fr;
+  }
+  /* Define el tamaño y recorte de la imagen de cada charla. */
+  .home-talk__image {
+    height: 180px;
+  }
+}
+/* Ajustes para móviles. */
+@media (max-width: 700px) {
+  /* Configura la estructura, altura y fondo del encabezado principal. */
+  .home-hero {
+    min-height: auto;
+  }
+  /* Centra y posiciona el texto y los botones del hero. */
+  .home-hero__content {
+    width: calc(100% - 40px);
+    padding: 52px 0 48px;
+  }
+  /* Coloca y recorta la imagen decorativa del encabezado principal. */
+  .home-hero__visual {
+    inset: 0;
+    opacity: 0.19;
+    clip-path: none;
+  }
+  /* Añade una capa de degradado sobre la imagen del hero. */
+  .home-hero__visual::after {
+    background: linear-gradient(
+      90deg,
+      rgba(250, 243, 255, 0.94),
+      rgba(250, 243, 255, 0.72)
+    );
+  }
+  /* Da estilo a la gran X decorativa del hero. */
+  .home-hero__x {
+    display: none;
+  }
+  /* Configura la estructura, altura y fondo del encabezado principal. */
+  .home-hero h1 {
+    font-size: clamp(43px, 12vw, 62px);
+    letter-spacing: -2.5px;
+    transform: translateX(0);
+  }
+  /* Configura la estructura, altura y fondo del encabezado principal. */
+  .home-hero h2 {
+    font-size: 29px;
+    transform: translateX(0);
+  }
+  /* Configura la estructura, altura y fondo del encabezado principal. */
+  .home-hero__description {
+    font-size: 14px;
+  }
+  /* Distribuye la fecha y los datos del evento en el hero. */
+  .home-hero__details {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 12px;
+  }
+  /* Distribuye la fecha y los datos del evento en el hero. */
+  .home-hero__details i {
+    display: none;
+  }
+  /* Limita el ancho y centra el contenido de las secciones. */
+  .home-section {
+    width: calc(100% - 40px);
+  }
+  /* Controla el espacio vertical de la sección de categorías. */
+  .home-discover {
+    padding: 38px 0 30px;
+  }
+  /* Da formato a los títulos y textos introductorios de las secciones. */
+  .home-section__heading p {
+    font-size: 13px;
+  }
+  /* Oculta saltos de línea específicos en pantallas pequeñas. */
+  .desktop-break {
+    display: none;
+  }
+  .home-category,
+/* Ajusta el ancho de las categorías de la segunda fila. */
+  .home-category:nth-child(n + 4) {
+    grid-column: span 12;
+    min-height: 96px;
+  }
+  /* Da tamaño y color al icono de cada categoría. */
+  .home-category__icon {
+    font-size: 32px;
+  }
+  /* Alinea el título y el botón superior de charlas destacadas. */
+  .home-section__topline {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  /* Diseña la tarjeta individual de una charla. */
+  .home-talk {
+    grid-template-columns: 105px 1fr;
+    gap: 12px;
+    padding: 9px;
+  }
+  /* Define el tamaño y recorte de la imagen de cada charla. */
+  .home-talk__image {
+    height: 175px;
+  }
+  /* Da formato al título de cada charla. */
+  .home-talk h3 {
+    font-size: 14px;
+  }
+  /* Distribuye información de plazas y enlaces al pie de la tarjeta. */
+  .home-talk__bottom {
+    gap: 7px;
+  }
+  /* Muestra el estado de disponibilidad de plazas. */
+  .home-talk__availability {
+    font-size: 9px;
+  }
+  /* Controla el espacio de la sección sobre cómo participar. */
+  .home-steps {
+    padding-bottom: 42px;
+  }
+  /* Distribuye los tres pasos para participar en columnas. */
+  .home-steps__grid {
+    grid-template-columns: 1fr;
+    gap: 23px;
+    margin-top: 25px;
+  }
+  /* Diseña el círculo que contiene el icono de cada paso. */
+  .home-step__icon {
+    flex-basis: 76px;
+    width: 76px;
+    height: 76px;
+    font-size: 35px;
+  }
+  .home-eyebrow {
+    font-size: 15px;
+    transform: translateX(0);
+  }
+}
+/* Ajustes para móviles muy estrechos. */
+@media (max-width: 390px) {
+  /* Diseña la tarjeta individual de una charla. */
+  .home-talk {
+    grid-template-columns: 1fr;
+  }
+  /* Define el tamaño y recorte de la imagen de cada charla. */
+  .home-talk__image {
+    height: 150px;
+  }
+  /* Distribuye información de plazas y enlaces al pie de la tarjeta. */
+  .home-talk__bottom {
+    padding-top: 12px;
+  }
+}
