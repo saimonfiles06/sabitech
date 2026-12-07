@@ -30,7 +30,6 @@
   display: flex;
   justify-content: space-between;
   gap: 32px;
-  padding: 15px 25px;
 }
 
 .footer-contenido {
@@ -190,7 +189,6 @@
 /* =====================================
    RESPONSIVE - MÓVIL (hasta 768px)
 ===================================== */
-
 @media (max-width: 768px) {
   .footer {
     padding: 30px 16px 20px;
@@ -198,17 +196,19 @@
 
   .footer-contenido,
   .footer-inferior {
-    grid-template-columns: 1fr;
+    flex-direction: column;
     gap: 26px;
   }
 
   .footer-inferior {
+    align-items: flex-start;
     gap: 14px;
     margin-top: 26px;
   }
 
-  .footer-copyright,
-  .footer-logo-desarrolladora {
-    grid-column: 1;
+  /* zona táctil más cómoda en los enlaces */
+  .footer-lista li {
+    min-height: 32px;
+    align-items: center;
   }
 }
