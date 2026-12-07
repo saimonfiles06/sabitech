@@ -15,8 +15,10 @@ export class User {
     apellidos = "",
     correo = "",
     rol = "",
-    correo_confirmado = "",
+    correo_confirmado = null,
     fecha_alta,
+    modificado_en,
+    numero_reservas
   }) {
     this.id = id;
     this.nombre = nombre;
@@ -25,6 +27,8 @@ export class User {
     this.rol = rol;
     this.correo_confirmado = correo_confirmado;
     this.fecha_alta = fecha_alta;
+    this.modificado_en = modificado_en;
+    this.numero_reservas = numero_reservas;
   }
   /** "Emily Johnson" */
   get nombreCompleto() {
@@ -43,6 +47,8 @@ export class User {
       rol: json.rol,
       correo_confirmado: json.correo_confirmado,
       fecha_alta: json.created_at,
+      modificado_en: json.updated_at,
+      numero_reservas: json.numero_reservas
     });
   }
 
@@ -58,6 +64,8 @@ export class User {
       rol: this.rol,
       correo_confirmado: this.correo_confirmado,
       fecha_alta: this.fecha_alta,
+      modificado_en: this.modificado_en,
+      numero_reservas: this.numero_reservas
     };
   }
 }
