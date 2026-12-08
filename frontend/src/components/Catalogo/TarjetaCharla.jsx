@@ -1,4 +1,4 @@
-import { formatearHora } from "../utils/formatoFecha.js";
+import { formatearHora } from "../../utils/formatoFecha.js";
 import "./TarjetaCharla.css";
 
 // Por debajo de este porcentaje de plazas libres se avisa con "Últimas N plazas"

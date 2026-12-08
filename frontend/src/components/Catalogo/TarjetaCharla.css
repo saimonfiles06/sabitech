@@ -5,7 +5,7 @@
 
 .charla-fila {
   display: grid;
-  
+
   grid-template-columns: 110px minmax(0, 1fr);
   gap: 20px;
   align-items: start;
@@ -263,10 +263,20 @@
 }
 
 /* -------------------------
-   MÓVIL
+   TABLET: 769px - 1023px
 ------------------------- */
 
-@media (max-width: 760px) {
+@media (min-width: 769px) and (max-width: 1023px) {
+  .tarjeta-charla-imagen {
+    min-height: 160px;
+  }
+}
+/* -------------------------
+   MÓVIL: hasta 768px (tarjeta compacta)
+   Hora arriba, imagen arriba y datos debajo.
+------------------------- */
+
+@media (max-width: 768px) {
   .charla-fila {
     grid-template-columns: 1fr;
     gap: 8px;
@@ -285,9 +295,5 @@
 
   .tarjeta-charla-imagen {
     min-height: 140px;
-  }
-
-  .tarjeta-charla-pie {
-    flex-wrap: wrap;
   }
 }

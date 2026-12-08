@@ -5,9 +5,10 @@ import { useAuth } from "../auth/ContextoAuth.jsx";
 import { listarDeUsuario } from "../api/ReservaApi.js";
 import { ApiError } from "../api/ApiError.js";
 
-import PerfilCabecera from "../components/PerfilCabecera.jsx";
-import PerfilDatos from "../components/PerfilDatos.jsx";
-import PerfilCharlas from "../components/PerfilCharlas.jsx";
+import PerfilCabecera from "../components/Perfil/PerfilCabecera.jsx";
+import PerfilDatos from "../components/Perfil/PerfilDatos.jsx";
+import PerfilCharlas from "../components/Perfil/PerfilCharlas.jsx";
+import Footer from "../components/Footer.jsx";
 
 import "./PerfilView.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
@@ -64,6 +65,7 @@ function PerfilView() {
           errorCharlas={errorCharlas}
         />
       </section>
+      <Footer />
     </main>
   );
 }

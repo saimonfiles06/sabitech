@@ -17,6 +17,11 @@ class UsuarioController extends Controller
     {
         $usuarioActual = $request->user();
         if ($usuarioActual->rol === 'administrador'){
+        // Subconsulta: numero de reservas del usuario.
+        $numeroReservas = DB::table('reservas')
+            ->selectRaw('COUNT(*)')
+            ->whereColumn('reservas.usuario_id', 'usuarios.id');
+
         $usuarios = DB::table('usuarios')
             ->select(
                 'id',
@@ -25,9 +30,10 @@ class UsuarioController extends Controller
                 'correo_electronico',
                 'rol',
                 'correo_confirmado',
-                'created_at'
+                'created_at',
+                'updated_at'
             )
-
+            ->selectSub($numeroReservas, 'numero_reservas') // Añadimos cuantas reservas tiene.
             ->orderBy('id')
             ->get();
 
@@ -105,6 +111,12 @@ class UsuarioController extends Controller
 
     $datos = $request->validate($reglas);
 
+    // Si cambia el correo_electronico a de validarlo de nuevo.
+    if (isset($datos['correo_electronico']) && $datos['correo_electronico'] !== $usuario->correo_electronico) {
+        $datos['correo_confirmado'] = null;
+        // TODO Aqui habria que mandar de nuevo el correo de confirmación.
+    }
+
     // confirmar_password solo sirve para validar, no es una columna
     unset($datos['confirmar_password']);
 
@@ -115,7 +127,18 @@ class UsuarioController extends Controller
 
     $datos['updated_at'] = now();
 
-    DB::table('usuarios')->where('id', $idUsuario)->update($datos);
+    // Se borra el token antiguo si se ha cambiado la contraseña (medida de seguridad propuesta por la IA)
+    DB::transaction(function () use ($request, $idUsuario, $datos) {
+        DB::table('usuarios')->where('id', $idUsuario)->update($datos);
+
+        if (isset($datos['password'])) {
+            DB::table('personal_access_tokens')
+                ->where('tokenable_type', Usuario::class)
+                ->where('tokenable_id', $idUsuario)
+                ->where('id', '!=', $request->user()->currentAccessToken()->id)
+                ->delete();
+        }
+    });
 
     // Devuelve el usuario ya actualizado (el rol, solo al administrador)
     $columnas = ['id', 'nombre', 'apellidos', 'correo_electronico', 'correo_confirmado', 'created_at'];
@@ -175,14 +198,4 @@ class UsuarioController extends Controller
 
     return response()->json(['message' => 'Usuario borrado correctamente.'], 200);
     } 
-
-// Respuesta JSON
-        // ==============
-        // id
-        // nombre
-        // apellidos
-        // correo_electronico
-        // rol
-        // correo_confirmado
-        // fecha_alta
 }
