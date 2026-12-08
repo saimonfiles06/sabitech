@@ -11,7 +11,7 @@
         <strong>{{ $reserva->charla->titulo }}</strong>,
         impartida por {{ $reserva->charla->ponente->nombre }} {{ $reserva->charla->ponente->apellidos }},
         en la sala {{ $reserva->charla->sala->nombre }},
-        el día {{ \Carbon\Carbon::parse($reserva->charla->fecha_hora)->format('d/m/Y') }}.
+        el día {{ \Carbon\Carbon::parse($reserva->charla->fecha_hora_charla)->format('d/m/Y') }}.
     </p>
 </body>
 </html>

@@ -2,9 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\ReservaConfirmada;
+use App\Models\Reserva;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 
 class ReservaController extends Controller
 {
@@ -82,7 +85,7 @@ class ReservaController extends Controller
         $idCharla  = $datos['charla_id'];
 
         // Todo dentro de una transacción: o se hace entero o no se hace nada
-        return DB::transaction(function () use ($idUsuario, $idCharla) {
+        $respuesta = DB::transaction(function () use ($idUsuario, $idCharla) {
 
             // Bloquea la charla hasta terminar: si llegan dos reservas a la vez,
             // la segunda espera a que acabe la primera antes de contar plazas
@@ -148,6 +151,15 @@ class ReservaController extends Controller
                 'data'    => ['id' => $idReserva],
             ], 201);
         });
+
+        // Si la reserva es exitosa se le manda un correo de confirmación.
+        if ($respuesta->getStatusCode() === 201) {
+            $reserva = Reserva::find($respuesta->getData()->data->id);
+
+            Mail::to($peticion->user()->correo_electronico)->queue(new ReservaConfirmada($reserva));
+        }
+
+        return $respuesta;
     }
 
     public function reservasUsuario(Request $request, int $idUsuario): JsonResponse
