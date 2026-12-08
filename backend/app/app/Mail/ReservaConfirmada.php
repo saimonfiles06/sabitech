@@ -9,6 +9,7 @@ use Illuminate\Mail\Mailables\Attachment;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
+use App\Models\Reserva;
 
 class ReservaConfirmada extends Mailable
 {
@@ -17,7 +18,7 @@ class ReservaConfirmada extends Mailable
     /**
      * Create a new message instance.
      */
-    public function __construct()
+    public function __construct(public Reserva $reserva)
     {
         //
     }
@@ -38,7 +39,7 @@ class ReservaConfirmada extends Mailable
     public function content(): Content
     {
         return new Content(
-            view: 'view.name',
+            view: 'correos.reserva-confirmada',
         );
     }
 
