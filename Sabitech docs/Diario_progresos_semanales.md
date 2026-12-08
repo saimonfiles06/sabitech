@@ -13,11 +13,11 @@
 | Joan      | - Cambios en la UI de las diferentes vist                                                                                                                                                                                                                                                                                     |
 | Alejandro |                                                                                                                                                                                                                                                                                                                               |
 
-| Semana    | 7 Dic - 13 Dic |
-| --------- | -------------- |
-| David     |                |
-| Joan      |                |
-| Alejandro |                |
+| Semana    | 7 Dic - 13 Dic                                           |
+| --------- | -------------------------------------------------------- |
+| David     | - Montado servidor de mailing y subida la documentación. |
+| Joan      |                                                          |
+| Alejandro |                                                          |
 
 | Semana    | 14 Dic - 20 Dic |
 | --------- | --------------- |
