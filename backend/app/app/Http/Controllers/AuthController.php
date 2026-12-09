@@ -2,11 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\ConfirmaCorreo;
 use App\Models\Usuario;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
-
+use Illuminate\Support\Facades\Mail;
 class AuthController extends Controller
 {
     // POST /api/registro
@@ -45,10 +46,20 @@ class AuthController extends Controller
         // Vuelve a leer el usuario para incluir el rol que puso la base de datos
         $usuario->refresh();
 
-        return response()->json([
+        $respuesta = response()->json([
             'token'   => $usuario->createToken('sabitech')->plainTextToken,
             'usuario' => $this->datosUsuario($usuario),
         ], 201);
+
+    $respuesta = response()->json([
+    'token'   => $usuario->createToken('sabitech')->plainTextToken,
+    'usuario' => $this->datosUsuario($usuario),
+    ], 201);
+
+    // Correo de verificación al nuevo usuario
+    Mail::to($usuario->correo_electronico)->queue(new ConfirmaCorreo($usuario));
+
+    return $respuesta;
     }
 
     // POST /api/login
