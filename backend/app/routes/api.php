@@ -20,7 +20,8 @@ Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10
 // Rutas que exigen un token válido
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
-    
+    Route::post('/reenviar-verificacion', [AuthController::class, 'reenviarVerificacion'])
+    ->middleware('throttle:3,1');
     // Rutas usuario
     Route::get('/usuarios', [UsuarioController::class, 'index']);
     Route::get('/usuarios/{usuarioId}', [UsuarioController::class, 'idUsuario'])->whereNumber('usuarioId');

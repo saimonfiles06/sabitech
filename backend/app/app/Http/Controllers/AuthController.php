@@ -89,6 +89,21 @@ class AuthController extends Controller
     return redirect()->away('http://localhost:5173/login?correo=verificado');
     }
 
+    // POST /api/reenviar-verificacion (requiere token)
+    public function reenviarVerificacion(Request $peticion): JsonResponse
+    {
+        $usuario = $peticion->user();
+
+        // Si ya está confirmado, no hay nada que reenviar
+        if ($usuario->correo_confirmado) {
+            return response()->json(['message' => 'Tu correo ya está confirmado.'], 409);
+        }
+
+        Mail::to($usuario->correo_electronico)->queue(new ConfirmaCorreo($usuario));
+
+        return response()->json(['message' => 'Te hemos enviado un nuevo correo de confirmación.']);
+    }
+
     // POST /api/logout (requiere token)
     public function logout(Request $peticion): JsonResponse
     {
