@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Mail\ReservaConfirmada;
 use App\Models\Reserva;
+use App\Models\Usuario;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -80,11 +81,16 @@ class ReservaController extends Controller
             ]
         );
 
+        //No puedes reservar si no tienes el correo confirmado
+        if (!$peticion->user()->correo_confirmado){
+            return response()->json(['message' => 'Tienes que confirmar tu correo antes de reservar.'], 403);
+        }
+       
         // El usuario sale del token, nunca de los datos enviados
         $idUsuario = $peticion->user()->id;
         $idCharla  = $datos['charla_id'];
-
-        // Todo dentro de una transacción: o se hace entero o no se hace nada
+               
+        // Hacemos todo dentro de una transacción: o se hace entero o no se hace nada
         $respuesta = DB::transaction(function () use ($idUsuario, $idCharla) {
 
             // Bloquea la charla hasta terminar: si llegan dos reservas a la vez,
@@ -95,6 +101,7 @@ class ReservaController extends Controller
                 ->select('charlas.estado', 'charlas.fecha_hora_charla', 'salas.aforo')
                 ->lockForUpdate()
                 ->first();
+
 
             // Solo se puede reservar en charlas activas
             if ($charla->estado !== 'activa') {
