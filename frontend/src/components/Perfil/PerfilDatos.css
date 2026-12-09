@@ -35,6 +35,22 @@
   overflow-wrap: anywhere;
 }
 
+.verificadoBox {
+  border: 1px solid black;
+}
+
+.verificado {
+  /* background-color: rgb(58, 255, 75); */
+  background: linear-gradient(160deg, #80ef9a 0%, #0ac937 100%);
+  color: black;
+}
+
+.noverificado {
+  /* background-color: rgb(255, 84, 84); */
+  background: linear-gradient(160deg, #fa6868 0%, #c90a0a 100%);
+  color: white;
+}
+
 /* -------------------------
    BOTONES DE EDICIÓN
 ------------------------- */

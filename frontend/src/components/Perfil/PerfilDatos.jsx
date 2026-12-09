@@ -30,6 +30,12 @@ function PerfilDatos({ usuario }) {
             {usuario.correo || "No disponible"}
           </span>
         </div>
+
+        <div>
+          <span className={`verificadoBox charla-rama ${usuario.correo_confirmado?"verificado":"noverificado"}`}>
+          {usuario.correo_confirmado ? "Verificado" : "Por verificar"}
+          </span>
+        </div>
       </div>
 
       {/* OPCIONES DE EDICIÓN */}

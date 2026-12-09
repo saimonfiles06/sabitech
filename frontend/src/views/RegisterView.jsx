@@ -69,7 +69,10 @@ export function RegisterView() {
         password,
         confirmarPassword,
       });
-      navegar("/");
+      navegar("/verificar-correo", {
+        state: { correo: correo.trim() },
+        replace: true,
+      });
     } catch (fallo) {
       if (fallo instanceof ApiError && fallo.status === 429) {
         setError("Demasiados intentos. Espera un minuto y vuelve a probar.");

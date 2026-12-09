@@ -6,6 +6,7 @@ import PerfilView from "./views/PerfilView.jsx";
 import { AccesibilidadView } from "./views/AccesibilidadView.jsx";
 import { PoliticaPrivacidadView } from "./views/PoliticaPrivacidadView.jsx";
 import { AvisoLegalView } from "./views/AvisoLegalView.jsx";
+import { VerificacionCorreoView } from "./views/VerificacionCorreoView.jsx";
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
       <Route path="/" element={<InicioView />} />
       <Route path="/login" element={<LoginView />} />
       <Route path="/registro" element={<RegisterView />} />
+      <Route path="/verificar-correo" element={<VerificacionCorreoView />} />
       <Route path="/perfil" element={<PerfilView />} />
       <Route path="/accesibilidad" element={<AccesibilidadView />} />
       <Route path="/politica-privacidad" element={<PoliticaPrivacidadView />} />
