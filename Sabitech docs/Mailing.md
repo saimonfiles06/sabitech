@@ -46,6 +46,12 @@ docker compose exec web php artisan make:mail NOMBRE_DEL_CORREO
 Esto crea una nueva plantilla en /backend/app/app/Mail/NOMBRE_DEL_CORREO
 
 
+Para crear el fichero re la vista del correo en .blade es el siguiente comando
+```bash
+docker compose exec web php artisan make:view correos.NOMBRE_DEL_CORREO
+```
+Esto crea el fichero en /backend/app/resources/views/correos/NOMBRE_DEL_CORREO
+
 
 **Cada vez que se cambie o cree un correo, ejecutar...**
 ```bash
