@@ -46,11 +46,6 @@ class AuthController extends Controller
         // Vuelve a leer el usuario para incluir el rol que puso la base de datos
         $usuario->refresh();
 
-        $respuesta = response()->json([
-            'token'   => $usuario->createToken('sabitech')->plainTextToken,
-            'usuario' => $this->datosUsuario($usuario),
-        ], 201);
-
     $respuesta = response()->json([
     'token'   => $usuario->createToken('sabitech')->plainTextToken,
     'usuario' => $this->datosUsuario($usuario),
@@ -81,6 +76,17 @@ class AuthController extends Controller
             'token'   => $usuario->createToken('sabitech')->plainTextToken,
             'usuario' => $this->datosUsuario($usuario),
         ]);
+    }
+
+    // Verificación de correo.
+    public function verificarCorreo(int $id)
+    {
+        $usuario = Usuario::findOrFail($id);
+        if (! $usuario->correo_confirmado) {
+            $usuario->correo_confirmado = now();
+            $usuario->save();
+        }
+    return redirect()->away('http://localhost:5173/login?correo=verificado');
     }
 
     // POST /api/logout (requiere token)

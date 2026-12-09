@@ -10,6 +10,7 @@ use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
 use App\Models\Usuario;
+use Illuminate\Support\Facades\URL;
 
 class ConfirmaCorreo extends Mailable
 {
@@ -38,8 +39,15 @@ class ConfirmaCorreo extends Mailable
      */
     public function content(): Content
     {
+        $enlace = URL::temporarySignedRoute(
+        'verificar.correo',
+        now()->addHours(24),
+        ['id' => $this->usuario->id]
+        );
+
         return new Content(
-            view: 'correos.confirma-correo',
+        view: 'correos.confirma-correo',
+        with: ['enlace' => $enlace],
         );
     }
 

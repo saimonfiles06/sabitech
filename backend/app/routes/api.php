@@ -9,6 +9,9 @@ use App\Http\Controllers\AuthController;
 // Rutas públicas
 Route::get('/charlas', [CharlaController::class, 'index']);
 Route::get('/charlas/{charlaId}', [CharlaController::class, 'idCharla'])->whereNumber('charlaId');
+Route::get('/verificar-correo/{id}', [AuthController::class, 'verificarCorreo'])
+    ->name('verificar.correo')
+    ->middleware('signed');
 
 // Autentificación: con límite de 10 intentos por minuto
 Route::post('/registro', [AuthController::class, 'registro'])->middleware('throttle:10,1');
