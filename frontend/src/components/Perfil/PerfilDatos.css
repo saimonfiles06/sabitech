@@ -35,13 +35,22 @@
   overflow-wrap: anywhere;
 }
 
+.verificacion{
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+}
+
 .verificadoBox {
   border: 1px solid black;
+  align-self: start;
 }
 
 .verificado {
   /* background-color: rgb(58, 255, 75); */
-  background: linear-gradient(160deg, #80ef9a 0%, #0ac937 100%);
+  background: linear-gradient(160deg, #c5f9d1 0%, #40c960 100%);
   color: black;
 }
 

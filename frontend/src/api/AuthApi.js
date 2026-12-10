@@ -62,3 +62,8 @@ export async function perfil(token) {
   const json = await enviar("perfil", { token });
   return User.fromJSON(json);
 }
+
+/** Pide al servidor que vuelva a enviar el correo de confirmación */
+export async function reenviarVerificacion(token) {
+  return enviar("reenviar-verificacion", { metodo: "POST", token });
+}
