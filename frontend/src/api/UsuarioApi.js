@@ -24,10 +24,38 @@ export async function list(token) {
 
 /** Datos de un usuario (el propio o, si eres administrador, cualquiera) */
 export async function obtenerPorId(id, token) {
-  const response = await fetch(`${USUARIO_URL}/${id}`, { headers: cabeceras(token) });
+  const response = await fetch(`${USUARIO_URL}/${id}`, {
+    headers: cabeceras(token),
+  });
   const json = await response.json();
   if (!response.ok) {
     throw new ApiError(response.status, json.message);
   }
   return User.fromJSON(json);
+}
+/** Cambia el rol de un usuario (solo administrador) */
+export async function cambiarRol(id, rol, token) {
+  const response = await fetch(`${USUARIO_URL}/${id}`, {
+    method: "PUT",
+    headers: { ...cabeceras(token), "Content-Type": "application/json" },
+    body: JSON.stringify({ rol }),
+  });
+  const json = await response.json();
+  if (!response.ok) {
+    throw new ApiError(response.status, json.message);
+  }
+  return json;
+}
+
+/** Borra un usuario (solo administrador) */
+export async function borrar(id, token) {
+  const response = await fetch(`${USUARIO_URL}/${id}`, {
+    method: "DELETE",
+    headers: cabeceras(token),
+  });
+  const json = await response.json();
+  if (!response.ok) {
+    throw new ApiError(response.status, json.message);
+  }
+  return json;
 }
