@@ -5,6 +5,7 @@ import "./InicioHeader.css";
 
 function InicioHeader() {
   const { usuario } = useAuth();
+  const esAdministrador = usuario?.rol === "administrador";
 
   return (
     <header className="inicio-header">
@@ -21,6 +22,16 @@ function InicioHeader() {
               <i className="bi bi-person-circle"></i>
               Mi perfil
             </Link>
+
+            {esAdministrador && (
+              <Link
+                to="/admin"
+                className="inicio-boton-login inicio-boton-admin"
+              >
+                <i className="bi bi-gear"></i>
+                Panel admin
+              </Link>
+            )}
           </>
         ) : (
           <>
