@@ -4,7 +4,7 @@ import { ApiError } from "../../api/ApiError.js";
 import { useAuth } from "../../auth/ContextoAuth.jsx";
 import { useTitulo } from "../../hooks/useTitulo.js";
 import { User } from "../../models/User.js";
-import "./AdminUsuariosView.css";
+import "./AdminPanel.css";
 
 const ROLES = ["usuario", "ponente", "supervisor", "administrador"];
 
@@ -83,7 +83,7 @@ function AdminUsuariosView() {
 
       <input
         type="search"
-        className="usuarios-buscador"
+        className="panel-buscador"
         placeholder="Buscar por nombre o correo"
         aria-label="Buscar usuarios"
         value={busqueda}
@@ -91,7 +91,7 @@ function AdminUsuariosView() {
       />
 
       {error && (
-        <p className="usuarios-error" role="alert">
+        <p className="panel-error" role="alert">
           {error}
         </p>
       )}
@@ -99,7 +99,7 @@ function AdminUsuariosView() {
       {cargando ? (
         <p>Cargando usuarios...</p>
       ) : (
-        <table className="usuarios-tabla">
+        <table className="panel-tabla">
           <thead>
             <tr>
               <th>Nombre</th>
@@ -140,7 +140,7 @@ function AdminUsuariosView() {
                   <td data-titulo="Acciones">
                     <button
                       type="button"
-                      className="usuarios-borrar"
+                      className="panel-boton panel-boton-peligro"
                       disabled={soyYo}
                       onClick={() => borrar(fila)}
                     >
