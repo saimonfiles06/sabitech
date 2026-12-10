@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { CorreoVerificadoModal } from "../components/CorreoVerificadoModal.jsx";
 import { ApiError } from "../api/ApiError.js";
 import { useAuth } from "../auth/ContextoAuth.jsx";
 import "../styles/login-tarjeta.css";
@@ -17,7 +18,13 @@ export function LoginView() {
 
   const { iniciarSesion } = useAuth();
   const navegar = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const correoVerificado = searchParams.get("correo") === "verificado";
 
+  function cerrarAviso() {
+    // Quita ?correo=verificado de la URL para que no reaparezca al recargar
+    if (correoVerificado) setSearchParams({}, { replace: true });
+  }
   async function handleSubmit(e) {
     e.preventDefault();
 
@@ -53,6 +60,10 @@ export function LoginView() {
 
   return (
     <main className="login">
+      <CorreoVerificadoModal
+        abierto={correoVerificado}
+        onCerrar={cerrarAviso}
+      />
       <div className="login-layout">
         <aside className="login-pasos">
           <h1>Reserva tu plaza en las jornadas SABITECH</h1>

@@ -1,0 +1,16 @@
+.modal-verificado {
+  width: calc(100% - 32px);
+  max-width: 400px;
+  padding: 0;
+  border: 1px solid #8884;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+.modal-verificado::backdrop {
+  background-color: rgb(7 59 99 / 55%);
+}
+
+.modal-verificado-contenido {
+  padding: 28px 24px 24px;
+}
