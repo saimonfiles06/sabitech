@@ -1,11 +1,13 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "../auth/ContextoAuth.jsx";
 import logoTexto from "../assets/img/logo_texto.ico";
 import "./InicioHeader.css";
 
 function InicioHeader() {
   const { usuario } = useAuth();
+  const { pathname } = useLocation();
   const esAdministrador = usuario?.rol === "administrador";
+  const enPanel = pathname === "/admin" || pathname.startsWith("/admin/");
 
   return (
     <header className="inicio-header">
@@ -25,11 +27,13 @@ function InicioHeader() {
 
             {esAdministrador && (
               <Link
-                to="/admin"
-                className="inicio-boton-login inicio-boton-admin"
+                to={enPanel ? "/" : "/admin"}
+                className={`inicio-boton-login inicio-boton-admin${enPanel ? " inicio-boton-volver" : ""}`}
               >
-                <i className="bi bi-gear"></i>
-                Panel admin
+                <i
+                  className={`bi ${enPanel ? "bi-arrow-left" : "bi-gear"}`}
+                ></i>
+                {enPanel ? "Inicio" : "Panel admin"}
               </Link>
             )}
           </>
