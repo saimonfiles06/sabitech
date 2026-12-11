@@ -13,11 +13,11 @@
 | Joan      | - Cambios en la UI de las diferentes vist                                                                                                                                                                                                                                                                                     |
 | Alejandro |                                                                                                                                                                                                                                                                                                                               |
 
-| Semana    | 7 Dic - 13 Dic                                           |
-| --------- | -------------------------------------------------------- |
-| David     | - Montado servidor de mailing y subida la documentación. |
-| Joan      |                                                          |
-| Alejandro |                                                          |
+| Semana   | 7 Dic - 13 Dic                                                                                                                                                                                                                                                                                                                                       |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| David    | - Montado servidor de mailing y subida la documentación.<br>- Añadido el envío de correo a reserva de charla.<br>- Añadido envío de correo a Verificación de correo y con enlace de verificación.<br>- Cambio en reservaController, sin correo verificado no se puede reservar.<br>- Añadida información de correo verificado o no en ficha usuario. |
+| Joan     |                                                                                                                                                                                                                                                                                                                                                      |
+| Alejandr |                                                                                                                                                                                                                                                                                                                                                      |
 
 | Semana    | 14 Dic - 20 Dic |
 | --------- | --------------- |
