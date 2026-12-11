@@ -12,7 +12,7 @@ use Illuminate\Queue\SerializesModels;
 use App\Models\Charla;
 use App\Models\Usuario;
 
-class charla_cancelada extends Mailable
+class CharlaCancelada extends Mailable
 {
     use Queueable, SerializesModels;
 

@@ -6,6 +6,10 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use App\Mail\CharlaCancelada;
+use App\Models\Charla;
+use App\Models\Usuario;
+use Illuminate\Support\Facades\Mail;
 
 class CharlaController extends Controller
 {
@@ -223,14 +227,14 @@ class CharlaController extends Controller
             return response()->json(['message' => 'La charla ya está cancelada.'], 409);
         }
 
-        // // Usuarios a avisar (antes de cambiar las reservas)
-        // $usuariosPerjudicados = DB::table('reservas')
-        //     ->join('usuarios', 'reservas.usuario_id', '=', 'usuarios.id')
-        //     ->where('reservas.charla_id', $idCharla)
-        //     ->where('reservas.estado', 'confirmada')
-        //     ->select('usuarios.id', 'usuarios.nombre', 'usuarios.correo_electronico')
-        //     ->get()
-        //     ->all();
+        // Usuarios a avisar (antes de cambiar las reservas)
+        $usuariosPerjudicados = DB::table('reservas')
+            ->join('usuarios', 'reservas.usuario_id', '=', 'usuarios.id')
+            ->where('reservas.charla_id', $idCharla)
+            ->where('reservas.estado', 'confirmada')
+            ->select('usuarios.id', 'usuarios.nombre', 'usuarios.correo_electronico')
+            ->get()
+            ->all();
 
         // Cancelación de la charla y sus reservas dentro de transacción.(Se hace todo o nada)
         DB::transaction(function () use ($idCharla) {
@@ -244,8 +248,14 @@ class CharlaController extends Controller
                 ->update(['estado' => 'cancelada', 'updated_at' => now()]);
          });
 
-        // !Hay que avisar de la cancelacion a los usuarios.
-        // TODO Necesario mailing implantado y ver como se hace.
+        // Avisar a los usuarios afectados (la charla ya está cancelada)
+        $modeloCharla = Charla::find($idCharla);
+
+        foreach ($usuariosPerjudicados as $perjudicado) {
+            $usuario = Usuario::find($perjudicado->id);
+
+            Mail::to($usuario->correo_electronico)->queue(new CharlaCancelada($modeloCharla, $usuario));
+        }
 
         return response()->json(['message' => 'Charla cancelada correctamente.'], 200);
     }
