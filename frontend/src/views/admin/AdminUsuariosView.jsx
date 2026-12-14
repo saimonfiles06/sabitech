@@ -3,10 +3,8 @@ import * as UsuarioApi from "../../api/UsuarioApi.js";
 import { ApiError } from "../../api/ApiError.js";
 import { useAuth } from "../../auth/ContextoAuth.jsx";
 import { useTitulo } from "../../hooks/useTitulo.js";
-import { User } from "../../models/User.js";
+import { ConfirmarBorradoModal } from "../../components/Admin/ConfirmarBorradoModal.jsx";
 import "./AdminPanel.css";
-
-const ROLES = ["usuario", "ponente", "supervisor", "administrador"];
 
 function mensajeDe(fallo) {
   if (!(fallo instanceof ApiError))
@@ -24,6 +22,8 @@ function AdminUsuariosView() {
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
   const [busqueda, setBusqueda] = useState("");
+  const [aBorrar, setABorrar] = useState(null); // usuario pendiente de confirmar
+  const [borrando, setBorrando] = useState(false);
 
   useEffect(() => {
     async function cargar() {
@@ -39,35 +39,18 @@ function AdminUsuariosView() {
     cargar();
   }, [token]);
 
-  async function cambiarRol(fila, rol) {
-    if (
-      !window.confirm(`¿Cambiar el rol de ${fila.nombreCompleto} a "${rol}"?`)
-    )
-      return;
+  async function borrar() {
     setError("");
+    setBorrando(true);
 
     try {
-      await UsuarioApi.cambiarRol(fila.id, rol, token);
-      setUsuarios((lista) =>
-        lista.map((u) => (u.id === fila.id ? new User({ ...u, rol }) : u)),
-      );
+      await UsuarioApi.borrar(aBorrar.id, token);
+      setUsuarios((lista) => lista.filter((u) => u.id !== aBorrar.id));
     } catch (fallo) {
       setError(mensajeDe(fallo));
-    }
-  }
-
-  async function borrar(fila) {
-    if (
-      !window.confirm(`¿Borrar a ${fila.nombreCompleto}? No se puede deshacer.`)
-    )
-      return;
-    setError("");
-
-    try {
-      await UsuarioApi.borrar(fila.id, token);
-      setUsuarios((lista) => lista.filter((u) => u.id !== fila.id));
-    } catch (fallo) {
-      setError(mensajeDe(fallo));
+    } finally {
+      setBorrando(false);
+      setABorrar(null);
     }
   }
 
@@ -112,7 +95,7 @@ function AdminUsuariosView() {
           </thead>
           <tbody>
             {filtrados.map((fila) => {
-              // No puedes quitarte el rol ni borrarte a ti mismo
+              // No puedes borrarte a ti mismo
               const soyYo = fila.id === usuario.id;
 
               return (
@@ -125,30 +108,36 @@ function AdminUsuariosView() {
                   </td>
                   <td data-titulo="Reservas">{fila.numero_reservas}</td>
                   <td data-titulo="Acciones">
-                    <button
-                      type="button"
-                      className="panel-boton panel-boton-detalles"
-                      disabled={soyYo}
-                      onClick={() => borrar(fila)}
-                    >
-                      <i class="bi bi-eye"></i>
-                    </button>
-                    <button
-                      type="button"
-                      className="panel-boton panel-boton-editar"
-                      disabled={soyYo}
-                      onClick={() => borrar(fila)}
-                    >
-                      <i class="bi bi-pen"></i>
-                    </button>
-                    <button
-                      type="button"
-                      className="panel-boton panel-boton-peligro"
-                      disabled={soyYo}
-                      onClick={() => borrar(fila)}
-                    >
-                      <i className="bi bi-trash"></i>
-                    </button>
+                    <div className="panel-acciones">
+                      {/* TODO: abrir los detalles del usuario */}
+                      <button
+                        type="button"
+                        className="panel-boton panel-boton-detalles"
+                        aria-label={`Ver detalles de ${fila.nombreCompleto}`}
+                        title="Ver detalles"
+                      >
+                        <i className="bi bi-eye"></i>
+                      </button>
+                      {/* TODO: abrir la edición del usuario */}
+                      <button
+                        type="button"
+                        className="panel-boton panel-boton-editar"
+                        aria-label={`Editar a ${fila.nombreCompleto}`}
+                        title="Editar"
+                      >
+                        <i className="bi bi-pen"></i>
+                      </button>
+                      <button
+                        type="button"
+                        className="panel-boton panel-boton-peligro"
+                        disabled={soyYo}
+                        aria-label={`Borrar a ${fila.nombreCompleto}`}
+                        title="Borrar"
+                        onClick={() => setABorrar(fila)}
+                      >
+                        <i className="bi bi-trash"></i>
+                      </button>
+                    </div>
                   </td>
                 </tr>
               );
@@ -160,6 +149,13 @@ function AdminUsuariosView() {
       {!cargando && !error && filtrados.length === 0 && (
         <p>No hay usuarios que coincidan.</p>
       )}
+
+      <ConfirmarBorradoModal
+        usuario={aBorrar}
+        borrando={borrando}
+        onConfirmar={borrar}
+        onCerrar={() => setABorrar(null)}
+      />
     </section>
   );
 }

@@ -1,0 +1,95 @@
+.modal-borrado {
+  width: calc(100% - 32px);
+  max-width: 400px;
+  padding: 0;
+  border: 1px solid #8884;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+.modal-borrado::backdrop {
+  background-color: rgb(7 59 99 / 55%);
+}
+
+.modal-borrado-contenido {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 28px 24px 24px;
+  text-align: center;
+}
+
+.modal-borrado-icono {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: #b0002022;
+  color: #b00020;
+  font-size: 30px;
+}
+
+.modal-borrado h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.modal-borrado p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.modal-borrado-acciones {
+  width: 100%;
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.modal-borrado-acciones button {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.modal-borrado-cancelar {
+  border: 1px solid #3986c8;
+  background: none;
+  color: #3986c8;
+}
+
+.modal-borrado-confirmar {
+  border: 1px solid #b00020;
+  background-color: #b00020;
+  color: #fff;
+}
+
+.modal-borrado-acciones button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.modal-borrado-acciones button:focus-visible {
+  outline: 2px solid #3986c8;
+  outline-offset: 3px;
+}
+
+/* =====================================
+   RESPONSIVE - MÓVIL
+   Hasta 768px
+===================================== */
+
+@media (max-width: 768px) {
+  .modal-borrado-acciones {
+    flex-direction: column-reverse;
+  }
+}
