@@ -119,20 +119,7 @@ function AdminUsuariosView() {
                 <tr key={fila.id}>
                   <td data-titulo="Nombre">{fila.nombreCompleto}</td>
                   <td data-titulo="Correo">{fila.correo}</td>
-                  <td data-titulo="Rol">
-                    <select
-                      value={fila.rol}
-                      disabled={soyYo}
-                      aria-label={`Rol de ${fila.nombreCompleto}`}
-                      onChange={(e) => cambiarRol(fila, e.target.value)}
-                    >
-                      {ROLES.map((rol) => (
-                        <option key={rol} value={rol}>
-                          {rol}
-                        </option>
-                      ))}
-                    </select>
-                  </td>
+                  <td data-titulo="Rol">{fila.rol}</td>
                   <td data-titulo="Verificado">
                     {fila.correo_confirmado ? "Sí" : "No"}
                   </td>
@@ -140,11 +127,27 @@ function AdminUsuariosView() {
                   <td data-titulo="Acciones">
                     <button
                       type="button"
+                      className="panel-boton panel-boton-detalles"
+                      disabled={soyYo}
+                      onClick={() => borrar(fila)}
+                    >
+                      <i class="bi bi-eye"></i>
+                    </button>
+                    <button
+                      type="button"
+                      className="panel-boton panel-boton-editar"
+                      disabled={soyYo}
+                      onClick={() => borrar(fila)}
+                    >
+                      <i class="bi bi-pen"></i>
+                    </button>
+                    <button
+                      type="button"
                       className="panel-boton panel-boton-peligro"
                       disabled={soyYo}
                       onClick={() => borrar(fila)}
                     >
-                      <i className="bi bi-trash"></i> Borrar
+                      <i className="bi bi-trash"></i>
                     </button>
                   </td>
                 </tr>
