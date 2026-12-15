@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useState, useEffect } from "react";
 import { User } from "../models/User.js";
 import * as AuthApi from "../api/AuthApi.js";
 
@@ -21,6 +21,22 @@ function leerSesionGuardada() {
 
 export function ProveedorAuth({ children }) {
   const [sesion, setSesion] = useState(leerSesionGuardada);
+
+ // Al arrancar: si el token guardado ya no vale, se borra y se entra como anónimo
+  useEffect(() => {
+    async function comprobarSesion() {
+      if (!sesion) return;
+
+      const valida = await AuthApi.sesionSigueValida(sesion.token);
+      if (!valida) {
+        localStorage.removeItem(CLAVE_SESION);
+        setSesion(null);
+      }
+    }
+
+    comprobarSesion();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   function guardarSesion(nuevaSesion) {
     localStorage.setItem(CLAVE_SESION, JSON.stringify(nuevaSesion));
