@@ -72,6 +72,8 @@ class AuthController extends Controller
             return response()->json(['message' => 'Correo o contraseña incorrectos.'], 401);
         }
 
+        $usuario->tokens()->delete(); // Borramos el token anterior, asi evitamos la acumulación en la BBDD
+
         return response()->json([
             'token'   => $usuario->createToken('sabitech')->plainTextToken,
             'usuario' => $this->datosUsuario($usuario),
