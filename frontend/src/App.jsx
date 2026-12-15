@@ -7,6 +7,9 @@ import { AccesibilidadView } from "./views/AccesibilidadView.jsx";
 import { PoliticaPrivacidadView } from "./views/PoliticaPrivacidadView.jsx";
 import { AvisoLegalView } from "./views/AvisoLegalView.jsx";
 import { VerificacionCorreoView } from "./views/VerificacionCorreoView.jsx";
+import AdminLayout from "./components/Admin/AdminLayout.jsx";
+import AdminUsuariosView from "./views/admin/AdminUsuariosView.jsx";
+import AdminProximamente from "./views/admin/AdminProximamente.jsx";
 
 function App() {
   return (
@@ -19,6 +22,24 @@ function App() {
       <Route path="/accesibilidad" element={<AccesibilidadView />} />
       <Route path="/politica-privacidad" element={<PoliticaPrivacidadView />} />
       <Route path="/aviso-legal" element={<AvisoLegalView />} />
+      <Route path="/admin" element={<AdminLayout />}>
+        <Route index element={<Navigate to="usuarios" replace />} />
+        <Route path="usuarios" element={<AdminUsuariosView />} />
+        <Route
+          path="charlas"
+          element={<AdminProximamente key="charlas" titulo="Charlas" />}
+        />
+        <Route
+          path="asistencias"
+          element={<AdminProximamente key="asistencias" titulo="Asistencias" />}
+        />
+        <Route
+          path="estadisticas"
+          element={
+            <AdminProximamente key="estadisticas" titulo="Estadísticas" />
+          }
+        />
+      </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

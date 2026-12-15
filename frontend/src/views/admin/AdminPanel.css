@@ -1,0 +1,261 @@
+.panel-buscador {
+  width: 100%;
+  max-width: 340px;
+  margin: 18px 0;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background-color: var(--blanco);
+  color: var(--texto);
+  font: inherit;
+  font-size: 14px;
+}
+
+.panel-error {
+  margin-bottom: 12px;
+  color: #b00020;
+}
+
+.panel-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  font-size: 14px;
+}
+
+.panel-tabla th,
+.panel-tabla td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--borde);
+  overflow-wrap: anywhere;
+}
+
+.panel-tabla th {
+  color: var(--azul-oscuro);
+  font-size: 13px;
+  gap: 12px;
+}
+
+.panel-tabla select,
+.panel-boton {
+  padding: 6px 10px;
+  border: 1px solid var(--azul-1);
+  border-radius: var(--radio-boton);
+  background-color: var(--blanco);
+  color: var(--azul-1);
+  font: inherit;
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.panel-tabla select {
+  border-color: var(--borde);
+  color: var(--texto);
+}
+
+.panel-boton-peligro {
+  border-color: #b00020;
+  color: #b00020;
+}
+.panel-boton-editar {
+  border-color: #00a1ff;
+  color: #00a1ff;
+}
+.panel-boton-detalles {
+  border-color: var(--azul-oscuro);
+  color: var(--azul-oscuro);
+}
+
+.panel-boton-peligro:hover {
+  border-color: #b00020;
+  color: white;
+  background-color: #b00020;
+}
+.panel-boton-editar:hover {
+  border-color: #00a1ff;
+  color: white;
+  background-color: #00a1ff;
+}
+.panel-boton-detalles:hover {
+  border-color: var(--azul-oscuro);
+  color: var(--borde);
+  background-color: var(--azul-oscuro);
+}
+.panel-tabla select:disabled,
+.panel-boton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.panel-acciones {
+  display: flex;
+  gap: 8px;
+}
+
+/* Formulario de alta y edición */
+.panel-formulario {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+  padding: 16px;
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+
+.panel-formulario label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.panel-formulario input,
+.panel-formulario select,
+.panel-formulario textarea {
+  padding: 8px 10px;
+  box-sizing: border-box;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-boton);
+  background-color: var(--blanco);
+  color: var(--texto);
+  font: inherit;
+  font-size: 14px;
+}
+
+.panel-ancho {
+  grid-column: 1 / -1;
+}
+/* =====================================
+   RESPONSIVE - TABLET
+   769px - 1023px
+===================================== */
+
+@media (min-width: 769px) and (max-width: 1023px) {
+  /* Cada fila es una tarjeta, en dos columnas */
+  .panel-tabla,
+  .panel-tabla tr {
+    display: block;
+  }
+
+  .panel-tabla {
+    background: none;
+    border: none;
+  }
+
+  .panel-tabla thead {
+    display: none;
+  }
+
+  .panel-tabla tbody {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .panel-tabla tr {
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+  }
+
+  .panel-tabla td {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .panel-tabla td::before {
+    content: attr(data-titulo);
+    color: var(--azul-2);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .panel-formulario {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =====================================
+   RESPONSIVE - MÓVIL
+   Hasta 768px
+===================================== */
+
+@media (max-width: 768px) {
+  .panel-buscador {
+    max-width: none;
+    margin-bottom: 10px;
+  }
+
+  .panel-buscador + .panel-boton {
+    width: 100%;
+    margin-bottom: 12px;
+  }
+
+  .panel-tabla,
+  .panel-tabla tbody,
+  .panel-tabla tr,
+  .panel-tabla td {
+    display: block;
+  }
+
+  .panel-tabla {
+    background: none;
+    border: none;
+    font-size: 13px;
+  }
+
+  .panel-tabla thead {
+    display: none;
+  }
+
+  .panel-tabla tr {
+    margin-bottom: 12px;
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+  }
+
+  .panel-tabla td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    text-align: right;
+  }
+
+  .panel-tabla td::before {
+    content: attr(data-titulo);
+    font-weight: 700;
+    text-align: left;
+  }
+
+  .panel-tabla select,
+  .panel-boton {
+    min-height: 38px;
+  }
+
+  .panel-formulario {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+  }
+
+  .panel-formulario input,
+  .panel-formulario select,
+  .panel-formulario textarea {
+    width: 100%;
+    min-width: 0;
+    font-size: 16px; /* evita el zoom automático en iPhone */
+  }
+
+  .panel-formulario .panel-acciones .panel-boton {
+    flex: 1;
+  }
+}

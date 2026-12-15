@@ -85,11 +85,16 @@
   border-color: var(--azul-oscuro);
 }
 
-/* Dimensiones comunes de botones */
+/* Botón panel de administración */
+.inicio-boton-admin {
+  gap: 8px;
+}
 
+/* Dimensiones comunes de botones */
 .inicio-boton-perfil,
 .inicio-boton-login,
-.inicio-boton-registro {
+.inicio-boton-registro,
+.inicio-boton-admin {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -201,6 +206,20 @@
   /* Ocultar botón crear cuenta */
 
   .inicio-boton-registro {
+    display: none;
+  }
+  .inicio-boton-admin {
+    gap: 5px;
+  }
+
+  /* El administrador tiene dos botones: uno encima del otro */
+  .inicio-accesos:has(.inicio-boton-admin) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* Se oculta el saludo para dejar solo los botones */
+  .inicio-accesos:has(.inicio-boton-admin) span {
     display: none;
   }
 }
