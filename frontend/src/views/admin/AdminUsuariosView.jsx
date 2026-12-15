@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import * as UsuarioApi from "../../api/UsuarioApi.js";
 import { ApiError } from "../../api/ApiError.js";
+import { User } from "../../models/User.js";
 import { useAuth } from "../../auth/ContextoAuth.jsx";
 import { useTitulo } from "../../hooks/useTitulo.js";
 import { ConfirmarBorradoModal } from "../../components/Admin/ConfirmarBorradoModal.jsx";
+import { UsuarioModal } from "../../components/Admin/UsuarioModal.jsx";
 import "./AdminPanel.css";
 
 function mensajeDe(fallo) {
@@ -22,8 +24,9 @@ function AdminUsuariosView() {
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
   const [busqueda, setBusqueda] = useState("");
-  const [aBorrar, setABorrar] = useState(null); // usuario pendiente de confirmar
+  const [aBorrar, setABorrar] = useState(null); // usuario que se está borrando
   const [borrando, setBorrando] = useState(false);
+  const [aEditar, setAEditar] = useState(null); // usuario en edición
 
   useEffect(() => {
     async function cargar() {
@@ -38,7 +41,25 @@ function AdminUsuariosView() {
 
     cargar();
   }, [token]);
+  async function guardar(datos) {
+    // Si falla, el error lo muestra el propio pop-up
+    const actualizado = await UsuarioApi.actualizar(aEditar.id, datos, token);
 
+    setUsuarios((lista) =>
+      lista.map((u) =>
+        u.id === aEditar.id
+          ? new User({
+              ...u,
+              nombre: actualizado.nombre,
+              apellidos: actualizado.apellidos,
+              correo: actualizado.correo_electronico,
+              correo_confirmado: actualizado.correo_confirmado,
+            })
+          : u,
+      ),
+    );
+    setAEditar(null);
+  }
   async function borrar() {
     setError("");
     setBorrando(true);
@@ -113,15 +134,17 @@ function AdminUsuariosView() {
                       <button
                         type="button"
                         className="panel-boton panel-boton-detalles"
+                        onClick={() => setADetalles(fila)}
                         aria-label={`Ver detalles de ${fila.nombreCompleto}`}
                         title="Ver detalles"
                       >
                         <i className="bi bi-eye"></i>
                       </button>
-                      {/* TODO: abrir la edición del usuario */}
+
                       <button
                         type="button"
                         className="panel-boton panel-boton-editar"
+                        onClick={() => setAEditar(fila)}
                         aria-label={`Editar a ${fila.nombreCompleto}`}
                         title="Editar"
                       >
@@ -149,7 +172,13 @@ function AdminUsuariosView() {
       {!cargando && !error && filtrados.length === 0 && (
         <p>No hay usuarios que coincidan.</p>
       )}
-
+      {aEditar && (
+        <UsuarioModal
+          usuario={aEditar}
+          onGuardar={guardar}
+          onCerrar={() => setAEditar(null)}
+        />
+      )}
       <ConfirmarBorradoModal
         usuario={aBorrar}
         borrando={borrando}

@@ -1,0 +1,144 @@
+.modal-usuario {
+  width: calc(100% - 32px);
+  max-width: 440px;
+  padding: 0;
+  border: 1px solid #8884;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+.modal-usuario::backdrop {
+  background-color: rgb(7 59 99 / 55%);
+}
+
+.modal-usuario-contenido {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px;
+  text-align: left;
+}
+
+.modal-usuario h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.modal-usuario label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.modal-usuario input {
+  padding: 9px 10px;
+  box-sizing: border-box;
+  border: 1px solid #8886;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.modal-usuario input:read-only {
+  background-color: #8881;
+}
+
+.modal-usuario input:focus-visible {
+  outline: 2px solid #3986c8;
+  outline-offset: 1px;
+}
+
+.modal-usuario-aviso,
+.modal-usuario-error {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.modal-usuario-aviso {
+  color: #3986c8;
+}
+
+.modal-usuario-error {
+  color: #b00020;
+}
+
+.modal-usuario-info {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid #8884;
+}
+
+.modal-usuario-info dt {
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.7;
+}
+
+.modal-usuario-info dd {
+  margin: 2px 0 0;
+  font-size: 14px;
+}
+
+.modal-usuario-acciones {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.modal-usuario-acciones button {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.modal-usuario-cerrar {
+  border: 1px solid #3986c8;
+  background: none;
+  color: #3986c8;
+}
+
+.modal-usuario-guardar {
+  border: 1px solid #3986c8;
+  background-color: #3986c8;
+  color: #fff;
+}
+
+.modal-usuario-acciones button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.modal-usuario-acciones button:focus-visible {
+  outline: 2px solid #3986c8;
+  outline-offset: 3px;
+}
+
+/* =====================================
+   RESPONSIVE - MÓVIL
+   Hasta 768px
+===================================== */
+
+@media (max-width: 768px) {
+  .modal-usuario-contenido {
+    padding: 20px 16px;
+  }
+
+  .modal-usuario input {
+    font-size: 16px; /* evita el zoom automático en iPhone */
+  }
+
+  .modal-usuario-acciones {
+    flex-direction: column-reverse;
+  }
+}

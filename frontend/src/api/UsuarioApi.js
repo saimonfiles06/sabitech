@@ -59,3 +59,16 @@ export async function borrar(id, token) {
   }
   return json;
 }
+/** Actualiza nombre, apellidos y/o correo de un usuario (el propio o, si eres administrador, cualquiera) */
+export async function actualizar(id, datos, token) {
+  const response = await fetch(`${USUARIO_URL}/${id}`, {
+    method: "PUT",
+    headers: { ...cabeceras(token), "Content-Type": "application/json" },
+    body: JSON.stringify(datos),
+  });
+  const json = await response.json();
+  if (!response.ok) {
+    throw new ApiError(response.status, json.message, json);
+  }
+  return json;
+}
