@@ -19,11 +19,11 @@
 | Joan     | - Se añaden las vistas de confirmación correo pendiente y popup correo verificado con éxito.<br>- Inicio construcción panel administración. Se modifica modelo Usuario para poder modificar el rol y borrar usuarios..                                                                                                                               |
 | Alejandr |                                                                                                                                                                                                                                                                                                                                                      |
 
-| Semana    | 14 Dic - 20 Dic |
-| --------- | --------------- |
-| David     |                 |
-| Joan      |                 |
-| Alejandro |                 |
+| Semana    | 14 Dic - 20 Dic                                                                                                                 |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| David     | - Corregido el problema de entrar logueado con el token caducado y no poder hacer cosas, con token caducado se borra la sesion. |
+| Joan      |                                                                                                                                 |
+| Alejandro |                                                                                                                                 |
 
 | Semana    | 21 Dic - 27 Dic |
 | --------- | --------------- |
