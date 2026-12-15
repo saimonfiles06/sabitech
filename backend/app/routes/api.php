@@ -41,4 +41,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::put('/charlas/{charlaId}', [CharlaController::class, 'modificaCharla'])->whereNumber('charlaId');
     Route::put('/charlas/{charlaId}/cancela', [CharlaController::class, 'cancelaCharla'])->whereNumber('charlaId');
 
+    //Verificacion token activo
+    Route::get('/perfil', [AuthController::class, 'perfil']);
 });

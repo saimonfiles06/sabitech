@@ -128,4 +128,10 @@ class AuthController extends Controller
             'created_at'         => $usuario->created_at,
         ];
     }
+
+    // GET /api/perfil (requiere token)
+    public function perfil(Request $peticion): JsonResponse
+    {
+        return response()->json($this->datosUsuario($peticion->user()));
+    }
 }
