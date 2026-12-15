@@ -8,6 +8,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 use App\Models\Usuario;
+use App\Mail\ConfirmaCorreo;
+use Illuminate\Support\Facades\Mail;
 class UsuarioController extends Controller
 {
 
@@ -114,7 +116,8 @@ class UsuarioController extends Controller
     // Si cambia el correo_electronico a de validarlo de nuevo.
     if (isset($datos['correo_electronico']) && $datos['correo_electronico'] !== $usuario->correo_electronico) {
         $datos['correo_confirmado'] = null;
-        // TODO Aqui habria que mandar de nuevo el correo de confirmación.
+        // Correo de verificación al nuevo usuario
+        Mail::to($usuario->correo_electronico)->queue(new ConfirmaCorreo($usuarioActual));
     }
 
     // confirmar_password solo sirve para validar, no es una columna

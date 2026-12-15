@@ -67,3 +67,17 @@ export async function perfil(token) {
 export async function reenviarVerificacion(token) {
   return enviar("reenviar-verificacion", { metodo: "POST", token });
 }
+
+/** Devuelve false solo si el servidor dice que el token no vale (401) */
+export async function sesionSigueValida(token) {
+  try {
+    await perfil(token);
+    return true;
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 401) {
+      return false;
+    }
+    // Otro fallo (servidor caído, sin red...): no cerramos la sesión por eso
+    return true;
+  }
+}
