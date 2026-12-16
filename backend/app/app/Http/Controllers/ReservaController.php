@@ -123,6 +123,19 @@ class ReservaController extends Controller
                 return response()->json(['message' => 'Ya tienes una plaza reservada en esta charla.'], 409);
             }
 
+            // ¿Alguna reserva confirmada del usuario coincide en horario con esta charla?
+            $haySolape = DB::table('reservas')
+                ->join('charlas', 'reservas.charla_id', '=', 'charlas.id')
+                ->where('reservas.usuario_id', $idUsuario)
+                ->where('reservas.estado', 'confirmada')
+                ->where('charlas.fecha_hora_charla', '<', $charla->fecha_hora_fin)
+                ->where('charlas.fecha_hora_fin', '>', $charla->fecha_hora_charla)
+                ->exists();
+
+            if ($haySolape) {
+                return response()->json(['message' => 'Ya tienes una reserva que coincide en horario con esta charla.'], 409);
+            }
+
             // Control de aforo: solo cuentan las reservas confirmadas
             $plazasOcupadas = DB::table('reservas')
                 ->where('charla_id', $idCharla)
@@ -185,10 +198,6 @@ class ReservaController extends Controller
                 'charlas.id',
                 'charlas.titulo',
                 'charlas.rama',
-                'ponente.nombre AS nombre_ponente',
-                'ponente.apellidos AS apellidos_ponente',
-                'supervisor.nombre AS nombre_supervisor',
-                'supervisor.apellidos AS apellidos_supervisor',
                 'charlas.resumen_contenido',
                 'charlas.contenido',
                 'charlas.url_imagen',
@@ -198,6 +207,7 @@ class ReservaController extends Controller
                 'charlas.fecha_hora_fin',
                 )
                 ->where('reservas.usuario_id', $idUsuario)
+                ->where('estado', "confirmada")
                 ->orderBy('charlas.fecha_hora_charla')
                 ->get();
 
