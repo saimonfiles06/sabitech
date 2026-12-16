@@ -1,9 +1,5 @@
 export class Sala {
-  constructor({ 
-    id, 
-    nombre = "", 
-    aforo = ""
-}) {
+  constructor({ id, nombre = "", aforo = "" }) {
     this.id = id;
     this.nombre = nombre;
     this.aforo = aforo;
@@ -11,7 +7,7 @@ export class Sala {
 
   /** Builds a User from the API JSON (extra fields are ignored). */
   static fromJSON(json) {
-    return new Charla({
+    return new Sala({
       id: json.id,
       nombre: json.nombre,
       aforo: json.aforo,
