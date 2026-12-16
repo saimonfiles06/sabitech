@@ -117,7 +117,7 @@ class UsuarioController extends Controller
     if (isset($datos['correo_electronico']) && $datos['correo_electronico'] !== $usuario->correo_electronico) {
         $datos['correo_confirmado'] = null;
         // Correo de verificación al nuevo usuario
-        Mail::to($usuario->correo_electronico)->queue(new ConfirmaCorreo($usuarioActual));
+        Mail::to($datos['correo_electronico'])->queue(new ConfirmaCorreo($usuarioActual));
     }
 
     // confirmar_password solo sirve para validar, no es una columna
