@@ -98,7 +98,7 @@ class ReservaController extends Controller
             $charla = DB::table('charlas')
                 ->join('salas', 'charlas.sala_id', '=', 'salas.id')
                 ->where('charlas.id', $idCharla)
-                ->select('charlas.estado', 'charlas.fecha_hora_charla', 'salas.aforo')
+                ->select('charlas.estado', 'charlas.fecha_hora_charla', 'charlas.fecha_hora_fin', 'salas.aforo')
                 ->lockForUpdate()
                 ->first();
 
@@ -193,7 +193,7 @@ class ReservaController extends Controller
                 ->join('charlas', 'reservas.charla_id', '=', 'charlas.id')
                 ->join('salas', 'charlas.sala_id', '=', 'salas.id')
                 ->select(
-                'reservas.id',
+                'reservas.id AS reservas_id',
                 'charlas.id',
                 'charlas.titulo',
                 'charlas.rama',
@@ -245,6 +245,8 @@ class ReservaController extends Controller
 
         $reservas = DB::table('reservas')
             ->join('usuarios', 'reservas.usuario_id', '=', 'usuarios.id')
+            ->join('charlas', 'reservas.charla_id', '=', 'charlas.id')
+            ->join('salas', 'charlas.sala_id', '=', 'salas.id')
             ->select(
             'reservas.id',
             'reservas.usuario_id',
