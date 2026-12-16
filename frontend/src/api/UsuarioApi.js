@@ -1,4 +1,4 @@
-import { ApiError } from "./ApiError.js";
+import { ApiError, leerJson } from "./ApiError.js";
 import { User } from "../models/User.js";
 
 const API_BASE_URL = "/api/";
@@ -15,9 +15,9 @@ function cabeceras(token) {
 /** Lista de usuarios (solo administrador) */
 export async function list(token) {
   const response = await fetch(USUARIO_URL, { headers: cabeceras(token) });
-  const json = await response.json();
+  const json = await leerJson(response);
   if (!response.ok) {
-    throw new ApiError(response.status, json.message);
+    throw new ApiError(response.status, json.message ?? "Error del servidor.", json);
   }
   return json.map(User.fromJSON);
 }
@@ -27,9 +27,9 @@ export async function obtenerPorId(id, token) {
   const response = await fetch(`${USUARIO_URL}/${id}`, {
     headers: cabeceras(token),
   });
-  const json = await response.json();
+  const json = await leerJson(response);
   if (!response.ok) {
-    throw new ApiError(response.status, json.message);
+    throw new ApiError(response.status, json.message ?? "Error del servidor.", json);
   }
   return User.fromJSON(json);
 }
@@ -40,9 +40,9 @@ export async function cambiarRol(id, rol, token) {
     headers: { ...cabeceras(token), "Content-Type": "application/json" },
     body: JSON.stringify({ rol }),
   });
-  const json = await response.json();
+  const json = await leerJson(response);
   if (!response.ok) {
-    throw new ApiError(response.status, json.message);
+    throw new ApiError(response.status, json.message ?? "Error del servidor.", json);
   }
   return json;
 }
@@ -53,9 +53,9 @@ export async function borrar(id, token) {
     method: "DELETE",
     headers: cabeceras(token),
   });
-  const json = await response.json();
+  const json = await leerJson(response);
   if (!response.ok) {
-    throw new ApiError(response.status, json.message);
+    throw new ApiError(response.status, json.message ?? "Error del servidor.", json);
   }
   return json;
 }
@@ -66,9 +66,9 @@ export async function actualizar(id, datos, token) {
     headers: { ...cabeceras(token), "Content-Type": "application/json" },
     body: JSON.stringify(datos),
   });
-  const json = await response.json();
+  const json = await leerJson(response);
   if (!response.ok) {
-    throw new ApiError(response.status, json.message, json);
+    throw new ApiError(response.status, json.message ?? "Error del servidor.", json);
   }
   return json;
 }

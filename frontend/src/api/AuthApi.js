@@ -1,4 +1,4 @@
-import { ApiError } from "./ApiError.js";
+import { ApiError, leerJson } from "./ApiError.js";
 import { User } from "../models/User.js";
 
 const API_BASE_URL = "/api/";
@@ -20,10 +20,10 @@ async function enviar(ruta, { metodo = "GET", cuerpo = null, token = null } = {}
     body: cuerpo ? JSON.stringify(cuerpo) : null,
   });
 
-  const json = await respuesta.json();
+  const json = await leerJson(respuesta);
 
   if (!respuesta.ok) {
-    throw new ApiError(respuesta.status, json.message, json);
+    throw new ApiError(respuesta.status, json.message ?? "Error del servidor.", json);
   }
   return json;
 }

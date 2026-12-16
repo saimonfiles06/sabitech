@@ -1,5 +1,5 @@
 import { Charla } from "../models/Charla.js";
-import { ApiError } from "./ApiError.js";
+import { ApiError, leerJson } from "./ApiError.js";
 
 const API_BASE_URL = "/api/";
 const CHARLAS_URL = `${API_BASE_URL}charlas`;
@@ -16,9 +16,9 @@ export async function list(rama) {
   const respuesta = await fetch(url, {
     headers: { Accept: "application/json" },
   });
-  const json = await respuesta.json();
+  const json = await leerJson(respuesta);
   if (!respuesta.ok) {
-    throw new ApiError(respuesta.status, json.message);
+    throw new ApiError(respuesta.status, json.message ?? "Error del servidor.", json);
   }
   return json.map(Charla.fromJSON);
 }

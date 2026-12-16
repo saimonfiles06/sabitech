@@ -1,5 +1,5 @@
 import { Reserva } from "../models/Reserva.js";
-import { ApiError } from "./ApiError.js";
+import { ApiError, leerJson } from "./ApiError.js";
 import { Charla } from "../models/Charla.js";
 
 const API_BASE_URL = "/api/";
@@ -10,9 +10,9 @@ export async function list(token) {
   const respuesta = await fetch(RESERVAS_URL, {
     headers: { Accept: "application/json", Authorization: `Bearer ${token}` },
   });
-  const json = await respuesta.json();
+  const json = await leerJson(respuesta);
   if (!respuesta.ok) {
-    throw new ApiError(respuesta.status, json.message);
+    throw new ApiError(respuesta.status, json.message ?? "Error del servidor.", json);
   }
   return json.data.map(Reserva.fromJSON);
 }
@@ -28,9 +28,9 @@ export async function listarDeUsuario(idUsuario, token) {
       },
     },
   );
-  const json = await respuesta.json();
+  const json = await leerJson(respuesta);
   if (!respuesta.ok) {
-    throw new ApiError(respuesta.status, json.message);
+    throw new ApiError(respuesta.status, json.message ?? "Error del servidor.", json);
   }
   return json.map(Charla.fromJSON);
 }
@@ -46,9 +46,9 @@ export async function reservar(idCharla, token) {
     },
     body: JSON.stringify({ charla_id: idCharla }),
   });
-  const json = await respuesta.json();
+  const json = await leerJson(respuesta);
   if (!respuesta.ok) {
-    throw new ApiError(respuesta.status, json.message, json);
+    throw new ApiError(respuesta.status, json.message ?? "Error del servidor.", json);
   }
   return json;
 }

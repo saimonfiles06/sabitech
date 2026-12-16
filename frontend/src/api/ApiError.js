@@ -18,3 +18,12 @@ export class ApiError extends Error {
     return this.status === 404;
   }
 }
+
+// Lee el cuerpo como JSON; si no lo es, devuelve un objeto vacío
+export async function leerJson(respuesta) {
+  try {
+    return await respuesta.json();
+  } catch {
+    return {};
+  }
+}
