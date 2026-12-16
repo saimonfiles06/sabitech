@@ -192,9 +192,8 @@ class ReservaController extends Controller
             $reservas = DB::table('reservas')
                 ->join('charlas', 'reservas.charla_id', '=', 'charlas.id')
                 ->join('salas', 'charlas.sala_id', '=', 'salas.id')
-                ->join('usuarios AS ponente', 'charlas.ponente_id', '=', 'ponente.id')
-                ->leftJoin('usuarios AS supervisor', 'charlas.supervisor_id', '=', 'supervisor.id')
                 ->select(
+                'reservas.id',
                 'charlas.id',
                 'charlas.titulo',
                 'charlas.rama',
@@ -207,7 +206,7 @@ class ReservaController extends Controller
                 'charlas.fecha_hora_fin',
                 )
                 ->where('reservas.usuario_id', $idUsuario)
-                ->where('estado', "confirmada")
+                ->where('reservas.estado', "confirmada")
                 ->orderBy('charlas.fecha_hora_charla')
                 ->get();
 
@@ -248,8 +247,10 @@ class ReservaController extends Controller
             ->join('usuarios', 'reservas.usuario_id', '=', 'usuarios.id')
             ->select(
             'reservas.id',
-            'usuarios.nombre',
-            'usuarios.apellidos',
+            'reservas.usuario_id',
+            'usuarios.nombre AS nombre_usuario',
+            'usuarios.apellidos AS apellidos_usuario',
+            'salas.nombre AS nombre_sala',
             'reservas.created_at',
             'reservas.updated_at'
             )
@@ -262,9 +263,6 @@ class ReservaController extends Controller
 
         return response()->json($reservas, 200);
     }
-
-      
-    
 
     public function modificaReserva(Request $request, int $idReserva): JsonResponse
     {
