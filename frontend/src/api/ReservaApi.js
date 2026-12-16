@@ -12,7 +12,7 @@ export async function list(token) {
   });
   const json = await respuesta.json();
   if (!respuesta.ok) {
-    throw new ApiError(response.status, json.message);
+    throw new ApiError(respuesta.status, json.message);
   }
   return json.data.map(Reserva.fromJSON);
 }

@@ -9,15 +9,16 @@ export async function list(rama) {
   const url = new URL(CHARLAS_URL, window.location.origin);
 
   // Si existe rama le añadimos el parametro a la url
-  if (rama){
+  if (rama) {
     url.searchParams.set("rama", rama);
   }
 
-  const response = await fetch(url);
-  const json = await response.json();
-  if (!response.ok) {
-    throw new ApiError(response.status, json.message);
+  const respuesta = await fetch(url, {
+    headers: { Accept: "aplicaction/json", Authorization: "Bearer ${token}" },
+  });
+  const json = await respuesta.json();
+  if (!respuesta.ok) {
+    throw new ApiError(respuesta.status, json.message);
   }
-
   return json.map(Charla.fromJSON);
 }
