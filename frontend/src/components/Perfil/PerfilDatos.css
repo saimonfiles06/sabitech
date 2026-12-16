@@ -35,9 +35,9 @@
   overflow-wrap: anywhere;
 }
 
-.verificacion {
+.veri {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   justify-content: flex-start;
   align-items: center;
   gap: 10px;
