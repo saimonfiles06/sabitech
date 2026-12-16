@@ -25,6 +25,7 @@ function AdminUsuariosView() {
   const [error, setError] = useState("");
   const [busqueda, setBusqueda] = useState("");
   const [aBorrar, setABorrar] = useState(null); // usuario que se está borrando
+  const [borrando, setBorrando] = useState(false);
   const [aEditar, setAEditar] = useState(null); // usuario en edición
   const [aDetalles, setADetalles] = useState(null);
   useEffect(() => {
@@ -185,13 +186,12 @@ function AdminUsuariosView() {
           onCerrar={() => setAEditar(null)}
         />
       )}
-      {aBorrar && (
-        <ConfirmarBorradoModal
-          usuario={aBorrar}
-          onConfirmar={borrar}
-          onCerrar={() => setABorrar(null)}
-        />
-      )}
+      <ConfirmarBorradoModal
+        usuario={aBorrar}
+        borrando={borrando}
+        onConfirmar={borrar}
+        onCerrar={() => setABorrar(null)}
+      />
     </section>
   );
 }
