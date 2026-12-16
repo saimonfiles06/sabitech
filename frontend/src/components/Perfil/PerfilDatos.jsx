@@ -60,8 +60,10 @@ function PerfilDatos({ usuario }) {
           </span>
         </div>
 
-                <div className="verificacion">
-          <span className={`verificadoBox charla-rama ${usuario.correo_confirmado ? "verificado" : "noverificado"}`}>
+        <div className="veri">
+          <span
+            className={`verificadoBox charla-rama ${usuario.correo_confirmado ? "verificado" : "noverificado"}`}
+          >
             {usuario.correo_confirmado ? "Verificado" : "Por verificar"}
           </span>
 

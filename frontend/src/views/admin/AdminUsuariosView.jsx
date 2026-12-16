@@ -27,7 +27,7 @@ function AdminUsuariosView() {
   const [aBorrar, setABorrar] = useState(null); // usuario que se está borrando
   const [borrando, setBorrando] = useState(false);
   const [aEditar, setAEditar] = useState(null); // usuario en edición
-
+  const [aDetalles, setADetalles] = useState(null);
   useEffect(() => {
     async function cargar() {
       try {
@@ -171,6 +171,13 @@ function AdminUsuariosView() {
 
       {!cargando && !error && filtrados.length === 0 && (
         <p>No hay usuarios que coincidan.</p>
+      )}
+      {aDetalles && (
+        <UsuarioModal
+          usuario={aDetalles}
+          soloLectura
+          onCerrar={() => setADetalles(null)}
+        />
       )}
       {aEditar && (
         <UsuarioModal
