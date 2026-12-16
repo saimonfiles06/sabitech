@@ -14,7 +14,7 @@ export async function list(rama) {
   }
 
   const respuesta = await fetch(url, {
-    headers: { Accept: "aplicaction/json", Authorization: "Bearer ${token}" },
+    headers: { Accept: "aplicaction/json" },
   });
   const json = await respuesta.json();
   if (!respuesta.ok) {

@@ -8,7 +8,7 @@ const RESERVAS_URL = `${API_BASE_URL}reservas`;
 /**Todas las reservas (solo administrador) */
 export async function list(token) {
   const respuesta = await fetch(RESERVAS_URL, {
-    headers: { Accept: "aplicaction/json", Authorization: "Bearer ${token}" },
+    headers: { Accept: "applicaction/json", Authorization: `Bearer ${token}` },
   });
   const json = await respuesta.json();
   if (!respuesta.ok) {

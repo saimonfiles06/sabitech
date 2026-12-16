@@ -40,7 +40,7 @@ export class Reserva {
   static fromJSON(json) {
     return new Reserva({
       id: json.id,
-      usuario_id: json.id,
+      usuario_id: json.usuario_id,
       nombre_usuario: json.nombre_usuario,
       apellidos_usuario: json.apellidos_usuario,
       charla_id: json.charla_id,
@@ -67,7 +67,7 @@ export class Reserva {
       nombre_usuario: this.nombre_usuario,
       apellidos_usuario: this.apellidos_usuario,
       charla_id: this.charla_id,
-      titulo_charla: this.charla_id,
+      titulo_charla: this.titulo_charla,
       nombre_sala: this.nombre_sala,
       fecha_hora_charla: this.fecha_hora_charla,
       created_at: this.created_at,
