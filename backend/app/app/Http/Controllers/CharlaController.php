@@ -39,6 +39,7 @@ class CharlaController extends Controller
                 'charlas.rama',
                 'ponente.nombre AS nombre_ponente',
                 'ponente.apellidos AS apellidos_ponente',
+                'especialidad_ponente',
                 'supervisor.nombre AS nombre_supervisor',
                 'supervisor.apellidos AS apellidos_supervisor',
                 'charlas.resumen_contenido',
@@ -102,6 +103,7 @@ class CharlaController extends Controller
                 'charlas.rama',
                 'ponente.nombre AS nombre_ponente',
                 'ponente.apellidos AS apellidos_ponente',
+                'especialidad_ponente',
                 'supervisor.nombre AS nombre_supervisor',
                 'supervisor.apellidos AS apellidos_supervisor',
                 'charlas.resumen_contenido',
@@ -137,17 +139,18 @@ class CharlaController extends Controller
     }
 
     $datos = $peticion->validate([
-        'sala_id'            => ['required', 'exists:salas,id'],
-        'ponente_id'         => ['required', Rule::exists('usuarios', 'id')->where('rol', 'ponente')],
-        'supervisor_id'      => ['nullable', Rule::exists('usuarios', 'id')->where('rol', 'supervisor')],
-        'titulo'             => ['required', 'string', 'max:80'],
-        'rama'               => ['required', 'string', 'in:Salud,Business,Tech'],
-        'resumen_contenido'  => ['required', 'string'],
-        'contenido'          => ['required', 'string'],
-        'url_imagen'         => ['nullable', 'string'],
-        'fecha_hora_charla'  => ['required', 'date'],
-        'fecha_hora_entrada' => ['required', 'date', 'before_or_equal:fecha_hora_charla'],
-        'fecha_hora_fin'     => ['required', 'date', 'after:fecha_hora_charla']
+        'sala_id'              => ['required', 'exists:salas,id'],
+        'ponente_id'           => ['required', Rule::exists('usuarios', 'id')->where('rol', 'ponente')],
+        'especialidad_ponente' => ['required', 'string'],
+        'supervisor_id'        => ['nullable', Rule::exists('usuarios', 'id')->where('rol', 'supervisor')],
+        'titulo'               => ['required', 'string', 'max:80'],
+        'rama'                 => ['required', 'string', 'in:Salud,Business,Tech'],
+        'resumen_contenido'    => ['required', 'string'],
+        'contenido'            => ['required', 'string'],
+        'url_imagen'           => ['nullable', 'string'],
+        'fecha_hora_charla'    => ['required', 'date'],
+        'fecha_hora_entrada'   => ['required', 'date', 'before_or_equal:fecha_hora_charla'],
+        'fecha_hora_fin'       => ['required', 'date', 'after:fecha_hora_charla']
         ]);
         
     $datos['created_at'] = now();
@@ -179,15 +182,16 @@ class CharlaController extends Controller
 
         // Reglas: el ponente y el administrador editan el contenido de la charla
         $reglas = [
-            'sala_id'            => ['required', 'exists:salas,id'],
-            'titulo'             => ['required', 'string', 'max:80'],
-            'rama'               => ['required', 'string', 'in:Salud,Business,Tech'],
-            'resumen_contenido'  => ['required', 'string'],
-            'contenido'          => ['required', 'string'],
-            'url_imagen'         => ['nullable', 'string'],
-            'fecha_hora_charla'  => ['required', 'date'],
-            'fecha_hora_entrada' => ['required', 'date', 'before_or_equal:fecha_hora_charla'],
-            'fecha_hora_fin'     => ['required', 'date', 'after:fecha_hora_charla'],
+            'sala_id'              => ['required', 'exists:salas,id'],
+            'titulo'               => ['required', 'string', 'max:80'],
+            'rama'                 => ['required', 'string', 'in:Salud,Business,Tech'],
+            'especialidad_ponente' => ['required', 'string'],
+            'resumen_contenido'    => ['required', 'string'],
+            'contenido'            => ['required', 'string'],
+            'url_imagen'           => ['nullable', 'string'],
+            'fecha_hora_charla'    => ['required', 'date'],
+            'fecha_hora_entrada'   => ['required', 'date', 'before_or_equal:fecha_hora_charla'],
+            'fecha_hora_fin'       => ['required', 'date', 'after:fecha_hora_charla'],
             ];
             
             // Solo el administrador cambia el ponente, el supervisor y el estado
