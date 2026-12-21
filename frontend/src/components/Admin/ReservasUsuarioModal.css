@@ -1,0 +1,124 @@
+.modal-reservas {
+  width: calc(100% - 32px);
+  max-width: 520px;
+  padding: 0;
+  border: 1px solid #8884;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+.modal-reservas::backdrop {
+  background-color: rgb(7 59 99 / 55%);
+}
+
+.modal-reservas-contenido {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px;
+  text-align: left;
+}
+
+.modal-reservas h2 {
+  margin: 0;
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+
+.modal-reservas-lista {
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.modal-reservas-lista p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.modal-reservas-lista ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.modal-reservas-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px;
+  border: 1px solid #8884;
+  border-radius: 8px;
+}
+
+.modal-reservas-item p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.modal-reservas-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.modal-reservas-cabecera h3 {
+  margin: 0;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.modal-reservas-estado {
+  flex-shrink: 0;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.modal-reservas-estado-confirmada {
+  background-color: #2e9e6a22;
+  color: #2e9e6a;
+}
+
+.modal-reservas-estado-cancelada {
+  background-color: #b0002022;
+  color: #b00020;
+}
+
+.modal-reservas-error {
+  color: #b00020;
+}
+
+.modal-reservas-cerrar {
+  padding: 10px;
+  border: 1px solid #3986c8;
+  border-radius: 8px;
+  background: none;
+  color: #3986c8;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.modal-reservas-cerrar:focus-visible {
+  outline: 2px solid #3986c8;
+  outline-offset: 3px;
+}
+
+/* =====================================
+   RESPONSIVE - MÓVIL
+   Hasta 768px
+===================================== */
+
+@media (max-width: 768px) {
+  .modal-reservas-contenido {
+    padding: 20px 16px;
+  }
+}

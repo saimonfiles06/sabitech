@@ -26,7 +26,10 @@ export function CharlaInfoModal({
     if (!charla && dialogo.open) dialogo.close();
   }, [charla]);
 
-  const tieneSupervisor = Boolean(charla?.nombre_supervisor);
+  const tieneEspecialidad = Boolean(
+    charla?.especialidad_ponente || "Ponente sin especialidad",
+  );
+  // {charla.especialidad_ponente || "Ponente sin especialidad"}
   const plazas = charla ? estadoPlazas(charla) : null;
 
   return (
@@ -106,11 +109,12 @@ export function CharlaInfoModal({
                   </dd>
                 </div>
 
-                {tieneSupervisor && (
+                {tieneEspecialidad && (
                   <div>
-                    <dt>Supervisor</dt>
+                    <dt>Especialidad ponente</dt>
                     <dd>
-                      {charla.nombre_supervisor} {charla.apellidos_supervisor}
+                      {charla.especialidad_ponente ||
+                        "Ponente sin especialidad"}
                     </dd>
                   </div>
                 )}

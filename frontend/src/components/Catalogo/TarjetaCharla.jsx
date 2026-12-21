@@ -62,9 +62,9 @@ function TarjetaCharla({
 
           <p className="ponente-charla">
             <strong>
-              {charla.nombre_ponente} {charla.apellidos_ponente}
+              {charla.nombre_ponente} {charla.apellidos_ponente}:
             </strong>
-            - Especialidad del ponente
+            {charla.especialidad_ponente || "Ponente sin especialidad"}
           </p>
 
           <p className="charla-resumen">{charla.resumen_contenido}</p>
