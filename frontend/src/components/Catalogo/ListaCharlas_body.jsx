@@ -6,6 +6,7 @@ import { ApiError } from "../../api/ApiError.js";
 import { useAuth } from "../../auth/ContextoAuth.jsx";
 import { formatearPartesDia } from "../../utils/formatoFecha.js";
 import TarjetaCharla from "./TarjetaCharla.jsx";
+import CharlaInfoModal from "./CharlaInfoModal.jsx";
 import "./ListaCharlas_body.css";
 
 // Ramas del catálogo (coinciden con el enum de la tabla charlas)
@@ -43,6 +44,7 @@ function ListaCharlas_Body() {
   const [error, setError] = useState(null);
   const [idCharlaEnProceso, setIdCharlaEnProceso] = useState(null);
   const [aviso, setAviso] = useState(null); // { tipo, texto }
+  const [charlaInfo, setCharlaInfo] = useState(null); // charla del modal "+ Info"
   const { usuario, token } = useAuth();
   const navegar = useNavigate();
   const [ramaSeleccionada, setRamaSeleccionada] = useState("todas");
@@ -108,6 +110,13 @@ function ListaCharlas_Body() {
     } finally {
       setIdCharlaEnProceso(null);
     }
+  }
+
+  // Reserva desde el modal: al terminar se cierra para que se vea el aviso
+  // de éxito o error, que se muestra en la página (detrás del modal)
+  async function reservarDesdeModal(idCharla) {
+    await reservarCharla(idCharla);
+    setCharlaInfo(null);
   }
 
   const grupos = agruparPorDia(charlas);
@@ -191,6 +200,7 @@ function ListaCharlas_Body() {
                           yaReservada={idsMostradas.has(charla.id)}
                           reservando={idCharlaEnProceso === charla.id}
                           onReservar={reservarCharla}
+                          onInfo={setCharlaInfo}
                         />
                       ))}
                     </div>
@@ -210,6 +220,15 @@ function ListaCharlas_Body() {
           </section>
         </>
       )}
+
+      {/* MODAL "+ INFO": null = cerrado */}
+      <CharlaInfoModal
+        charla={charlaInfo}
+        yaReservada={charlaInfo ? idsMostradas.has(charlaInfo.id) : false}
+        reservando={charlaInfo ? idCharlaEnProceso === charlaInfo.id : false}
+        onReservar={reservarDesdeModal}
+        onCerrar={() => setCharlaInfo(null)}
+      />
     </main>
   );
 }

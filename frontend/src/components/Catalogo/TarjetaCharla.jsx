@@ -1,33 +1,25 @@
 import { formatearHora } from "../../utils/formatoFecha.js";
+import { estadoPlazas, textoBotonReserva } from "../../utils/plazasCharla.js";
 import "./TarjetaCharla.css";
 
-// Por debajo de este porcentaje de plazas libres se avisa con "Últimas N plazas"
-const PORCENTAJE_ULTIMAS_PLAZAS = 0.15;
+// Clase CSS del aviso de plazas según el nivel
+const CLASE_PLAZAS = {
+  libres: "plazas-libres",
+  ultimas: "plazas-ultimas",
+  completa: "plazas-completa",
+};
 
-function TarjetaCharla({ charla, index, yaReservada, reservando, onReservar }) {
-  const { plazas_libres, aforo } = charla;
-
-  const completa = plazas_libres === 0;
-  const ultimasPlazas =
-    !completa && plazas_libres <= aforo * PORCENTAJE_ULTIMAS_PLAZAS;
-
-  // Texto y clase del aviso de plazas
-  let textoPlazas = `${plazas_libres} de ${aforo} libres`;
-  let clasePlazas = "plazas-libres";
-
-  if (completa) {
-    textoPlazas = "Sin plazas disponibles";
-    clasePlazas = "plazas-completa";
-  } else if (ultimasPlazas) {
-    textoPlazas = `Últimas ${plazas_libres} plazas`;
-    clasePlazas = "plazas-ultimas";
-  }
-
-  // Texto del botón de reserva
-  let textoBoton = "Reservar plaza";
-  if (completa) textoBoton = "Completa";
-  if (reservando) textoBoton = "Reservando...";
-  if (yaReservada) textoBoton = "Plaza reservada";
+function TarjetaCharla({
+  charla,
+  index,
+  yaReservada,
+  reservando,
+  onReservar,
+  onInfo,
+}) {
+  const { completa, nivel, texto: textoPlazas } = estadoPlazas(charla);
+  const clasePlazas = CLASE_PLAZAS[nivel];
+  const textoBoton = textoBotonReserva({ completa, reservando, yaReservada });
 
   return (
     <article className="charla-fila" style={{ "--retraso": `${index * 70}ms` }}>
@@ -70,15 +62,19 @@ function TarjetaCharla({ charla, index, yaReservada, reservando, onReservar }) {
 
           <p className="ponente-charla">
             <strong>
-              {charla.nombre_ponente} {charla.apellidos_ponente}
+              {charla.nombre_ponente} {charla.apellidos_ponente}:
             </strong>
-            - Especialidad del ponente
+            {charla.especialidad_ponente || "Ponente sin especialidad"}
           </p>
 
           <p className="charla-resumen">{charla.resumen_contenido}</p>
 
           <div className="tarjeta-charla-pie">
-            <button type="button" className="boton-info-charla">
+            <button
+              type="button"
+              className="boton-info-charla"
+              onClick={() => onInfo(charla)}
+            >
               + Info
             </button>
 

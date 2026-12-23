@@ -6,6 +6,7 @@ import { useAuth } from "../../auth/ContextoAuth.jsx";
 import { useTitulo } from "../../hooks/useTitulo.js";
 import { ConfirmarBorradoModal } from "../../components/Admin/ConfirmarBorradoModal.jsx";
 import { UsuarioModal } from "../../components/Admin/UsuarioModal.jsx";
+import { ReservasUsuarioModal } from "../../components/Admin/ReservasUsuarioModal.jsx";
 import "./AdminPanel.css";
 
 function mensajeDe(fallo) {
@@ -27,7 +28,7 @@ function AdminUsuariosView() {
   const [aBorrar, setABorrar] = useState(null); // usuario que se está borrando
   const [borrando, setBorrando] = useState(false);
   const [aEditar, setAEditar] = useState(null); // usuario en edición
-  const [aDetalles, setADetalles] = useState(null);
+  const [aReservas, setAReservas] = useState(null); // usuario cuyas reservas se ven
   useEffect(() => {
     async function cargar() {
       try {
@@ -130,15 +131,14 @@ function AdminUsuariosView() {
                   <td data-titulo="Reservas">{fila.numero_reservas}</td>
                   <td data-titulo="Acciones">
                     <div className="panel-acciones">
-                      {/* TODO: abrir los detalles del usuario */}
                       <button
                         type="button"
                         className="panel-boton panel-boton-detalles"
-                        onClick={() => setADetalles(fila)}
-                        aria-label={`Ver detalles de ${fila.nombreCompleto}`}
-                        title="Ver detalles"
+                        onClick={() => setAReservas(fila)}
+                        aria-label={`Ver reservas de ${fila.nombreCompleto}`}
+                        title="Ver reservas"
                       >
-                        <i className="bi bi-eye"></i>
+                        <i class="bi bi-calendar2-week"></i>
                       </button>
 
                       <button
@@ -172,11 +172,10 @@ function AdminUsuariosView() {
       {!cargando && !error && filtrados.length === 0 && (
         <p>No hay usuarios que coincidan.</p>
       )}
-      {aDetalles && (
-        <UsuarioModal
-          usuario={aDetalles}
-          soloLectura
-          onCerrar={() => setADetalles(null)}
+      {aReservas && (
+        <ReservasUsuarioModal
+          usuario={aReservas}
+          onCerrar={() => setAReservas(null)}
         />
       )}
       {aEditar && (
