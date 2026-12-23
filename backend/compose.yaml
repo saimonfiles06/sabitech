@@ -14,6 +14,8 @@ services:
   db:
     container_name: bbdd
     image: mysql:8.4
+    ports:
+      - "127.0.0.1:3307:3306"
     environment:
       MYSQL_DATABASE: sabitech
       MYSQL_USER: sabitech_user
