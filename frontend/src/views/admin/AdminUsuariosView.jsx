@@ -104,69 +104,71 @@ function AdminUsuariosView() {
       {cargando ? (
         <p>Cargando usuarios...</p>
       ) : (
-        <table className="panel-tabla">
-          <thead>
-            <tr>
-              <th>Nombre</th>
-              <th>Correo</th>
-              <th>Rol</th>
-              <th>Verificado</th>
-              <th>Reservas</th>
-              <th>Acciones</th>
-            </tr>
-          </thead>
-          <tbody>
-            {filtrados.map((fila) => {
-              // No puedes borrarte a ti mismo
-              const soyYo = fila.id === usuario.id;
+        <div className="panel-lista-scroll">
+          <table className="panel-tabla">
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Rol</th>
+                <th>Verificado</th>
+                <th>Reservas</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filtrados.map((fila) => {
+                // No puedes borrarte a ti mismo
+                const soyYo = fila.id === usuario.id;
 
-              return (
-                <tr key={fila.id}>
-                  <td data-titulo="Nombre">{fila.nombreCompleto}</td>
-                  <td data-titulo="Correo">{fila.correo}</td>
-                  <td data-titulo="Rol">{fila.rol}</td>
-                  <td data-titulo="Verificado">
-                    {fila.correo_confirmado ? "Sí" : "No"}
-                  </td>
-                  <td data-titulo="Reservas">{fila.numero_reservas}</td>
-                  <td data-titulo="Acciones">
-                    <div className="panel-acciones">
-                      <button
-                        type="button"
-                        className="panel-boton panel-boton-detalles"
-                        onClick={() => setAReservas(fila)}
-                        aria-label={`Ver reservas de ${fila.nombreCompleto}`}
-                        title="Ver reservas"
-                      >
-                        <i class="bi bi-calendar2-week"></i>
-                      </button>
+                return (
+                  <tr key={fila.id}>
+                    <td data-titulo="Nombre">{fila.nombreCompleto}</td>
+                    <td data-titulo="Correo">{fila.correo}</td>
+                    <td data-titulo="Rol">{fila.rol}</td>
+                    <td data-titulo="Verificado">
+                      {fila.correo_confirmado ? "Sí" : "No"}
+                    </td>
+                    <td data-titulo="Reservas">{fila.numero_reservas}</td>
+                    <td data-titulo="Acciones">
+                      <div className="panel-acciones">
+                        <button
+                          type="button"
+                          className="panel-boton panel-boton-detalles"
+                          onClick={() => setAReservas(fila)}
+                          aria-label={`Ver reservas de ${fila.nombreCompleto}`}
+                          title="Ver reservas"
+                        >
+                          <i class="bi bi-calendar2-week"></i>
+                        </button>
 
-                      <button
-                        type="button"
-                        className="panel-boton panel-boton-editar"
-                        onClick={() => setAEditar(fila)}
-                        aria-label={`Editar a ${fila.nombreCompleto}`}
-                        title="Editar"
-                      >
-                        <i className="bi bi-pen"></i>
-                      </button>
-                      <button
-                        type="button"
-                        className="panel-boton panel-boton-peligro"
-                        disabled={soyYo}
-                        aria-label={`Borrar a ${fila.nombreCompleto}`}
-                        title="Borrar"
-                        onClick={() => setABorrar(fila)}
-                      >
-                        <i className="bi bi-trash"></i>
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+                        <button
+                          type="button"
+                          className="panel-boton panel-boton-editar"
+                          onClick={() => setAEditar(fila)}
+                          aria-label={`Editar a ${fila.nombreCompleto}`}
+                          title="Editar"
+                        >
+                          <i className="bi bi-pen"></i>
+                        </button>
+                        <button
+                          type="button"
+                          className="panel-boton panel-boton-peligro"
+                          disabled={soyYo}
+                          aria-label={`Borrar a ${fila.nombreCompleto}`}
+                          title="Borrar"
+                          onClick={() => setABorrar(fila)}
+                        >
+                          <i className="bi bi-trash"></i>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
       )}
 
       {!cargando && !error && filtrados.length === 0 && (

@@ -131,6 +131,31 @@
 .panel-ancho {
   grid-column: 1 / -1;
 }
+
+.panel-lista-scroll {
+  max-height: 70vh;   /* altura máxima: el 60 % de la pantalla */
+  overflow-y: auto;   /* el scroll aparece solo si no cabe */
+  border: 1px solid rgb(215, 227, 237);
+  border-radius: 15px;
+}
+
+.panel-lista-scroll th {
+  position: sticky;   /* la cabecera se queda fija al bajar */
+  top: 0;
+  z-index: 1;
+  background-color: var(--blanco);
+  box-shadow: inset 0 -1px 0 var(--borde); /* mantiene la línea inferior */
+}
+
+.panel-lista-scroll::-webkit-scrollbar {
+  width: 10px;                    /* ancho de la barra */
+}
+
+.panel-lista-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--azul-1); /* la parte que se arrastra */
+  border-radius: 5px;
+
+}
 /* =====================================
    RESPONSIVE - TABLET
    769px - 1023px
