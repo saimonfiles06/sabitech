@@ -21,21 +21,22 @@ Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::post('/reenviar-verificacion', [AuthController::class, 'reenviarVerificacion'])
-    ->middleware('throttle:3,1');
+        ->middleware('throttle:3,1');
     // Rutas usuario
     Route::get('/usuarios', [UsuarioController::class, 'index']);
     Route::get('/usuarios/{usuarioId}', [UsuarioController::class, 'idUsuario'])->whereNumber('usuarioId');
     Route::put('/usuarios/{usuarioId}', [UsuarioController::class, 'actualizaUsuario'])->whereNumber('usuarioId');
     Route::delete('/usuarios/{usuarioId}', [UsuarioController::class, 'borraUsuario'])->whereNumber('usuarioId');
-    
+
     //Rutas reservas
-    Route::get('/reservas', [ReservaController::class, 'index']);  
+    Route::get('/reservas', [ReservaController::class, 'index']);
     Route::post('/reservas', [ReservaController::class, 'reservar']);
     Route::get('/usuarios/{usuarioId}/reservas', [ReservaController::class, 'reservasUsuario'])->whereNumber('usuarioId');
+    Route::get('/admin/charlas', [CharlaController::class, 'indexAdmin']);
     Route::get('/charlas/{charlaId}/reservas', [ReservaController::class, 'reservasCharla'])->whereNumber('charlaId');
     Route::put('/reservas/{reservaId}', [ReservaController::class, 'modificaReserva'])->whereNumber('reservaId');
     Route::delete('/reservas/{reservaId}', [ReservaController::class, 'borraReserva'])->whereNumber('reservaId');
-    
+
     //Rutas charlas
     Route::post('/charlas', [CharlaController::class, 'creaCharla']);
     Route::put('/charlas/{charlaId}', [CharlaController::class, 'modificaCharla'])->whereNumber('charlaId');

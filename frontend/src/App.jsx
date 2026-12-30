@@ -9,6 +9,7 @@ import { AvisoLegalView } from "./views/AvisoLegalView.jsx";
 import { VerificacionCorreoView } from "./views/VerificacionCorreoView.jsx";
 import AdminLayout from "./components/Admin/AdminLayout.jsx";
 import AdminUsuariosView from "./views/admin/AdminUsuariosView.jsx";
+import AdminCharlasView from "./views/admin/AdminCharlasView.jsx";
 import AdminProximamente from "./views/admin/AdminProximamente.jsx";
 
 function App() {
@@ -25,10 +26,7 @@ function App() {
       <Route path="/admin" element={<AdminLayout />}>
         <Route index element={<Navigate to="usuarios" replace />} />
         <Route path="usuarios" element={<AdminUsuariosView />} />
-        <Route
-          path="charlas"
-          element={<AdminProximamente key="charlas" titulo="Charlas" />}
-        />
+        <Route path="charlas" element={<AdminCharlasView />} />
         <Route
           path="asistencias"
           element={<AdminProximamente key="asistencias" titulo="Asistencias" />}

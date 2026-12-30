@@ -133,14 +133,14 @@
 }
 
 .panel-lista-scroll {
-  max-height: 70vh;   /* altura máxima: el 60 % de la pantalla */
-  overflow-y: auto;   /* el scroll aparece solo si no cabe */
+  max-height: 70vh; /* altura máxima: el 60 % de la pantalla */
+  overflow-y: auto; /* el scroll aparece solo si no cabe */
   border: 1px solid rgb(215, 227, 237);
   border-radius: 15px;
 }
 
 .panel-lista-scroll th {
-  position: sticky;   /* la cabecera se queda fija al bajar */
+  position: sticky; /* la cabecera se queda fija al bajar */
   top: 0;
   z-index: 1;
   background-color: var(--blanco);
@@ -148,13 +148,62 @@
 }
 
 .panel-lista-scroll::-webkit-scrollbar {
-  width: 10px;                    /* ancho de la barra */
+  width: 10px; /* ancho de la barra */
 }
 
 .panel-lista-scroll::-webkit-scrollbar-thumb {
   background-color: var(--azul-1); /* la parte que se arrastra */
   border-radius: 5px;
+}
+/* Buscador + filtros de las listas */
+.panel-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+}
 
+.panel-filtros .panel-buscador {
+  flex: 1 1 260px;
+  margin: 0;
+}
+
+.panel-filtro-estado {
+  padding: 10px 12px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background-color: var(--blanco);
+  color: var(--texto);
+  font: inherit;
+  font-size: 14px;
+}
+
+/* Etiqueta de estado de la charla */
+.panel-estado {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.panel-estado-activa {
+  background-color: #e3f6e8;
+  color: #1b6e36;
+}
+.panel-estado-en_edicion {
+  background-color: #fff3d6;
+  color: #8a5a00;
+}
+.panel-estado-finalizada {
+  background-color: #e6edf3;
+  color: #3d5568;
+}
+.panel-estado-cancelada {
+  background-color: #fde4e7;
+  color: #b00020;
 }
 /* =====================================
    RESPONSIVE - TABLET

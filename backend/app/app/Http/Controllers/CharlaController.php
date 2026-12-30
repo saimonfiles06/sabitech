@@ -83,7 +83,7 @@ class CharlaController extends Controller
         // hora_entrada
         // hora_fin
     }
-    
+
     //Obtener charla por id
     public function idCharla(int $idCharla): JsonResponse
     {
@@ -119,50 +119,100 @@ class CharlaController extends Controller
             ->where('charlas.id', $idCharla)
             ->first();
 
-            if(!$charla){
-                return response()->json(['message' => 'La charla no existe.'], 404);
-            }
+        if (!$charla) {
+            return response()->json(['message' => 'La charla no existe.'], 404);
+        }
 
         // Plazas libres de la charla
-            $charla->plazas_libres = max(0, $charla->aforo - $charla->plazas_ocupadas);
-        
+        $charla->plazas_libres = max(0, $charla->aforo - $charla->plazas_ocupadas);
+
         return response()->json($charla, 200);
     }
+    // Listado para el panel de administración: todas las charlas, sea cual sea su estado
+    public function indexAdmin(Request $request): JsonResponse
+    {
+        // Permiso: solo el administrador
+        if ($request->user()->rol !== 'administrador') {
+            return response()->json(['message' => 'No tienes permisos para esta acción.'], 403);
+        }
 
+        // Subconsulta: reservas confirmadas de cada charla
+        $reservasConfirmadas = DB::table('reservas')
+            ->selectRaw('COUNT(*)')
+            ->whereColumn('reservas.charla_id', 'charlas.id')
+            ->where('reservas.estado', 'confirmada');
+
+        $charlas = DB::table('charlas')
+            ->join('usuarios AS ponente', 'charlas.ponente_id', '=', 'ponente.id')
+            ->leftJoin('usuarios AS supervisor', 'charlas.supervisor_id', '=', 'supervisor.id')
+            ->join('salas', 'charlas.sala_id', '=', 'salas.id')
+            ->select(
+                'charlas.id',
+                'charlas.titulo',
+                'charlas.rama',
+                'charlas.estado',
+                'charlas.ponente_id',
+                'ponente.nombre AS nombre_ponente',
+                'ponente.apellidos AS apellidos_ponente',
+                'charlas.especialidad_ponente',
+                'charlas.supervisor_id',
+                'supervisor.nombre AS nombre_supervisor',
+                'supervisor.apellidos AS apellidos_supervisor',
+                'charlas.resumen_contenido',
+                'charlas.contenido',
+                'charlas.url_imagen',
+                'charlas.sala_id',
+                'salas.nombre AS nombre_sala',
+                'salas.aforo',
+                'charlas.fecha_hora_charla',
+                'charlas.fecha_hora_entrada',
+                'charlas.fecha_hora_fin',
+            )
+            ->selectSub($reservasConfirmadas, 'plazas_ocupadas')
+            ->orderBy('charlas.fecha_hora_charla')
+            ->get();
+
+        // Plazas libres de cada charla
+        foreach ($charlas as $charla) {
+            $charla->plazas_libres = max(0, $charla->aforo - $charla->plazas_ocupadas);
+        }
+
+        return response()->json($charlas, 200);
+    }
     //Crear nueva charla POST /api/charlas
     public function creaCharla(Request $peticion): JsonResponse
     {
-    
-    // Permiso: solo el administrador
-    if ($peticion->user()->rol !== 'administrador') {
-        return response()->json(['message' => 'No tienes permiso.'], 403);
-    }
 
-    $datos = $peticion->validate([
-        'sala_id'              => ['required', 'exists:salas,id'],
-        'ponente_id'           => ['required', Rule::exists('usuarios', 'id')->where('rol', 'ponente')],
-        'especialidad_ponente' => ['required', 'string'],
-        'supervisor_id'        => ['nullable', Rule::exists('usuarios', 'id')->where('rol', 'supervisor')],
-        'titulo'               => ['required', 'string', 'max:80'],
-        'rama'                 => ['required', 'string', 'in:Salud,Business,Tech'],
-        'resumen_contenido'    => ['required', 'string'],
-        'contenido'            => ['required', 'string'],
-        'url_imagen'           => ['nullable', 'string'],
-        'fecha_hora_charla'    => ['required', 'date'],
-        'fecha_hora_entrada'   => ['required', 'date', 'before_or_equal:fecha_hora_charla'],
-        'fecha_hora_fin'       => ['required', 'date', 'after:fecha_hora_charla']
+        // Permiso: solo el administrador
+        if ($peticion->user()->rol !== 'administrador') {
+            return response()->json(['message' => 'No tienes permiso.'], 403);
+        }
+
+        $datos = $peticion->validate([
+            'sala_id'              => ['required', 'exists:salas,id'],
+            'ponente_id'           => ['required', Rule::exists('usuarios', 'id')->where('rol', 'ponente')],
+            'especialidad_ponente' => ['required', 'string'],
+            'supervisor_id'        => ['nullable', Rule::exists('usuarios', 'id')->where('rol', 'supervisor')],
+            'titulo'               => ['required', 'string', 'max:80'],
+            'rama'                 => ['required', 'string', 'in:Salud,Business,Tech'],
+            'resumen_contenido'    => ['required', 'string'],
+            'contenido'            => ['required', 'string'],
+            'url_imagen'           => ['nullable', 'string'],
+            'fecha_hora_charla'    => ['required', 'date'],
+            'fecha_hora_entrada'   => ['required', 'date', 'before_or_equal:fecha_hora_charla'],
+            'fecha_hora_fin'       => ['required', 'date', 'after:fecha_hora_charla']
         ]);
-        
-    $datos['created_at'] = now();
-    $datos['updated_at'] = now();
 
-    $idCharla = DB::table('charlas')->insertGetId($datos);
+        $datos['created_at'] = now();
+        $datos['updated_at'] = now();
 
-    return response()->json(['id' => $idCharla], 201);
+        $idCharla = DB::table('charlas')->insertGetId($datos);
+
+        return response()->json(['id' => $idCharla], 201);
     }
 
     //Modifica charla
-    public function modificaCharla(Request $request,int $idCharla): JsonResponse
+    public function modificaCharla(Request $request, int $idCharla): JsonResponse
     {
         $usuarioActual = $request->user();
         $esAdministrador = $usuarioActual->rol === 'administrador';
@@ -192,17 +242,17 @@ class CharlaController extends Controller
             'fecha_hora_charla'    => ['required', 'date'],
             'fecha_hora_entrada'   => ['required', 'date', 'before_or_equal:fecha_hora_charla'],
             'fecha_hora_fin'       => ['required', 'date', 'after:fecha_hora_charla'],
-            ];
-            
-            // Solo el administrador cambia el ponente, el supervisor y el estado
-            if ($esAdministrador) {
+        ];
+
+        // Solo el administrador cambia el ponente, el supervisor y el estado
+        if ($esAdministrador) {
             $reglas['supervisor_id'] = ['nullable', Rule::exists('usuarios', 'id')->where('rol', 'supervisor')];
             $reglas['ponente_id'] = ['required', Rule::exists('usuarios', 'id')->where('rol', 'ponente')];
             $reglas['estado']     = ['required', 'in:activa,en_edicion,finalizada'];
         }
 
         $datos = $request->validate($reglas);
-        $datos ['updated_at'] = now();
+        $datos['updated_at'] = now();
 
         DB::table('charlas')->where('id', $idCharla)->update($datos);
 
@@ -218,8 +268,8 @@ class CharlaController extends Controller
         // Permiso (solo administrador)
         if (!$esAdministrador) {
             return response()->json(['message' => 'No tienes permisos para esta acción'], 403);
-            }
-            
+        }
+
         // ¿La charla existe?
         $charla = DB::table('charlas')->where('id', $idCharla)->first();
         if (!$charla) {
@@ -250,7 +300,7 @@ class CharlaController extends Controller
                 ->where('charla_id', $idCharla)
                 ->where('estado', 'confirmada')
                 ->update(['estado' => 'cancelada', 'updated_at' => now()]);
-         });
+        });
 
         // Avisar a los usuarios afectados (la charla ya está cancelada)
         $modeloCharla = Charla::find($idCharla);
